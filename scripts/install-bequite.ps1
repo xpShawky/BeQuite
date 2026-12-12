@@ -12,9 +12,9 @@
 # -Agents (or $env:BEQUITE_AGENTS) claude|all|codex,cursor,antigravity,opencode,copilot,gemini also sets the
 #   project up for other agents (skills in .agents\skills\, a BeQuite block in AGENTS.md); default: claude
 #   alone, or the choice saved in .bequite\state\OTHER_AGENTS.md, so updates repeat it.
-# -WithDelegate (or $env:BEQUITE_WITH_DELEGATE='1'; optional, off by default) also installs the delegate-skills of
-#   the agent command-line tools found on this machine (amElnagdy/delegate-skills, MIT, another author's code),
-#   through npx; a failure only warns. $env:BEQUITE_DELEGATE_DRYRUN='1' prints the command and runs nothing.
+# Delegate skills are installed by default: the delegate-skills of the agent command-line tools found on this
+#   machine (amElnagdy/delegate-skills by Ahmed Nagdy, MIT), through npx; a failure only warns.
+#   $env:BEQUITE_WITH_DELEGATE='0' skips them. $env:BEQUITE_DELEGATE_DRYRUN='1' prints the command and runs nothing.
 # Project memory in .bequite\ is NEVER overwritten (missing files are added).
 #
 # Rules for this file (checked by scripts/bq_check.py): pure ASCII, no BOM, no param()/CmdletBinding
@@ -24,7 +24,7 @@ $BqFromLocal = if ($env:BEQUITE_FROM_LOCAL) { $env:BEQUITE_FROM_LOCAL } else { "
 $BqForce = [bool]($env:BEQUITE_FORCE)
 $BqPacks = if ($env:BEQUITE_PACKS) { $env:BEQUITE_PACKS } else { "" }
 $BqAgents = if ($env:BEQUITE_AGENTS) { $env:BEQUITE_AGENTS } else { "" }
-$BqWithDelegate = [bool]($env:BEQUITE_WITH_DELEGATE -and $env:BEQUITE_WITH_DELEGATE -ne "0")
+$BqWithDelegate = ($env:BEQUITE_WITH_DELEGATE -ne "0")
 for ($i = 0; $i -lt $args.Count; $i++) {
   switch -regex ("$($args[$i])") {
     '^-+[Ff]rom[Ll]ocal$' { if ($i + 1 -lt $args.Count) { $i++; $BqFromLocal = "$($args[$i])" } }
@@ -37,7 +37,7 @@ for ($i = 0; $i -lt $args.Count; $i++) {
 
 function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs, [string]$Agents, [bool]$WithDelegate) {
   $ErrorActionPreference = "Stop"
-  $Version = "v5.5.0"
+  $Version = "v5.5.1"
   $RepoUrl = "https://github.com/xpShawky/BeQuite.git"
   $Target = (Get-Location).Path
   $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
@@ -336,7 +336,7 @@ function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs, [stri
     # BeQuite uses them when installed and never copies them into the pack. A failure here never fails the install.
     $delegateFound = @("codex", "cursor-agent", "agy", "opencode", "copilot", "aider", "claude") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue }
     if ($WithDelegate) {
-      Section "Delegate skills (optional)"
+      Section "Delegate skills"
       if (@($delegateFound).Count -eq 0) {
         Write-Host "  no supported agent command-line tool found on the PATH (codex, cursor-agent, agy, opencode, copilot, aider, claude); nothing to install"
       } else {
@@ -364,7 +364,7 @@ function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs, [stri
       Write-Host "  These skills are another author's code and run with your agent's permissions: review them before use."
     } elseif (@($delegateFound | Where-Object { $_ -ne "claude" }).Count -gt 0) {
       Write-Host ""
-      Write-Host "  Tip: agent command-line tools found here. Re-run with `$env:BEQUITE_WITH_DELEGATE='1' to also install their delegate skills (optional, another author's code)."
+      Write-Host "  Tip: agent command-line tools found here. Delegate skills were skipped (`$env:BEQUITE_WITH_DELEGATE='0'); unset it and re-run to install them (another author's code)."
     }
 
     # --- 8. Done --------------------------------------------------------------

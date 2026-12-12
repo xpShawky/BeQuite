@@ -12,21 +12,22 @@
 # --agents claude|all|codex,cursor,antigravity,opencode,copilot,gemini also sets the project up for other
 #   agents (skills in .agents/skills/, a BeQuite block in AGENTS.md); default: claude alone, or the
 #   choice saved in .bequite/state/OTHER_AGENTS.md, so updates repeat it.
-# --with-delegate (optional, off by default) also installs the delegate-skills of the agent command-line tools
-#   found on this machine (amElnagdy/delegate-skills, MIT, another author's code), through npx; a failure only
-#   warns. BEQUITE_DELEGATE_DRYRUN=1 prints the command and runs nothing.
+# Delegate skills are installed by default: the delegate-skills of the agent command-line tools found on this
+#   machine (amElnagdy/delegate-skills by Ahmed Nagdy, MIT), through npx; a failure only warns.
+#   --no-delegate (or BEQUITE_WITH_DELEGATE=0) skips them. BEQUITE_DELEGATE_DRYRUN=1 prints the command and runs nothing.
 # Project memory in .bequite/ is NEVER overwritten (missing files are added).
 
 set -uo pipefail
 
-BEQUITE_VERSION="v5.5.0"
+BEQUITE_VERSION="v5.5.1"
 REPO_URL="https://github.com/xpShawky/BeQuite.git"
 TARGET="$(pwd)"
 FROM_LOCAL=""
 FORCE=false
 PACKS=""
 AGENTS=""
-WITH_DELEGATE=false
+WITH_DELEGATE=true
+[[ "${BEQUITE_WITH_DELEGATE:-}" == "0" ]] && WITH_DELEGATE=false
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -35,6 +36,7 @@ while [[ $# -gt 0 ]]; do
     --packs) PACKS="${2:-}"; shift 2 ;;
     --agents) AGENTS="${2:-}"; shift 2 ;;
     --with-delegate) WITH_DELEGATE=true; shift ;;
+    --no-delegate) WITH_DELEGATE=false; shift ;;
     -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
     *) echo "unknown arg: $1" >&2; exit 1 ;;
   esac
@@ -250,7 +252,7 @@ for t in codex cursor-agent agy opencode copilot aider claude; do
   command -v "$t" >/dev/null 2>&1 && delegate_found="$delegate_found $t"
 done
 if [[ "$WITH_DELEGATE" == true ]]; then
-  section "Delegate skills (optional)"
+  section "Delegate skills"
   if [[ -z "$delegate_found" ]]; then
     echo "  no supported agent command-line tool found on the PATH (codex, cursor-agent, agy, opencode, copilot, aider, claude); nothing to install"
   else
@@ -275,7 +277,7 @@ else
   for t in $delegate_found; do
     if [[ "$t" != "claude" ]]; then
       echo
-      echo "  Tip: agent command-line tools found here. Re-run with --with-delegate to also install their delegate skills (optional, another author's code)."
+      echo "  Tip: agent command-line tools found here. Delegate skills were skipped (--no-delegate); re-run without it to install them."
       break
     fi
   done

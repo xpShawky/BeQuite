@@ -4,7 +4,7 @@
 
 **A workflow pack for Claude Code that makes the agent research and plan before it builds, and prove its work before it says done.**
 
-**Version:** `5.5.0` · MIT · by [@xpShawky](https://github.com/xpShawky)
+**Version:** `5.5.1` · MIT · by [@xpShawky](https://github.com/xpShawky)
 
 <a href="commands.md"><img alt="56 commands" src="https://img.shields.io/badge/slash_commands-56-7c3aed?style=flat-square"></a>
 <a href="#skills"><img alt="41 skills" src="https://img.shields.io/badge/skills-41-10b981?style=flat-square"></a>
@@ -66,10 +66,14 @@ irm https://raw.githubusercontent.com/xpShawky/BeQuite/main/scripts/install-bequ
 curl -fsSL https://raw.githubusercontent.com/xpShawky/BeQuite/main/scripts/install-bequite.sh | bash
 ```
 
-Two options, both off by default:
+What the installer does by default:
 
-- **Other agents:** `... | bash -s -- --agents all` (or a list such as `codex,cursor`); on Windows set `$env:BEQUITE_AGENTS='all'` before the line. This writes the skills to `.agents/skills/`, one pointer skill per command, and a BeQuite block in `AGENTS.md`. The choice is saved and repeated by updates. Details: [INSTALL_FOR_OTHER_AGENTS.md](.claude/bequite/docs/runbooks/INSTALL_FOR_OTHER_AGENTS.md).
-- **Delegate skills:** `... | bash -s -- --with-delegate`; on Windows `$env:BEQUITE_WITH_DELEGATE='1'`. This also installs another author's `<tool>-delegate` skills for the agent command-line tools found on the PATH, so a session can hand a job to them. They run with your agent's permissions; review them before use.
+- Installs BeQuite into `.claude/` and the `.bequite/` memory, never overwriting your memory.
+- **Installs the delegate skills** for every agent command-line tool it finds on your PATH (Codex, Cursor, Antigravity, OpenCode, Copilot, Aider, Claude), so a session can hand a job to another agent and review the result. They come from [amElnagdy/delegate-skills](https://github.com/amElnagdy/delegate-skills) by Ahmed Nagdy (MIT) through `npx skills`. Needs Node; if it fails, BeQuite is still installed. They run with your agent's permissions, so read them once. To skip: `... | bash -s -- --no-delegate`, or on Windows `$env:BEQUITE_WITH_DELEGATE='0'` before the line.
+
+Optional:
+
+- **Other agents:** `... | bash -s -- --agents all` (or a list such as `codex,cursor`); on Windows set `$env:BEQUITE_AGENTS='all'` before the line. This writes the skills to `.agents/skills/`, one pointer skill per command, and a BeQuite block in `AGENTS.md`, so Codex, Cursor, Antigravity, Gemini CLI, OpenCode and Copilot CLI can run the same commands and continue the same project.
 
 Then, in Claude Code:
 
@@ -147,6 +151,11 @@ The full list with arguments is in [commands.md](commands.md); `/bq-help` prints
 - `study` and `delegate teach` are described in the pipeline, not built as modes. The team's solo lane is run by the session; the shipped ledger script does not have it yet.
 - Other agents: the setup was tested with one of them only (the Codex CLI, which loaded the mirrored skills).
 - The judge and the ladder are not yet proven on a finished piece.
+
+## Credits
+
+- **Ahmed Nagdy** ([@amElnagdy](https://github.com/amElnagdy)): [delegate-skills](https://github.com/amElnagdy/delegate-skills), installed by default to hand jobs to other agents; [guard-skills](https://github.com/amElnagdy/guard-skills), whose AI failure modes and three-mode guard shaped `bequite-guard-pass` and the craft failure-mode files; [review-skills](https://github.com/amElnagdy/review-skills), whose two-model debate shaped the council. All MIT.
+- The council's blind-verdict rule follows [antonbabenko/deliberation](https://github.com/antonbabenko/deliberation) and [karpathy/llm-council](https://github.com/karpathy/llm-council).
 
 ## Docs and contributing
 

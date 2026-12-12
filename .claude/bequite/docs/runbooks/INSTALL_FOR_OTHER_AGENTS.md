@@ -38,15 +38,15 @@ To refresh the mirror by hand (after editing skills, for example), from the proj
 bash .claude/bequite/bin/bq-mirror.sh --agents all
 ```
 
-## 2b. Optional: delegate skills
+## 2b. Delegate skills (installed by default)
 
-Another author's skills (`amElnagdy/delegate-skills`, MIT) let this session hand a job to another agent's command-line tool and review the result. BeQuite uses them when they are installed and never copies them into the pack. The option is off by default:
+Ahmed Nagdy's skills (`amElnagdy/delegate-skills`, MIT) let this session hand a job to another agent's command-line tool and review the result. BeQuite uses them and never copies them into the pack. The installer adds them by default; to skip them:
 
 ```bash
-install-bequite.sh --with-delegate
+install-bequite.sh --no-delegate
 ```
 ```powershell
-$env:BEQUITE_WITH_DELEGATE = '1'
+$env:BEQUITE_WITH_DELEGATE = '0'
 ```
 
 After the normal install it looks for `codex`, `cursor-agent`, `agy`, `opencode`, `copilot`, `aider` and `claude` on the PATH. For the ones it finds, it runs one `npx --yes skills add amElnagdy/delegate-skills --skill <tool>-delegate ... --skill delegate-setup --global --agent claude-code --copy --yes`. If `npx` is missing, it prints the command and goes on. If the step fails, it warns and the BeQuite install still succeeds. These skills run with your agent's permissions, so review them before use. To see the command without running it, set `BEQUITE_DELEGATE_DRYRUN=1`. `/bq-doctor` shows which delegate skills are installed.

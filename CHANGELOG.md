@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog v1.1](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/). The history before the v5 relaunch is in [docs/history/CHANGELOG-before-v5.md](docs/history/CHANGELOG-before-v5.md).
 
+## [5.5.1] - 2026-12-12
+
+The delegate skills now install by default, and the README says so in the install section.
+
+### Changed
+- The installers add Ahmed Nagdy's delegate skills (`amElnagdy/delegate-skills`, MIT) for every agent command-line tool on the PATH by default. Skip with `--no-delegate` or `$env:BEQUITE_WITH_DELEGATE='0'`. A failure only warns.
+- README: the install section lists what the installer does by default; a Credits section names Ahmed Nagdy's delegate-skills, guard-skills and review-skills, and the projects the council follows.
+
 ## [5.5.0] - 2026-12-12
 
 Visible work now runs through a creative loop: research the job, real directions the owner picks, a build by the route each tool is good at, an independent judge beside real references and a level ladder on which correct is not the same as premium. More than one agent now follows one set of rules (the orchestra), and the pack can run in other agents, work on remote servers, design agents and migrate a project when it updates.

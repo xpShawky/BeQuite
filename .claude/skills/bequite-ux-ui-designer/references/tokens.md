@@ -14,8 +14,9 @@ One file owns every visual value (`tokens.css`, or the theme block of the projec
   --text-xs: 12px; --text-sm: 14px; --text-base: 16px; --text-lg: 18px;
   --text-xl: 24px; --text-2xl: 32px;
   --display: clamp(<phone px>, <vw>, <desktop px>);  /* source: */
-  --display-tracking: <-0.01em to -0.03em>;          /* source: */
-  --leading-body: 1.5; --leading-display: 1.05;
+  --display-tracking: <measured; product pages -0.004 to -0.06em, median about -0.02; award pages often 0>;  /* source: */
+  --body-tracking: <within -0.025em to +0.025em>;
+  --leading-display: <0.95-1.1 at 48 px and up>; --leading-sub: <1.1-1.25 at 24-36 px>; --leading-body: <1.4-1.55>;   /* by size band, not by tag */
 
   /* Colour: brand + neutral ramp + status */
   --brand: <oklch() or hex>;                         /* used for: primary action, active nav, key data */
@@ -28,7 +29,8 @@ One file owns every visual value (`tokens.css`, or the theme block of the projec
   --radius-control: <4-8px>; --radius-card: <one value>; --radius-pill: 9999px;   /* source: */
 
   /* Motion */
-  --ease-out: <curve from references>; --dur-fast: <ms>; --dur-base: <ms>;
+  /* one curve family per project: ../../bequite-frontend-design-system/references/web-motion-choices.md section 3 */
+  --ease-out: <family ease-out>; --ease-in-out: <family in-out>; --dur-fast: <150-200ms>; --dur-base: <200-300ms>;
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-fast: 0ms; --dur-base: 0ms; }

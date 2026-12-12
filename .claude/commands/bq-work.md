@@ -16,7 +16,7 @@ Spec: `.claude/bequite/docs/architecture/WORK_FOLDERS.md`. Most commands create 
 ## Syntax
 
 ```
-/bq-work new "<title>" [type=feature|fix|motion|web|research|course|presentation|release|other]
+/bq-work new "<title>" [type=feature|fix|motion|web|design|agent|research|course|presentation|release|other]
 /bq-work list                 open work items (id, title, type, phase, gates done/total)
 /bq-work switch <id>          make another open item the active one
 /bq-work status [<id>]        one screen: brief, phase, gates, open tasks, last log entries
@@ -31,7 +31,7 @@ Announce the `Skill Selection:` block before acting. Usually: `bequite-context-e
 
 1. Read `.bequite/ACTIVE.md`, list `work/` and `archive/`. Next id = highest existing 4-digit id + 1 (never reuse).
 2. Slug = short kebab-case of the title (max 5 words). Folder = `.bequite/work/<id>-<slug>/`.
-3. Copy `.bequite/work/_template/` into it. Fill `README.md` (`{{ID}}`, `{{TITLE}}`, `{{TYPE}}`, `{{DATE}}`, `{{REQUEST}}`). In `gates.md`, switch the gate groups for this type from `n/a` to `pending` (fix, feature, web, motion).
+3. Copy `.bequite/work/_template/` into it. Fill `README.md` (`{{ID}}`, `{{TITLE}}`, `{{TYPE}}`, `{{DATE}}`, `{{REQUEST}}`). In `gates.md`, switch the gate groups for this type from `n/a` to `pending` (fix, feature, web, motion). When the work's output is visible to a person (a page, a still, a film, a deck, a post, copy), also set the four creative gates to `pending`: `REFERENCES_STUDIED`, `DIRECTION_SELECTED`, `JUDGE_DONE`, `HUMAN_TEST_PASSED`.
 4. Write `.bequite/ACTIVE.md` (id, title, type, phase = framing, folder).
 5. First entry in `log.md`; one line in `.bequite/logs/AGENT_LOG.md`.
 6. Say in one line: `Started work <id> - <title> (<type>) at .bequite/work/<id>-<slug>/`.
@@ -49,8 +49,9 @@ Refuse unknown or archived ids. Update `ACTIVE.md`; log the switch in both work 
 1. **Converge:** for every acceptance criterion in `spec.md` and every task in `tasks.md`, find evidence in `evidence.md` / `verify.md`. Missing evidence becomes new tasks in `tasks.md` and the close stops with the list.
 2. Require `VERIFY_PASSED` and `CONVERGED` in `gates.md` (or an explicit user override recorded in `README.md`).
 3. **Merge specs:** apply the ADDED / MODIFIED / REMOVED deltas from `spec.md` to `.bequite/specs/<area>.md` (create the area file if needed).
-4. Fill `README.md` -> Outcome. Move the folder to `.bequite/archive/<YYYY-MM-DD>-<id>-<slug>/`. Clear `ACTIVE.md` (or point it at another open item if the user names one).
-5. Append to `.bequite/logs/AGENT_LOG.md` and `.bequite/state/LAST_RUN.md`; add a lesson to `.bequite/state/MISTAKE_MEMORY.md` if the work taught one.
+4. **Retro.** Write `retro.md` in the work folder: the estimate against the actual (time and cost, in the user's limiting unit), what worked (each line with its evidence), what wasted credit, failure tags, and one change for next time. Before the first plan of the next work of the same type, read the last retro of that type and start from its change.
+5. Fill `README.md` -> Outcome. Move the folder to `.bequite/archive/<YYYY-MM-DD>-<id>-<slug>/`. Clear `ACTIVE.md` (or point it at another open item if the user names one).
+6. Append to `.bequite/logs/AGENT_LOG.md` and `.bequite/state/LAST_RUN.md`; add a lesson to `.bequite/state/MISTAKE_MEMORY.md` if the work taught one.
 
 ## Migration from flat files (older projects)
 
@@ -62,4 +63,4 @@ If `work/` does not exist but old flat files do (`.bequite/plans/SCOPE.md`, `IMP
 
 ## Next Command Recommendations
 
-After `new`: `/bq-clarify` (or `/bq-motion` / `/bq-feature` / `/bq-fix` for their types). After `close`: `/bq-release` if a release is due, otherwise `/bequite`.
+After `new`: `/bq-clarify` (or `/bq-motion` / `/bq-design` / `/bq-agent` / `/bq-feature` / `/bq-fix` for their types). After `close`: `/bq-release` if a release is due, otherwise `/bequite`.

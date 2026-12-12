@@ -25,6 +25,26 @@
     oneRadiusEverywhere: (() => { const r = tally(vis.map((e) => cs(e).borderTopLeftRadius).filter((x) => x !== '0px')); return r.length === 1 ? r[0][0] : null; })(),
     leftBorderNoteBoxes: vis.filter((e) => parseFloat(cs(e).borderLeftWidth) >= 3 && cs(e).borderRightWidth === '0px' && e.textContent.trim().length > 20).length,
   };
+  // Hard checks every strong product/marketing page passed and every rejected page failed (2026-12-11 study).
+  // Award and studio sites use another target (see visual-qa-checklist.md, "Measured checks"); read these as questions there.
+  const px = (v) => parseFloat(v) || 0;
+  const big = textEls.reduce((a, e) => (px(cs(e).fontSize) > px(a ? cs(a).fontSize : 0) ? e : a), null);
+  const bigSize = big ? px(cs(big).fontSize) : 0;
+  const bigLh = big ? (cs(big).lineHeight === 'normal' ? 'normal' : +(px(cs(big).lineHeight) / bigSize).toFixed(2)) : null;
+  const bigTrack = big ? (cs(big).letterSpacing === 'normal' ? 0 : +(px(cs(big).letterSpacing) / bigSize).toFixed(3)) : null;
+  const headW = heads.map((e) => +cs(e).fontWeight);
+  const bodyMode = tally(bodyText.map((e) => Math.round(px(cs(e).fontSize))))[0];
+  const maxStep = Math.max(0, ...vis.map((e) => { const s = cs(e); return Math.max(px(s.paddingTop), px(s.paddingBottom), px(s.rowGap), px(s.marginTop)); }));
+  const transitionAll = vis.filter((e) => cs(e).transitionProperty.split(',').some((p) => p.trim() === 'all') && px(cs(e).transitionDuration) > 0).length;
+  const productPageChecks = {
+    largestText: big && { px: bigSize, lineHeight: bigLh, trackingEm: bigTrack },
+    displayLineHeightOver115: big ? (bigLh === 'normal' || bigLh > 1.15) : null,
+    displayTrackingZero: bigSize >= 48 ? bigTrack === 0 : null,
+    allHeadingsBold700: headW.length ? headW.every((w) => w >= 700) : null,
+    bodyOutside14to18: bodyMode ? (+bodyMode[0] < 14 || +bodyMode[0] > 18) : null,
+    noSectionStep64: maxStep < 64,
+    transitionAll,
+  };
   const h1 = document.querySelector('h1');
   return {
     viewport: `${innerWidth}x${innerHeight}`,
@@ -36,5 +56,6 @@
     sizes: tally(textEls.map((e) => Math.round(parseFloat(cs(e).fontSize)))).slice(0, 8),
     radii: tally(vis.map((e) => cs(e).borderTopLeftRadius).filter((x) => x !== '0px')).slice(0, 5),
     tellsFound: Object.fromEntries(Object.entries(tells).filter(([, v]) => v)),
+    productPageChecks,
   };
 })();

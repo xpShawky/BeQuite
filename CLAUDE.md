@@ -4,18 +4,22 @@ Operating instructions for working **on the BeQuite repository** (the source of 
 
 ## What this repo is
 
-BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v5.0.0** (the relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no dashboard, no Docker, no database (ADR-001, ADR-004).
+BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v5.5.0** (the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
 
 ## Layout
 
 | Path | What it is | Ships to user projects |
 |---|---|---|
-| `.claude/commands/` | 53 commands in three packs, core, studio and business (catalog IDs in `templates/bequite/commands/COMMAND_ID_MAP.md`) | yes |
-| `.claude/skills/bequite-*/` | 38 skills in the same packs (registry: `templates/bequite/skills/SKILL_REGISTRY.md`) | yes |
+| `.claude/commands/` | 56 commands in three packs, core, studio and business (catalog IDs in `templates/bequite/commands/COMMAND_ID_MAP.md`) | yes |
+| `.claude/skills/bequite-*/` | 41 skills in the same packs (registry: `templates/bequite/skills/SKILL_REGISTRY.md`) | yes |
 | `.claude/bequite/docs/` | reference docs commands cite: `architecture/`, `specs/`, `decisions/` (ADRs), `runbooks/` | yes |
-| `.claude/hooks/`, `.claude/settings*.json.example` | opt-in safety hooks (never active by default) | yes |
+| `.claude/hooks/`, `.claude/settings*.json.example` | opt-in safety hooks (never active by default in a script install) | yes |
+| `agents/` | 7 subagents (`bq-researcher`, `bq-verifier`, `bq-judge`, `bq-red-team`, `bq-scout`, `bq-reader`, `bq-worker`); a script install copies them into `.claude/agents/` | yes |
+| `.claude/bequite/bin/` | `bq-update.sh`, `bq-migrate.sh` (runs after each update), `bq-mirror.sh` (other agents); `.claude/bequite/WHATS_NEW.md` is the note shown once after an update | yes |
+| `.claude-plugin/`, `hooks/hooks.json` | the plugin manifest and the hooks a plugin install turns on | plugin only |
+| `evals/` | eval scenarios for `/bq-eval` | no |
 | `templates/bequite/` | the clean `.bequite/` scaffold (incl. `work/_template/`) | yes, never overwriting |
-| `templates/CLAUDE.bequite.md` | the BeQuite block both installers write into a project's CLAUDE.md | yes |
+| `templates/CLAUDE.bequite.md`, `templates/AGENTS.bequite.md` | the BeQuite blocks the installers write into a project's CLAUDE.md and AGENTS.md | yes |
 | `scripts/install-bequite.{ps1,sh}` | installers | entry point |
 | `scripts/bq_check.py` | self-check: rules as failing checks (CI runs it) | no |
 | `motion-library/` | studied reference films for `/bq-motion` (media gitignored; breakdowns tracked) | no |
@@ -58,7 +62,7 @@ Don't say "Use X." Say "X is one candidate; compare it with the alternatives and
 
 ## Hard human gates
 
-Even in auto mode, stop for an explicit yes before: destructive deletion · migrations on shared/production DBs · production server, VPS, Nginx or SSL changes · paid services or paid credits · secret/key handling · auth or security model changes · architecture changes · deleting implementations with live callers · scope contradictions · explicit manual-approval requests · cost or time ceilings · banned-word trips · 3 consecutive failures · UI variant winner selection · release push/tag · and, for creative work, the script, style and render plan (`/bq-motion` M2-M4).
+Even in auto mode, stop for an explicit yes before: destructive deletion · migrations on shared/production DBs · production server, VPS, Nginx or SSL changes · paid services or paid credits · secret/key handling · auth or security model changes · architecture changes · deleting implementations with live callers · scope contradictions · explicit manual-approval requests · cost or time ceilings · banned-word trips · 3 consecutive failures · UI variant winner selection · the pick of a creative direction · the owner's verdict on a creative piece · release push/tag · and, for creative work, the script, style and render plan (`/bq-motion` M2-M4).
 
 ## History
 

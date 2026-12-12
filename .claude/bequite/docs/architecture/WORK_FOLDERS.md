@@ -31,7 +31,9 @@ Borrowed on purpose: Spec Kit's per-feature folder (`specs/NNN-feature/`), OpenS
   state/ logs/ research/ design/ ...   project-wide memory only
 ```
 
-Work types: `feature` · `fix` · `motion` · `web` · `research` · `course` · `presentation` · `release` · `other`. The type decides which extra gates apply (see `gates.md` in the template).
+Work types: `feature` · `fix` · `motion` · `web` · `design` · `agent` · `research` · `course` · `presentation` · `release` · `other`. The type decides which extra gates apply (see `gates.md` in the template). Any work whose output a person will look at, read or watch (a `design`, `motion`, `web` or `presentation` work, and visible `feature` work) also gets the four creative gates set to pending.
+
+Creative work adds these files as its stages run: `references.md` (stage 1), `directions.md` (stage 2), `prompts.md` (generated images), `verdict.md` (the judge). `/bq-work close` writes `retro.md`.
 
 ## Rules
 
@@ -65,3 +67,5 @@ Migration: when a command finds old flat files and no `work/` folder, it creates
 ## Spec Kit interop
 
 `/bq-spec export=speckit` writes the active work's spec to `specs/NNN-<slug>/spec.md` (Spec Kit layout) for teams that also use Spec Kit. BeQuite itself always reads `work/<id>/`.
+
+Who writes and reads each memory file, and when: `.claude/bequite/docs/architecture/MEMORY_MAP.md`.

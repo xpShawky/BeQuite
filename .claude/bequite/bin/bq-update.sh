@@ -16,9 +16,13 @@
 # The version check and the install read the same commit (one clone or one git archive).
 # Settings: .bequite/state/UPDATE_SOURCE.md (Source type, Repo URL or local path, Pinned tag, Auto update).
 # "New" means: the published VERSION differs from the installed one (not "higher": a pinned older tag is also a valid target).
-# The whole body sits in main(): bash reads it completely before running, so the update may replace this file.
+# After an install it runs .claude/bequite/bin/bq-migrate.sh (the new version's copy): new scaffold files, the new
+# gates in open work, the CLAUDE.md block, the mirror for other agents. A failed migration restores the backup, like
+# a failed install. Then, once per version, the line carries the WHATS_NEW.md note (hooks may be off: this line is
+# the notice). A version an older updater installed is migrated on the next run.
+# The whole body sits in functions: bash reads it completely before running, so the update may replace this file.
 
-main() {
+update_main() {
   official="xpShawky/BeQuite"
   verre='^[0-9]+\.[0-9]+\.[0-9]+([.+-][0-9A-Za-z.-]+)?$'
   mode="auto"; force_now=false
@@ -167,6 +171,7 @@ main() {
   [ -f "$ver_md" ] && cp "$ver_md" "$backup/$ver_md"
   { echo; echo "## $(date -u +%Y-%m-%dT%H:%M:%SZ) automatic update v$installed -> v$published ($where)"; echo; echo "Backup: $backup"; echo; echo '```'; } >> "$log"
 
+  find .bequite -type f > "$tmp/before.txt" 2>/dev/null   # so the migration can name the files this update added
   ok=1; mkdir -p "$tmp/src"
   if [ "$kind" = "local" ]; then
     git -c core.autocrlf=false -C "$loc_abs" archive --format=tar HEAD 2>>"$log" | tar -x -C "$tmp/src" 2>>"$log" || ok=0
@@ -182,17 +187,43 @@ main() {
   echo '```' >> "$log"
   now_ver="$(word "$(field "$ver_md" "Version")")"; now_ver="${now_ver#v}"
   if [ "$ok" = 1 ] && [ "$now_ver" = "$published" ] && [ -f .claude/bequite/bin/bq-update.sh ] && [ -f .claude/commands/bequite.md ]; then
+    # the new version's migration; it backs up into the same folder, so a failure restores everything below
+    if [ -f .claude/bequite/bin/bq-migrate.sh ]; then
+      bash .claude/bequite/bin/bq-migrate.sh --source "$tmp/src" --backup "$backup" --before "$tmp/before.txt" >> "$log" 2>&1 || ok=0
+    fi
+  else
+    ok=0
+  fi
+  if [ "$ok" = 1 ]; then
     installed="$published"; key="${key%|v*}|v$published"
     write_check "updated" "$published"
     echo "BeQuite updated to v$published from $where (backup: $backup). The new commands load from the next command on; carry on with the task."
   else
     # put the previous files back (copy over; nothing is deleted)
     [ -d "$backup/.claude" ] && cp -R "$backup/.claude/." .claude/ 2>/dev/null
-    for f in CLAUDE.md commands.md "$ver_md"; do [ -f "$backup/$f" ] && cp "$backup/$f" "$f"; done
+    for f in CLAUDE.md AGENTS.md commands.md; do [ -f "$backup/$f" ] && cp "$backup/$f" "$f"; done
+    [ -d "$backup/.bequite" ] && cp -R "$backup/.bequite/." .bequite/ 2>/dev/null   # version file and memory files the migration changed
     echo "Restored the previous files from $backup." >> "$log"
     write_check "failed" "$published"
     echo "BeQuite update to v$published did not finish and the previous files were put back (log: $log). Carry on with the task and tell the user."
   fi
+  return 0
+}
+
+main() {
+  line="$(update_main "$@")"
+  here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../.." && pwd)"
+  note=""
+  case " $* $line" in *" --check "*|*"did not finish"*) ;; *)   # report-only runs and failed updates change nothing more
+    if cd "$root" 2>/dev/null && [ -d .bequite/state ] && [ -f .claude/bequite/bin/bq-migrate.sh ] && ! { [ -d templates/bequite ] && [ -f scripts/install-bequite.sh ]; }; then
+      mkdir -p .bequite/logs
+      # a version that an older updater installed without migrating (does nothing when already migrated)
+      bash .claude/bequite/bin/bq-migrate.sh >> .bequite/logs/UPDATE_LOG.md 2>&1 \
+        || note="The BeQuite migration to the installed version failed and its changes were put back (log: .bequite/logs/UPDATE_LOG.md); run /bq-update."
+      [ -n "$note" ] || note="$(bash .claude/bequite/bin/bq-migrate.sh --notice 2>/dev/null | head -n 1)"
+    fi ;;
+  esac
+  echo "$line${note:+ $note}"
   return 0
 }
 

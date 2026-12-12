@@ -8,7 +8,7 @@ Three loops, one library (`motion-library/`):
 |---|---|---|---|
 | **Study** | a film in `inbox/New/` | `refs/<slug>/breakdown.md`, INDEX row, new or updated techniques | `/bq-motion study <file|folder>` |
 | **Lab** | a technique marked `untested` | `lab/NNN-slug/notes.md` + a test render, technique status updated | `/bq-motion lab <technique>` |
-| **Plan** | a brief | 2-3 directions built only from studied refs and tested techniques | `/bq-motion` M1-M2 |
+| **Plan** | a brief | the directions that truly fit, built only from studied refs and tested techniques | `/bq-motion` M1-M2 |
 
 ## 1. The crew (roles the director calls on)
 
@@ -52,7 +52,7 @@ Lab rules: preview renders only; paid generation credits only inside the ceiling
 
 ## 4. Plan loop (how the library pays off)
 
-At M1, the director reads `INDEX.md` and `TECHNIQUES.md` and proposes 2-3 directions, each as: the feeling, the structure, 3-5 techniques (with status: proven ones are cheap and safe, untested ones carry a lab cost), the reference timestamps that show it, tools and rough effort. The owner picks; the choice and the reason go into the work `log.md` and, when the owner rejects something, into `MISTAKE_MEMORY.md` so the next plan does not offer it again.
+At M2, the director reads `INDEX.md` and `TECHNIQUES.md` and proposes as many directions as are truly different and good (fields in `phases-and-artefacts.md` M2), each with: the feeling, the structure, 3-5 techniques (with status: proven ones are cheap and safe, untested ones carry a lab cost), the reference timestamps that show it, tools and rough effort. The owner picks; the choice and the reason go into the work `log.md` and, when the owner rejects something, into `MISTAKE_MEMORY.md` so the next plan does not offer it again.
 
 ## 5. Write-back, always
 

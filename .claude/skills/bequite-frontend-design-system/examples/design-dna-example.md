@@ -38,7 +38,7 @@ Related files:
 | Sentence shape | Short. One idea per sentence. Active voice. |
 | Pronoun | "your clinic", "your front desk" — second person. |
 | Forbidden words | revolutionary, seamless, cutting-edge, unleash, supercharge, game-changing, AI-powered (as a headline) |
-| Headline style | Sentence case. Outcome-led ("Fewer no-shows. Calmer front desk."). |
+| Headline style | Sentence case. The words come from `bequite-hooks-and-copy` (fact sheet, concept line, shape by product type); the DNA does not fix a sentence shape. |
 | Numbers | Concrete and earned ("Reminders cut no-shows ~30%* — *based on pilot clinics"). No invented precision. |
 
 ---
@@ -120,7 +120,7 @@ Fonts are deliberate picks with recorded reasons — **not "Inter by default"** 
 ### 4.2 Type rules
 
 - Body ≥ 16px everywhere. `--fs-body` is 17px.
-- Headings line-height 1.1–1.2; body 1.5–1.7.
+- Line height by size: display 0.95–1.1, subheads 1.1–1.25; body 1.4–1.55 (long reading up to 1.6).
 - Measure: body 60ch, lead 50ch — within 45–75ch.
 - All-caps **only** on eyebrow labels (≤ 4 words) at `letter-spacing: 0.08em` (within 0.05–0.12em). **Feature/card titles are never all-caps** (forbidden, § 18).
 - No wide tracking on body or headings (drift symptom).

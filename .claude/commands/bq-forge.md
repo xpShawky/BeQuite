@@ -29,6 +29,8 @@ Skills written from imagination rot; skills distilled from work that passed its 
 3. Draft the candidate in `.bequite/skills/forge/<name>/SKILL.md` to the skill rubric (`bequite-skill-auditor`) (trigger-style description, numbered procedure, one worked example with the real values from this work, quality gate, boundaries) plus `forge.md`: `uses: 1/3`, the evidence link, the date, what would make it fail.
 4. Show the user the candidate list; nothing else changes.
 
+**Safety check when saved.** A candidate, an improvement or a promoted skill is checked before it is saved: it is refused if it would relax a safety gate (a hard human gate, an approval, a budget stop, a security boundary) or contradicts a hard rule in `CLAUDE.md`. The refusal names the line and the rule, and goes in the work log.
+
 ## Promotion rule
 
 Three uses, each with an evidence link from a different work or a different day, and the user's yes. Promotion follows `CLAUDE.md` rule 6 for a new skill (registry, router, orchestration map, README, CHANGELOG in the same commit) and `bq_check.py` must stay green.

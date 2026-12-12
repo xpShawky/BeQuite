@@ -53,7 +53,7 @@ Registry missing → rebuild from Glob (slow path) + flag for `/bq-skill-audit` 
 
 ## Capability domains and the command router
 
-Eight routing domains for the capability commands + cross-cutting skills (see `SKILL_ROUTER.md`): Arabic/MENA/RTL → **localization-rtl** (auto-attach, any workflow) · post-work quality → **guard-pass** (auto-attach after implement/test, before verify/release) · plus the C3–C8 command domains (reference / knowledge / course / pain-radar / integrate / proposal). Registry now indexes **29 skills**.
+Eight routing domains for the capability commands + cross-cutting skills (see `SKILL_ROUTER.md`): Arabic/MENA/RTL → **localization-rtl** (auto-attach, any workflow) · post-work quality → **guard-pass** (auto-attach after implement/test, before verify/release) · plus the C3–C8 command domains (reference / knowledge / course / pain-radar / integrate / proposal). The registry (`SKILL_REGISTRY.md`) holds the current count.
 
 **Two routers, two questions:** the Skill Router (this strategy) answers *which expert procedures*; the **Workflow Command Router** answers *which command next*. They run together in contract steps 2–4 (skills) and 12 (commands) and must never be conflated in output: `Skill Selection:` block vs `Next Command Recommendations:` block.
 

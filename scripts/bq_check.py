@@ -496,6 +496,37 @@ def skill_sources():
     return errors
 
 
+# ---------------------------------------------------------------- private terms (trial projects never ship)
+PRIVATE_TERMS_FILE = os.path.join(ROOT, ".bequite", "state", "PRIVATE_TERMS.txt")
+
+
+@check
+def no_private_terms():
+    """Names of the owner's trial projects and clients never appear in the pack. The terms live in a local, gitignored file (one per line); the check is skipped where that file is absent, as in CI."""
+    if not os.path.isfile(PRIVATE_TERMS_FILE):
+        return []
+    terms = [t.strip() for t in read(PRIVATE_TERMS_FILE).splitlines() if t.strip() and not t.lstrip().startswith("#")]
+    if not terms:
+        return []
+    pattern = re.compile(r"(?<![A-Za-z])(?:%s)(?![A-Za-z])" % "|".join(re.escape(t) for t in terms), re.I)
+    files = public_docs() + [os.path.join(ROOT, "CHANGELOG.md")]
+    files += glob.glob(os.path.join(ROOT, "agents", "*.md")) + glob.glob(os.path.join(ROOT, "scripts", "*"))
+    files += glob.glob(os.path.join(ROOT, "evals", "**", "*.md"), recursive=True)
+    errors = []
+    for path in files:
+        if not os.path.isfile(path) or "worktrees" in path:
+            continue
+        try:
+            text = read(path)
+        except (UnicodeDecodeError, OSError):
+            continue
+        for n, line in enumerate(text.splitlines(), 1):
+            m = pattern.search(line)
+            if m:
+                errors.append("%s:%d: private term \"%s\"" % (rel(path), n, m.group(0)))
+    return errors
+
+
 def main(argv):
     if "--fix" in argv:
         what = [a for a in argv if not a.startswith("-")]

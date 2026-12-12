@@ -1,6 +1,6 @@
 ---
 name: bequite-skill-auditor
-description: Use for /bq-skill-audit and /bq-eval, after adding or merging skills, before a release, or when a skill fires for the wrong request or fails to fire. Reviews every skill against the rubric (trigger description, short body, references one level deep, dated sources that say what the skill claims, a worked example, a quality gate), finds overlaps and stale facts, and reports with quoted evidence; edits only after approval.
+description: Use for /bq-skill-audit and /bq-eval, after adding or merging skills, before a release, when a skill fires for the wrong request or fails to fire, or when a job needs a skill the pack does not have. Reviews every skill against the rubric (trigger description, short body, references one level deep, dated sources that say what the skill claims, a worked example, a quality gate), checks reach in practice (a reference no work opens is flagged, then stale, then archived), finds overlaps and stale facts, and reviews outside skills before they go on the project's shelf; edits and installs only after approval.
 last_verified: 2026-11-22
 sources:
   - https://code.claude.com/docs/en/skills  # SKILL.md fields; the description decides when a skill loads; keep SKILL.md short, details in supporting files
@@ -36,6 +36,7 @@ Not for: the project's own code (`/bq-audit`); a single edit the user already sp
 | Worked example | one real run with real values and a date | not "e.g. some project" |
 | Quality gate and boundaries | checkable statements; what the skill never does | each gate line can fail |
 | Reach | at least one command or the orchestrator's routing table names it; it is in `SKILL_REGISTRY.md` and, outside core, in `PACKS.txt` | Grep |
+| Reach in practice | each `references/` file was opened by some work; never opened is flagged, then stale, then archived (never deleted) | `SKILL_USAGE_LOG.md`, work logs |
 
 ## Procedure
 
@@ -63,4 +64,8 @@ Not for: the project's own code (`/bq-audit`); a single edit the user already sp
 
 ## Boundaries
 
-It does not rewrite prose for style, does not install third-party skills, and does not judge a creative skill's taste: that is the owner's verdict.
+It does not rewrite prose for style and does not judge a creative skill's taste: that is the owner's verdict. Outside skills are installed only into `.bequite/skills/vendor/<name>/`, after the written review and the user's yes (or the trusted list for instruction-only skills), never into the pack's own folders (`references/outside-skills.md`). A learned rule or skill that would relax a safety gate or contradicts a hard rule in `CLAUDE.md` is refused.
+
+## References (load on demand)
+
+- `references/outside-skills.md`: search, the written review, the shelf and its provenance file, who says yes, after the install.

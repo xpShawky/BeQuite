@@ -37,7 +37,7 @@ Tick every row. A blank row blocks the build.
 | `prefers-reduced-motion` | Mandatory `@media (prefers-reduced-motion: reduce)` fallback — remove or replace motion with an instant state. |
 | Loading time | Heavy assets lazy-loaded; first contentful paint not blocked by 3D/video. |
 | Accessibility | Motion is decorative, not informational. Focus order, contrast, and touch targets (44x44pt / 48x48dp / 24x24 CSS px floor, ≥8dp gap) hold during and after motion. |
-| Content readability | Body ≥16px, measure 45-75ch, line-height 1.5-1.7 body / 1.1-1.2 headings. No text trapped behind moving layers. |
+| Content readability | Body ≥16px on marketing pages, measure 45-75ch, line height by size (display 0.95-1.1, subheads 1.1-1.25, body 1.4-1.55; `visual-qa-checklist.md`). No text trapped behind moving layers. |
 | Progressive enhancement | Base experience works with zero JS / zero WebGL. Motion/3D is added on top. |
 | Fallback states | If WebGL / JS / video fails, a static poster + readable content remain. |
 
@@ -51,7 +51,7 @@ Tick every row. A blank row blocks the build.
 | State timing | 200-300ms (open/close, tab switch). |
 | Layout timing | 300-500ms (large reveals, page-level). |
 | Exit duration | ~75% of the entrance duration. |
-| Easing | Exponential ease-out only — `cubic-bezier(0.16, 1, 0.3, 1)` family. NO bounce, NO elastic. |
+| Easing | One curve family per project, named in the DNA before anything moves (`web-motion-choices.md` section 3): a strong ease-out family for tech and product UI, or the symmetric calm family (`0.4, 0, 0.6, 1`, measured hundreds of times on a leading hardware site) for calm premium brands. No library-default bounce; springs bounce 0 on content. |
 | Animatable props | `transform` + `opacity` ONLY. Never animate `width` / `height` / `top` / `left` / `margin`. |
 | Scroll triggers | CSS scroll-driven animations first; otherwise one rAF-coalesced scroll reader or a vetted library; IntersectionObserver starts/stops scenes. Never one rAF per scroll event. Budgets and rules: `web-motion.md`. |
 | `will-change` | Use sparingly, on the few elements about to animate; remove after. Not blanket. |
@@ -92,7 +92,7 @@ Treat the a11y fallback as the performance fallback. Build the lighter path firs
 - [ ] Section 0 gate passed — the experience earns its place (business fit + conversion + distraction + readability).
 - [ ] 60fps held on a real mid-range mobile device; no drop below 30fps.
 - [ ] Only `transform` + `opacity` animated; no `width`/`height`/`top`/`left`.
-- [ ] Easing is exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)` family); no bounce/elastic.
+- [ ] One named curve family (`web-motion-choices.md` section 3); no library-default bounce; springs on content at bounce 0.
 - [ ] Timings within bands: 100-150 / 200-300 / 300-500ms; exit ≈75% of entrance.
 - [ ] Scroll work follows `web-motion.md` rule 8 (scroll timelines or one coalesced reader) and scenes stop off-screen.
 - [ ] Performance pass recorded (`PERF_BUDGET_PASS`): Lighthouse mobile within the `web-motion.md` budget, CPU 4x scroll trace, real phone or UNVERIFIED.

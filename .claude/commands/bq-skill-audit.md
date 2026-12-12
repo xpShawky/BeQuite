@@ -57,6 +57,17 @@ Before per-skill checks, refresh `.bequite/skills/SKILL_REGISTRY.md`:
 | **Cross-listing** | skill referenced by ≥1 command; counts in orchestrator / CLAUDE.md / README / catalog match reality |
 | **Staleness** | references to gone files, old counts, superseded modes |
 
+### 7c. Reach in practice
+
+A skill or reference that nothing opens is dead weight, even when a command names it. For every `references/` file of every skill, and for the project's own `.bequite/` knowledge files (DNA files, recipes, knowledge packs, vendor skills on the shelf):
+- **Named:** is it cited by a `SKILL.md`, a command or the router? Not named is a HIGH finding.
+- **Opened:** has any work opened it (`SKILL_USAGE_LOG.md`, the work logs, `evidence.md`)? Never opened is **flagged**; still unopened at the next audit, **stale**; stale at the audit after, **archived** to `.bequite/backups/archive/` with a note. Never deleted.
+- Report the three lists in their own section with the evidence searched.
+
+### 7d. `find "<need>"`: outside skills
+
+`/bq-skill-audit find "<need>"` looks for a skill someone else made when the pack has no knowledge for a job. Procedure: `.claude/skills/bequite-skill-auditor/references/outside-skills.md` (search, the written review, install only into `.bequite/skills/vendor/<name>/` with a provenance file, the trusted list in `.bequite/state/TRUSTED_SOURCES.md`). Nothing is installed without the user's yes, except an instruction-only skill (markdown, no scripts) from an author on the trusted list that passes the review, which is reported afterwards. Never into `.claude/skills/` and never into the pack's public repository.
+
 ### 8. Verification
 Every finding carries `file:line` evidence (citation-or-strike per anti-hallucination). Findings without evidence are struck.
 

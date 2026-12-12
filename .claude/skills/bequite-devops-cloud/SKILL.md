@@ -1,6 +1,6 @@
 ---
 name: bequite-devops-cloud
-description: Use when a task touches CI workflows, deploys, environments, env vars and secrets, containers, infrastructure code, monitoring, cost limits, a VPS or server, or a production migration, or when a build or deploy fails. Hardens CI (SHA pins, least-privilege tokens, OIDC), gates production behind human approval, and keeps every change reversible.
+description: Use when a task touches CI workflows, deploys, environments, env vars and secrets, containers, infrastructure code, monitoring, cost limits, a VPS or server, a remote target reached over ssh (/bq-remote), or a production migration, or when a build or deploy fails. Hardens CI (SHA pins, least-privilege tokens, OIDC), reads servers freely and changes them only after a yes that showed the exact commands and the diff, and keeps every change reversible.
 last_verified: 2026-11-21
 sources:
   - https://docs.github.com/en/actions/reference/security/secure-use (read 2026-11-21) SHA pins, token scope, script injection, OIDC
@@ -23,6 +23,7 @@ Most outages trace back to five things: a missing env var, a migration that outr
 - `/bq-feature`: a new env var, service, job, container or workflow file.
 - `/bq-verify`: deploy readiness. `/bq-release`: with `bequite-release-gate`.
 - `/bq-fix`: CI failures, config bugs, server issues (diagnose only on servers).
+- `/bq-remote`: status, logs, diff and apply on a remote target (`references/remote-targets.md`).
 
 Not for: schema design (`bequite-database-architect`), app-level security review (`bequite-security-reviewer`), version and changelog (`bequite-release-gate`).
 
@@ -36,7 +37,7 @@ Not for: schema design (`bequite-database-architect`), app-level security review
 6. **Deploy and rollback.** Each change type has a written path back: code only = redeploy the previous build; code plus forward-only migration = roll forward with a fix. Risky changes go out as a canary compared against the control on error rate and latency.
 7. **Watch.** Errors, uptime from more than one region, structured logs, and the five DORA metrics (lead time, deploy frequency, failed-deploy recovery time, change fail rate, rework rate) if the team tracks delivery.
 8. **Cost ceilings.** Alerts at 80% of each plan limit; hard per-user caps on LLM spend; max duration for jobs.
-9. **Production and servers are hard human gates** (`references/prod-safety.md`): the agent reads and prints, the user runs.
+9. **Production and servers are hard human gates** (`references/prod-safety.md`, `references/remote-targets.md`): reading runs freely; a change runs only after an explicit yes that showed the exact commands and the diff, per action on production.
 10. **Evidence**: the workflow lines before and after, a CI run link or local `act`-style dry run if available, the deploy checklist ticked.
 
 ## Worked example (real audit of this repo, 2026-11-21)
@@ -71,7 +72,8 @@ jobs:
 
 ## Boundaries
 
-- Never run production deploys, server commands that change state, DNS, TLS, firewall or production migrations. Print them; the user runs them.
+- Reading commands on a server (status, logs, disk, diff) run without a yes. Anything that changes a server runs only after an explicit yes that showed the exact commands and the diff, one yes per action on production. Every command run on a server is logged.
+- DNS, TLS, firewall, proxy config, users and keys, and production migrations are always their own yes, even inside an approved deploy.
 - Never print or paste secret values; reference them by name.
 - Docker, Kubernetes, Terraform and hosting platforms are candidates chosen with the ten questions. Do not add any of them by default.
 
@@ -79,3 +81,4 @@ jobs:
 
 - `references/ci-hardening.md`: workflow checklist with examples, OIDC, environments, artifact caching.
 - `references/prod-safety.md`: server and VPS gates, migration approval, deploy runbook template, cost ceilings.
+- `references/remote-targets.md`: the three layers for working on a server from the local session, the target file, the rule for running commands, deploy by `git push`, drift.

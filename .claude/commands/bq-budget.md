@@ -20,6 +20,7 @@ Credits are the real limit on agent work: one finished post from a six-role team
 /bq-budget status                                        spent / ceiling, per stage, warnings
 /bq-budget log <stage> <tokens> ["note"]                 record a spend (a subagent's reported tokens, a team heartbeat, a session's usage)
 /bq-budget report                                        cost per deliverable, for the closing report
+/bq-budget plan [share=<n>%] [stop-week=85] [stop-5h=70]  subscription mode: budgets in limit points, not tokens
 ```
 
 ## The file: `work/<id>/budget.md`
@@ -41,6 +42,18 @@ Deliverables: <name> -> <tokens> (<share>)
 2. **log:** only numbers with a source (a subagent's usage line, a team ledger's `record --tokens`, the session's usage view). No source: `UNVERIFIED:` and the reason.
 3. **status:** spent / ceiling overall and per stage; at 80% a warning in the next command's first line; at 100% every command stops before starting a new stage and asks: raise the ceiling (the user's yes, written in the log) or stop.
 4. **report:** each deliverable with its tokens and share; the costliest stage and one way to make it cheaper next time (a cheaper role, a subagent that was not needed, cached research).
+
+## Subscription mode (`plan`)
+
+On a chat subscription the limit is the usage view (the share of the weekly and the 5-hour windows), not tokens: 3.08M tokens of small-model and cached work once moved a weekly limit by 0 points. Doctrine: `.claude/bequite/docs/architecture/ORCHESTRA.md` section 7.
+
+1. **Read the usage before** the first job: weekly and 5-hour percentages, from the usage view the user can see. Write the line in `budget.md`. No reading: `UNVERIFIED:`, and the run stays a single job.
+2. **Budget in limit points:** the share of the weekly window this work may use, a per-run cap, and a study or research ceiling of its own. The user sets them; the defaults below are proposals.
+3. **Unknown cost: one pilot job** first, then read the usage again and size the rest from the difference.
+4. **Hard stops the user sets** (defaults): no agent run when the weekly window is at or over 85% or the 5-hour window at or over 70%; no single run above 40% of the day's allowance; one heavy job at a time when the 5-hour window is over 50%.
+5. **Read the usage after** the last job. Estimate and actual go side by side in `budget.md` and the work's retro.
+
+At a hard stop every command stops before the next job and shows the numbers; only the user's yes, written in the log, moves a stop.
 
 ## Quality gate
 

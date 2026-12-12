@@ -29,6 +29,9 @@ FAIL reroutes: verify FAIL → W2.4 fix (with `regressions` note) · review find
 | API / SDK / webhook / third-party service | C7 integrate |
 | job post / client / RFP / bid | C8 proposal |
 | find work | C9 job-finder · earn money | C10 make-money |
+| poster / cover / social graphic / ad / key visual / logo / mark / illustration set | C25 `/bq-design` |
+| design an agent / a multi-agent system / an expert agent | C26 `/bq-agent design` (then `/bq-team init` for a standing team) |
+| a remote server: status, logs, drift, apply a change | C27 `/bq-remote` (changes only after a yes per action) |
 | Arabic / MENA / RTL / Egypt | localization-rtl **skill** (auto-attach; no command) |
 | scrape / crawl / monitor a site / price-stock watch / automate a workflow | **automation skill** via W2.3 feature or O7 `/bq-auto scraping|automation` (API-first, Article VIII; future `/bq-knowledge automation` is parked V2) |
 
@@ -36,7 +39,7 @@ FAIL reroutes: verify FAIL → W2.4 fix (with `regressions` note) · review find
 
 **"Monetize a niche"** → 1. C6 `/bq-offer pain-radar` (verified pain first) → 2. C10 `/bq-make-money` (match to earning tracks) → 3. **C11 `/bq-offer`** (package the standing product) → 4. C8 `/bq-offer proposal` (pitch it per-client) → 5. C5 `/bq-content course` *only if* an education product is viable → 6. W4.2 `/bq-release proof` once something ships. Order matters: evidence → opportunity → offer → pitch → proof.
 
-**"Make a video / ad / reel / launch film about X"** → 1. C18 `/bq-motion "<idea>"` (brief → 2-3 reference options from `motion-library/` → ✋ script, style, render plan) → 2. C2 `/bq-writing-dna` for the script voice if a profile exists → 3. C18 `/bq-motion post` for launch posts + making-of guide → 4. W2.3 `/bq-feature` with the web-motion layer if a matching website is needed. Do not run yet: any paid voice/AI-video credit before `PICTURE_LOCKED`.
+**"Make a video / ad / reel / launch film about X"** → 1. C18 `/bq-motion "<idea>"` (brief, studied references, the directions that are truly different and good, the owner's pick (`DIRECTION_SELECTED`), then ✋ script, style, render plan) → 2. C2 `/bq-writing-dna` for the script voice if a profile exists → 3. C18 `/bq-motion post` for launch posts + making-of guide → 4. W2.3 `/bq-feature` with the web-motion layer if a matching website is needed. Do not run yet: any paid voice/AI-video credit before `PICTURE_LOCKED`.
 
 **"Create a course"** → 1. C5 `/bq-content course` (validation + curriculum first, never slides first) → 2. C4 `/bq-knowledge build` if source docs exist → 3. C1 `/bq-presentation` when slides are needed → 4. C2 `/bq-writing-dna` for scripts/narration voice → 5. localization-rtl skill (or proposed `/bq-localize`) if Arabic/MENA.
 

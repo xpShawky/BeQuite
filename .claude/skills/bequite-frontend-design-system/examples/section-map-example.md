@@ -43,7 +43,7 @@ Brand adjectives drive every "Visual role" below: **trustworthy, calm, efficient
 | Component | `<Hero>` |
 | Visual role | Loudest section by design — but loud via type scale + whitespace, not via gradient noise |
 | Content rules | One H1 (humanist display), one supporting line (body, <=2 sentences, measure 45-75ch), one primary + one optional secondary CTA. No stacked badges. |
-| Layout constraints | Single column < 1024px; split (copy + product still) >= 1024px. Headline line-height 1.1-1.2; body 1.5-1.7. Vertical rhythm on 8pt scale. |
+| Layout constraints | Single column < 1024px; split (copy + product still) >= 1024px. Display headline line height 0.95-1.1 (56 px), subheads 1.1-1.25; body 1.4-1.55. Vertical rhythm on 8pt scale. |
 | Responsive behavior | Product still drops below copy on mobile, never crops the headline. Entrance reveal animates transform+opacity only, 300-500ms ease-out `cubic-bezier(0.16,1,0.3,1)`; reveal-safe if JS fails. |
 | Known risks | This section usually looks fine — it is the baseline the rest of the page must match, so over-polishing it widens the gap to drifting middle sections. |
 | Acceptance criteria | H1 contrast >=4.5:1 (>=3:1 if large); body >=16px at 45-75ch; CTA = DNA teal, no gradient; motion respects `prefers-reduced-motion: reduce`; no all-caps headline; renders without JS; passes continuity gate as the reference frame. |
@@ -88,7 +88,7 @@ Brand adjectives drive every "Visual role" below: **trustworthy, calm, efficient
 | Component | `<SocialProof>` |
 | Visual role | Warm trust anchor — reinforces "trustworthy" adjective |
 | Content rules | Real-shaped quotes with attributable name + clinic role. Logos grayscale-to-color on a tinted band. No fabricated 5-star clusters or fake counts. |
-| Layout constraints | Quote measure 45-75ch; line-height 1.5-1.7. Logo row on consistent baseline, equal optical sizing. |
+| Layout constraints | Quote measure 45-75ch; line height 1.4-1.55 (a large pull quote follows its size band). Logo row on consistent baseline, equal optical sizing. |
 | Responsive behavior | Carousel becomes swipe on mobile with visible, 44x44pt controls; auto-advance disabled under `prefers-reduced-motion: reduce`. |
 | Known risks | Logo wall can pull brand colors that clash with DNA teal; auto-advancing carousel often ships without a reduced-motion stop and without keyboard controls. |
 | Acceptance criteria | Quote contrast >=4.5:1; controls >=44x44pt and keyboard reachable with >=3:1 focus ring; no autoplay when reduced-motion is set; logos do not introduce competing accents that clash with DNA teal; passes continuity gate. |
@@ -224,7 +224,7 @@ Brand adjectives drive every "Visual role" below: **trustworthy, calm, efficient
 Each entry above must clear the Design Continuity Gate before it is marked done. The gate (see `../SKILL.md` and `./continuity-gate-example.md`) verifies, per section, that it matches DNA on:
 
 - [ ] Color — only DNA teal + tinted-neutral; no purple/pink AI gradient introduced
-- [ ] Type — humanist display + clean body; body >=16px; measure 45-75ch; line-height 1.1-1.2 headings / 1.5-1.7 body
+- [ ] Type — humanist display + clean body; body >=16px; measure 45-75ch; line height by size (display 0.95-1.1, subheads 1.1-1.25, body 1.4-1.55)
 - [ ] All-caps — only on <=4-word labels at 0.05-0.12em tracking
 - [ ] Contrast — AA (4.5:1 / 3:1) on marketing; lean AAA (7:1 / 4.5:1) on dashboard critical actions
 - [ ] Touch + focus — targets >=44x44pt (24x24 CSS px floor), >=8dp spacing, focus ring >=3:1

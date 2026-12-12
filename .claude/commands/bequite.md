@@ -38,7 +38,7 @@ Recommended next
   2. /<command>   <why>
   3. /<command>   <why>
 
-Commands (53; IDs in .bequite/commands/COMMAND_ID_MAP.md, details in /bq-help)
+Commands (56; IDs in .bequite/commands/COMMAND_ID_MAP.md, details in /bq-help)
   Setup      /bequite /bq-init /bq-discover /bq-doctor /bq-mode /bq-work
   Framing    /bq-clarify /bq-research /bq-scope /bq-spec /bq-plan /bq-multi-plan
   Build      /bq-assign /bq-implement /bq-feature /bq-fix /bq-uiux-variants /bq-live-edit
@@ -47,8 +47,8 @@ Commands (53; IDs in .bequite/commands/COMMAND_ID_MAP.md, details in /bq-help)
   Memory     /bq-memory /bq-recover /bq-handoff
   Navigate   /bq-help /bq-explain /bq-suggest
   Run it all /bq-auto <intent> "<task>"   (modes: fast, deep, token-saver, delegate)
-  Core tools /bq-knowledge /bq-writing-dna /bq-team /bq-operator
-  Studio     /bq-motion /bq-presentation /bq-content /bq-watch /bq-dna
+  Core tools /bq-knowledge /bq-writing-dna /bq-team /bq-operator /bq-agent /bq-remote
+  Studio     /bq-motion /bq-design /bq-presentation /bq-content /bq-watch /bq-dna
   Business   /bq-offer /bq-make-money /bq-job-finder /bq-start /bq-productize
   Maintain   /bq-update /bq-skill-audit /bq-hooks /bq-budget /bq-taste /bq-forge /bq-eval
 

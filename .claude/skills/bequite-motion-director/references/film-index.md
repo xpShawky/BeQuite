@@ -100,7 +100,7 @@ Grade: **A** = top-tier, reuse; **B** = useful for one technique; **C** = weak o
 | lesson-higgsfield-ai-films | AI films that don't read as AI: style prefix, keyframe-first, batch-and-diagnose, ~1% keep rate |
 | trillo-notes-vfx-breakdown | AI as pre-production and compositing layers, light-to-plate |
 
-## Directions menu (pick 2-3 per film and say why)
+## Directions menu (offer as many as truly fit the brief, each with why; fields in `phases-and-artefacts.md` M2)
 
 | # | Direction | From | Feel | Cost |
 |---|---|---|---|---|

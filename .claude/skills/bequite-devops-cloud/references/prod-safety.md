@@ -1,17 +1,17 @@
 # Production safety: servers, migrations, runbook, cost (2026-11-21)
 
-These are hard human gates from the project rules. The agent may prepare, test on a copy and print commands; the user runs them.
+These are hard human gates from the project rules. The agent may prepare, test on a copy and show the exact commands. Reading runs freely. A change runs only after the user's explicit yes to the exact commands and the diff, one yes per action on production (`remote-targets.md`); otherwise the user runs it.
 
 ## Servers and VPS
 
-The agent never executes, even in auto mode:
+The agent never executes without its own explicit yes, even in auto mode:
 
 - SSH sessions that change state on a production host
-- `rm -rf`, `systemctl stop|restart|disable`, package upgrades on production
+- `systemctl stop|restart|disable`, package upgrades on production (and `rm -rf` on a server: refused)
 - edits under `/etc/`, Nginx or other proxy config, TLS certificate operations
 - user or SSH key changes, firewall rules, DNS records
 
-The agent may, after the user allows it: read logs (`journalctl -u <svc> --since "1 hour ago"`, `tail`), read status (`systemctl status`), read resources (`df -h`, `free -m`, `ss -tlnp`).
+The agent may, without a yes, on a target listed in `.bequite/state/REMOTES.md`: read logs (`journalctl -u <svc> --since "1 hour ago"`, `tail`), read status (`systemctl status`), read resources (`df -h`, `free -m`, `ss -tlnp`).
 
 ## Database migrations on shared or production databases
 

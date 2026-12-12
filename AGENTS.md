@@ -4,7 +4,7 @@ Entry point for any AI coding agent working **in this repository** (Claude Code,
 
 ## What this repo is
 
-The source of **BeQuite v4**, a markdown workflow pack: slash-command playbooks (`.claude/commands/`), skills (`.claude/skills/bequite-*/`), reference docs (`.claude/bequite/docs/`), a memory scaffold (`templates/bequite/`) and two installers (`scripts/install-bequite.{ps1,sh}`). There is no application to build or run; the "product" is the markdown plus the installers.
+The source of **BeQuite v5**, a markdown workflow pack: slash-command playbooks (`.claude/commands/`), skills (`.claude/skills/bequite-*/`), reference docs (`.claude/bequite/docs/`), a memory scaffold (`templates/bequite/`), the blocks the installers write into a project's `CLAUDE.md` and `AGENTS.md` (`templates/CLAUDE.bequite.md`, `templates/AGENTS.bequite.md`), and two installers (`scripts/install-bequite.{ps1,sh}`). The installers' agents option (`--agents`, `$env:BEQUITE_AGENTS`) runs `.claude/bequite/bin/bq-mirror.sh` (the PowerShell installer has its own copy of that step) so Codex, Cursor, Antigravity, Gemini CLI, OpenCode and Copilot CLI can run the same pack. There is no application to build or run; the "product" is the markdown plus the installers.
 
 ## Before you change anything
 
@@ -17,7 +17,11 @@ The source of **BeQuite v4**, a markdown workflow pack: slash-command playbooks 
 ```bash
 python3 scripts/bq_check.py
 bash -n scripts/install-bequite.sh
+bash -n .claude/bequite/bin/bq-mirror.sh
+bash -n .claude/bequite/bin/bq-migrate.sh
 ```
+
+When an installer or the mirror changes, test both installers end to end in a fresh folder (bash with `--from-local`, PowerShell through `[Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes(...)) | iex`), once with the default and once with the agents option set to `all`, and run each twice to show nothing is duplicated.
 
 `bq_check.py` checks installer safety (the PowerShell installer must stay pure ASCII with no BOM, no `param()` block and no `exit`), frontmatter, references, counts, the standard contract block in every action command, and gate names. Regenerate the contract block with `python3 scripts/bq_check.py --fix contract` instead of editing it by hand.
 
@@ -30,4 +34,4 @@ bash -n scripts/install-bequite.sh
 
 ## Using BeQuite with your agent in another project
 
-Per-agent setup (Antigravity, Gemini CLI, Cursor, Codex, Kimi, MiniMax, DeepSeek, Ollama and others): `.claude/bequite/docs/runbooks/INSTALL_FOR_OTHER_AGENTS.md`. Running the playbooks without slash commands: `.claude/bequite/docs/runbooks/USING_BEQUITE_OUTSIDE_CLAUDE_CODE.md`.
+Install with the agents option (`install-bequite.sh --agents all`, or `$env:BEQUITE_AGENTS='all'` on Windows): every command becomes a skill of the same name in `.agents/skills/` and the BeQuite rules go into the project's `AGENTS.md`. Setup per agent: `.claude/bequite/docs/runbooks/INSTALL_FOR_OTHER_AGENTS.md`. Daily use and continuing after another agent: `.claude/bequite/docs/runbooks/USING_BEQUITE_OUTSIDE_CLAUDE_CODE.md`. What each agent reads, with sources: `.claude/bequite/docs/specs/AGENT_COMPATIBILITY_MATRIX.md`.

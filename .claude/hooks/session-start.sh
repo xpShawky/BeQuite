@@ -26,6 +26,11 @@ field() { [ -f "$1" ] && sed -n "s/^\*\*$2:\*\* *//p" "$1" | head -n 1 | tr -d '
     if [ -f .claude/bequite/bin/bq-update.sh ]; then
       echo "Update check: $(bash .claude/bequite/bin/bq-update.sh 2>/dev/null | head -n 1)"
     fi
+    # after an update: the WHATS_NEW.md note, once per version (the update line above usually carries it already)
+    if [ -f .claude/bequite/bin/bq-migrate.sh ]; then
+      note="$(bash .claude/bequite/bin/bq-migrate.sh --notice 2>/dev/null | head -n 1)"
+      [ -n "$note" ] && echo "$note Work continues on the new concept: follow the new gates and commands from here."
+    fi
   fi
   echo "Every BeQuite command runs inside the pipeline (\`.claude/bequite/docs/architecture/PIPELINE.md\`): up to date, orient, references (creative work), research, options board, plan, approval, build, guard, verify, write back. No \"done\" without command + exit code + output, or UNVERIFIED."
   echo

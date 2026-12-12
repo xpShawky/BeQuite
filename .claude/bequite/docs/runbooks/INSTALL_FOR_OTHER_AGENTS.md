@@ -1,86 +1,77 @@
-# Installing BeQuite for Other AI Agents (per-agent setup)
+# Installing BeQuite for other agents
 
-BeQuite installs the same files everywhere — what differs per agent is **where that agent looks for instructions**. This runbook gives spec-kit-style setup for each supported agent, on Windows / macOS / Linux, in both **per-project** and **global** layouts. Usage after setup: `USING_BEQUITE_OUTSIDE_CLAUDE_CODE.md` · capability detail: `.claude/bequite/docs/specs/AGENT_COMPATIBILITY_MATRIX.md`.
+BeQuite is written for Claude Code and installs the same files everywhere. To use it in Codex, Cursor, Antigravity, Gemini CLI, OpenCode or GitHub Copilot CLI as well (for example to continue a project when one agent's usage runs out), add the agents option to the normal install. What each agent reads, with sources and dates: `.claude/bequite/docs/specs/AGENT_COMPATIBILITY_MATRIX.md` (checked 2026-12-12). Day-to-day use: `USING_BEQUITE_OUTSIDE_CLAUDE_CODE.md`.
 
-> **Honesty note:** third-party agents change their instruction-file mechanisms often. The bridge-file pattern below is mechanism-independent (plain markdown the agent is pointed at); where an agent-specific path is named, verify it against that tool's current docs before relying on it.
+## 1. Install with the agents option
 
-## 1. The two layouts
+Inside the project:
 
-**Per-project (recommended):** run the normal installer inside each project — every agent then finds `.claude/commands/` (playbooks), `.claude/skills/` (expertise), `.bequite/` (memory) in the repo it's working on.
-
+```bash
+# macOS / Linux / Git Bash: every supported agent
+curl -fsSL https://raw.githubusercontent.com/xpShawky/BeQuite/main/scripts/install-bequite.sh | bash -s -- --agents all
+# or only some of them
+curl -fsSL https://raw.githubusercontent.com/xpShawky/BeQuite/main/scripts/install-bequite.sh | bash -s -- --agents codex,cursor
+```
 ```powershell
-# Windows (inside the project)
+# Windows
+$env:BEQUITE_AGENTS = 'all'      # or 'codex,cursor,antigravity,opencode,copilot,gemini'
 irm https://raw.githubusercontent.com/xpShawky/BeQuite/main/scripts/install-bequite.ps1 | iex
 ```
-```bash
-# macOS / Linux (inside the project)
-curl -fsSL https://raw.githubusercontent.com/xpShawky/BeQuite/main/scripts/install-bequite.sh | bash
-```
 
-**Global (one source, many projects):** clone BeQuite once, then install per project from the local clone (faster, offline-capable, version-pinned):
+From a local clone: `install-bequite.sh --from-local <clone> --agents all`, or set `$env:BEQUITE_FROM_LOCAL` as well. On a project that already has BeQuite, add `--force` (or `$env:BEQUITE_FORCE=1`); memory in `.bequite/` is never overwritten.
 
-```powershell
-# Windows — global clone + per-project install from it
-git clone https://github.com/xpShawky/BeQuite.git "$env:USERPROFILE\.bequite-src"
-cd <your-project>
-& "$env:USERPROFILE\.bequite-src\scripts\install-bequite.ps1" -FromLocal "$env:USERPROFILE\.bequite-src"
-```
-```bash
-# macOS / Linux
-git clone https://github.com/xpShawky/BeQuite.git ~/.bequite-src
-cd <your-project>
-~/.bequite-src/scripts/install-bequite.sh --from-local ~/.bequite-src
-```
+Names: `claude` (the default, always included), `codex`, `cursor`, `antigravity`, `opencode`, `copilot`, `gemini`, or `all`. All six other agents read the same folder, so any name other than `claude` writes the same files; the names are saved in `.bequite/state/OTHER_AGENTS.md` and an update repeats them.
 
-Agents that can read arbitrary paths can also use the global clone's playbooks directly (read-only) while keeping per-project `.bequite/` memory — but per-project install is simpler and is the default recommendation. Update the global clone with `git -C ~/.bequite-src pull` then re-run the per-project install with `--force` (memory is preserved).
+## 2. What gets written
 
-## 2. The universal bridge file - AGENTS.md (now an industry standard)
-
-**Verified 2026-06-12 (https://agents.md):** AGENTS.md is a Linux Foundation (Agentic AI Foundation) standard used by 60,000+ projects and supported natively by OpenAI Codex, Cursor, Gemini CLI, GitHub Copilot, Zed, Warp, Windsurf, Aider, goose, Devin, JetBrains Junie, Google Jules, and VS Code - one bridge file covers nearly every non-Claude agent in the table below. Create it once per project at the repo root; for the few agents that read nothing automatically, paste the same block as the first session message:
-
-```markdown
-# BeQuite bridge — instructions for any AI coding agent
-
-This project uses BeQuite (workflow + skills + memory in markdown).
-Before acting, ALWAYS:
-1. Read `CLAUDE.md` (core operating rules — they apply to you regardless of model).
-2. Read `.bequite/state/PROJECT_STATE.md`, `CURRENT_MODE.md`, `CURRENT_PHASE.md`,
-   `WORKFLOW_GATES.md`, `LAST_RUN.md`, `CONTEXT_SUMMARY.md` (if present),
-   and the last 5 entries of `.bequite/logs/AGENT_LOG.md`.
-3. To run a BeQuite command, open `.claude/commands/bq-<name>.md` and follow it
-   as an exact procedure ($ARGUMENTS = my task description).
-4. Pick expert procedures from `.bequite/skills/SKILL_ROUTER.md` and read the
-   chosen `.claude/skills/bequite-*/SKILL.md` files.
-5. When unsure what's next: `.bequite/state/ORCHESTRATION_MAP.md` is the source of truth.
-6. Before claiming done: evidence (command + exit code + output). Never the words
-   "should work / probably / seems to". Unverified ⇒ say UNVERIFIED.
-7. After working: append to `.bequite/logs/AGENT_LOG.md`, update `LAST_RUN.md`, tick gates.
-8. Follow `.bequite/state/FRONTIER_REASONING_SUMMARY.md` (10 rules) at all times.
-NEVER: delete tracked code, touch secrets/auth/payments/migrations, push releases,
-or bypass `.bequite/state/WORKFLOW_GATES.md` without explicit human approval.
-```
-
-## 3. Per-agent setup
-
-| Agent | Where the bridge goes | Notes (Win/mac/Linux identical unless stated) |
+| Path | What | Safe to run again |
 |---|---|---|
-| **Claude Code** | none needed | native: slash commands + skills auto-attach + CLAUDE.md auto-load + optional hooks |
-| **Antigravity (Google)** | repo `AGENTS.md` (+ paste-block fallback); add BeQuite docs to its workspace context | IDE-agent pattern; verify its current rules-file name in product docs |
-| **Gemini CLI** | `GEMINI.md` at repo root with the same bridge content | Gemini CLI reads GEMINI.md project context; global: also `~/.gemini/GEMINI.md` pointing to the clone |
-| **Cursor** | `AGENTS.md` + a rule in `.cursor/rules/` (e.g. `bequite.mdc`) containing the bridge | pin `commands.md` + `COMMAND_ID_MAP.md` as docs context; Composer for multi-file playbook runs |
-| **Codex — CLI** | `AGENTS.md` at repo root | Codex-style agents read AGENTS.md natively; one playbook task per run works best |
-| **Codex — app/web (ChatGPT)** | `AGENTS.md` in the connected repo; for chat-only sessions paste the bridge + the playbook | one task per session; demand evidence per step |
-| **Kimi (Moonshot) agents** | paste-block as the session's first message (or its project-instructions field if available) | treat as Tier B per `LOW_COST_MODEL_RULES.md` unless proven otherwise |
-| **MiniMax agents** | same paste-block pattern | same tiering rule |
-| **DeepSeek (chat/coder)** | same paste-block pattern; for repo-connected modes use `AGENTS.md` | strong coder models still get Guard Pass on output |
-| **Ollama / local models** | paste-block prepended to every prompt by your wrapper script; ONE task per prompt | Tier C: drafts/boilerplate/demo-data only; follow `USING_BEQUITE_WITH_SMALLER_MODELS.md` |
-| **OpenClaw-style agents** | bridge in the agent's workspace instructions; map P0–P5 onto its task loop | hard gates MUST become explicit approval checkpoints |
-| **Hermes agents** | same as OpenClaw pattern | autonomous loops: Guard Pass before any auto-merge |
+| `.agents/skills/bequite-*/` | a copy of `.claude/skills/bequite-*/` | the pack's folders are replaced; other folders there are left alone |
+| `.agents/skills/<command>/SKILL.md` | one pointer skill per command (`bq-auto`, `bq-help`, `bequite`, ...): the command's name and description, and a body that says "open `.claude/commands/<command>.md` and follow it exactly" | rewritten each time; a skill of yours with the same name is skipped, never overwritten |
+| `AGENTS.md` | the BeQuite block between `<!-- BEQUITE -->` and `<!-- /BEQUITE -->` (source: `templates/AGENTS.bequite.md`) | only the text between the markers changes |
 
-## 4. Multi-agent projects (several agents, one repo)
+The command files stay the single source: editing `.claude/commands/bq-fix.md` changes what `$bq-fix` does in Codex too, with no second copy to keep in step.
 
-Safe by design: `.bequite/` is the shared memory — every agent reads it first and writes back, so agents see each other's work via `AGENT_LOG.md`/`LAST_RUN.md`. Rules: one agent works at a time per task (no concurrent edits to the same surface) · every agent obeys the same gates · disagreements between agents resolve via `ORCHESTRATION_MAP.md`, then the human.
+To refresh the mirror by hand (after editing skills, for example), from the project root:
 
-## 5. Roadmap (not built)
+```bash
+bash .claude/bequite/bin/bq-mirror.sh --agents all
+```
 
-`/bq-handoff agents` argument auto-generating AGENTS.md/GEMINI.md bridges + a Cursor rules template + the `bq` prompt-assembly wrapper — parked in `REMAINING_ROADMAP_TASKS.md` §E until cross-agent demand is real. Today's setup is copy-paste and takes ~2 minutes per project.
+## 2b. Optional: delegate skills
+
+Another author's skills (`amElnagdy/delegate-skills`, MIT) let this session hand a job to another agent's command-line tool and review the result. BeQuite uses them when they are installed and never copies them into the pack. The option is off by default:
+
+```bash
+install-bequite.sh --with-delegate
+```
+```powershell
+$env:BEQUITE_WITH_DELEGATE = '1'
+```
+
+After the normal install it looks for `codex`, `cursor-agent`, `agy`, `opencode`, `copilot`, `aider` and `claude` on the PATH. For the ones it finds, it runs one `npx --yes skills add amElnagdy/delegate-skills --skill <tool>-delegate ... --skill delegate-setup --global --agent claude-code --copy --yes`. If `npx` is missing, it prints the command and goes on. If the step fails, it warns and the BeQuite install still succeeds. These skills run with your agent's permissions, so review them before use. To see the command without running it, set `BEQUITE_DELEGATE_DRYRUN=1`. `/bq-doctor` shows which delegate skills are installed.
+
+## 3. Per agent
+
+| Agent | After the install | Call a command |
+|---|---|---|
+| **Codex** (CLI, IDE extension, ChatGPT desktop app) | nothing more: it reads `AGENTS.md` and `.agents/skills/` | `$bq-auto <task>` or `/skills`; in ChatGPT type `@` |
+| **Cursor** | nothing more | `/` in Agent chat, pick `bq-auto` |
+| **Antigravity** (app, IDE, CLI) | nothing more: it reads `AGENTS.md` (and `GEMINI.md`) and `.agents/skills/` | `/bq-auto <task>` in the app and the CLI |
+| **Gemini CLI** | add `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` to `.gemini/settings.json` so it reads `AGENTS.md` (the installer prints this line and does not edit your settings) | no explicit call is documented: ask for the skill by name and approve its activation |
+| **OpenCode** | nothing more | `@bq-auto <task>` |
+| **GitHub Copilot CLI** | nothing more | `Use the /bq-auto skill to <task>` |
+| **Any other agent with file access** | point it at `AGENTS.md` | "Open `.claude/commands/bq-auto.md` and follow it exactly; my task is: ..." |
+
+Plain chat models without file access: paste the BeQuite block from `AGENTS.md`, the command file and the state files, and copy the results back by hand.
+
+## 4. Several agents on one project
+
+`.bequite/` is the shared memory. One agent works at a time on a task. Each one reads the BeQuite block in `AGENTS.md`, `.bequite/ACTIVE.md` (with its Next step line), the tail of the active work's `log.md` and `.bequite/state/LAST_RUN.md` before acting, and writes the next step back before a long step and after every finished step. All of them obey the same gates.
+
+## 5. What does not carry over yet
+
+- The pack's safety hooks run only in Claude Code. Other agents have their own hook systems (listed in the matrix); BeQuite ships no hooks for them.
+- Subagents are Claude Code's. Elsewhere the independent judge and verifier run as a fresh session that did not do the work.
+- Cursor, OpenCode and Copilot CLI also read `.claude/skills/`, so the `bequite-*` skills can be listed twice there (behaviour UNVERIFIED).
+- Removing an agent later does not delete `.agents/skills/`; delete the folders yourself if you no longer want them.

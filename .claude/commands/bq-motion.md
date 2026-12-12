@@ -37,18 +37,19 @@ Examples: `/bq-motion "Launch film for our app, Apple-style, 45s, 16:9 + 9:16"` 
 | Phase | Output | Stops for the user |
 |---|---|---|
 | M0 Brief | `brief.md`: goal, audience, the one feeling, platforms, length, budget/credit ceiling, assets, what the product really does today, tools on this machine | asks only the questions that change the plan |
-| M1 References | 2-3 options from `motion-library/INDEX.md` ("we could do it like X, or like Y, because ...") + any new references studied | - |
-| M2 Script + beats | script, story shape, beat sheet (≤ 3 s per beat), per-line type treatment, honesty check | ✋ `SCRIPT_APPROVED` |
-| M3 Style lock | 2-3 styleframes of the same key frame → Motion DNA | ✋ `STYLE_LOCKED` |
+| M1 References | `references.md`: juried work from `motion-library/INDEX.md` and new studies, five kept plus a low anchor, measured (cuts, move durations, holds) and ranked | `REFERENCES_STUDIED` |
+| M2 Directions, then script + beats | `directions.md`: as many directions as are truly different and good, never padded to a number and never cut to fit one; then script, story shape, beat sheet (≤ 3 s per beat), per-line type treatment, honesty check | ✋ `DIRECTION_SELECTED` · ✋ `SCRIPT_APPROVED` |
+| M3 Style lock | styleframes of the same key frame, as many as are truly different and good (never padded or cut to a number), checked at phone size → Motion DNA, every line with its source | ✋ `STYLE_LOCKED` |
 | M4 Tool + render plan | engine per shot with reasons, render plan, disk/GPU budget, every paid credit priced | ✋ `RENDER_PLAN_APPROVED` |
-| M5 Animatic | timing with a free scratch voice; stills + contact sheet | - |
-| M6 Build rounds | contact sheet + phone-size preview per round; version table | ✋ `PICTURE_LOCKED` |
+| M5 Animatic | timing with a free scratch voice; stills + contact sheet; one gold-example shot finished to the Motion DNA and approved before any batch of shots is built | ✋ the gold example |
+| M6 Build rounds | contact sheet + phone-size preview per round; version table; `bq-judge` on a frame strip before picture lock | `JUDGE_DONE` · ✋ `PICTURE_LOCKED` |
 | M7 Voice + sound | auditions in the mix, music edit to picture, sparse SFX, master −14 LUFS | ✋ before any paid credit · ✋ `AUDIO_APPROVED` |
 | M8 Render + QC | ✋ yes before the full master; QC commands + output in `evidence.md` | `FINAL_QC_PASS` |
 | M9 Delivery | real recuts per platform (reframed, not letterboxed), captions, posts (Instagram, TikTok, Facebook, LinkedIn), comment-to-DM plan, making-of guide | ✋ `DELIVERY_APPROVED` · the user does all posting |
 
-4. **Plan first, always.** In auto mode the run may continue through M0-M1 and the M5-M6 build rounds, but it always stops at M2, M3 and M4 so the user approves the plan before anything is built, and at every other ✋.
-5. **Before you claim a phase is done**, show the evidence: contact sheet paths, preview paths, QC command + output. A phase without evidence stays open.
+4. **The creative loop.** The phases are the stages of `bequite-human-taste`: M0 is stage 0 (set the four creative gates to pending), M1 is stage 1, M2 opens with stage 2 (the owner's pick of a direction is `DIRECTION_SELECTED`), M3 is stage 3, M4 to M6 are stages 4 and 5, and before picture lock the `bq-judge` subagent runs in its own context on a frame strip with cut times and move durations, the five references, `directions.md`, the Motion DNA and the motion ladder, never the builder's notes (stage 6, `JUDGE_DONE`). M8 is stage 7 (`HUMAN_TEST_PASSED` on the owner's words) and M9 ends with stage 8 (`/bq-taste review`). **Gold example first:** one finished shot is approved before any batch of shots is built.
+5. **Plan first, always.** In auto mode the run may continue through M0-M1 and the M5-M6 build rounds, but it always stops at M2 (the direction and the script), M3 and M4 so the user approves the plan before anything is built, and at every other ✋.
+6. **Before you claim a phase is done**, show the evidence: contact sheet paths, preview paths, QC command + output. A phase without evidence stays open.
 
 ## Honesty and safety
 

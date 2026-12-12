@@ -26,7 +26,7 @@ Side-stripe borders (`border-left/right >1px` colored) · gradient text (`backgr
 
 ## Domain rules ported
 
-- **Type:** 5-size system, scale ratio ≥1.25, body ≥16px, measure 45–75ch, line-height 1.1–1.2 headings / 1.5–1.7 body, ≤3 families, hierarchy = size+weight+color+space, all-caps only ≤4-word labels at 0.05–0.12em, `text-wrap: balance` on h1–h3.
+- **Type:** 5-size system, scale ratio ≥1.25, body ≥16px, measure 45–75ch, line-height 1.1–1.2 headings / 1.5–1.7 body (corrected 2026-12-12 by measurement: display 0.95–1.1, body 1.4–1.55; see `visual-qa-checklist.md`), ≤3 families, hierarchy = size+weight+color+space, all-caps only ≤4-word labels at 0.05–0.12em, `text-wrap: balance` on h1–h3.
 - **Color:** OKLCH; contrast floors (body 4.5:1, large/UI 3:1, placeholder also 4.5:1); palette roles (primary/neutral 9–11/semantic/surface); 60-30-10 by visual weight; tinted neutrals toward brand hue; no cream-default; gray-on-color banned; dark-mode = vary lightness not invert.
 - **Space:** 4pt scale; rhythm by contrast (8–12 within, 48–96 between, never uniform); 3:1 hierarchy ratio; flex for 1D / grid for 2D; cards are lazy, nested cards always wrong; semantic z-index scale.
 - **Motion:** 100/300/500 timing, exit ≈75% of entrance; exponential ease-out, no bounce/elastic; animate transform+opacity only; stagger ≤500ms total; reveal-safety; mandatory reduced-motion; never animate `img` on hover.

@@ -41,7 +41,21 @@ Caveat: in an AI niche many top posts are themselves templated or machine-assist
 
 **Dropped as a tell**
 - "No particles": the model used them at the human rate. Check which particles and where, not whether.
-- Formal Arabic in itself: fine where the page writes formally; many human tech posts are MSA with emoji.
+- Formal Arabic in itself: fine where the page writes formally; many human tech posts are MSA with emoji. Confirmed on pages (2026-12-12): modern standard Arabic is right for pan-Arab pages and for trust and legal lines, and native Gulf brands keep their trust facts formal under a dialect button. The register is chosen per line by the market, the line's job, the medium and the brand's level, with `bequite-localization-rtl`; it is a tell only when it does not match that choice (stiff Fusha where the market's people speak dialect, as in a social post or a menu line).
+
+## Translation tells (pages and pieces, 2026-12-12)
+
+Found on 35 English-Arabic pairs from four bilingual brands and on the exam pages, measured by hand. Professionals rebuild every line that carries feeling and translate only labels, UI status, numbers, ingredients and legal facts (one global brand rebuilt 9 of 9 turn lines; one regional brand translated 5 of 6 lines and its Arabic reads as a translation). The method (concept first, Arabic written from the concept, back-translation, native read-aloud) lives in `bequite-localization-rtl`.
+
+| # | Tell | Example | Instead |
+|---|---|---|---|
+| T1 | English sentence shapes poured into Arabic: noun fragments with full stops, "X. Y." pairs | "أربع فروع. ورقم واحد." | one spoken sentence or a comma; this is tell 1 above at page scale |
+| T2 | Calqued English formulas | "العصير مجرد البداية."، "ليس مجرد ... بل ..."، "من ... إلى ..." | say the thing in the market's words; one "ليست مجرد" on a page full of numbers is a choice, the density is the tell |
+| T3 | Half-way dialect: formal grammar with one dialect word, or dialect missing its marker | "تتقطّع لما تطلب" (Egyptian says "بتتقطّع") | the whole sentence in one register: "بنقطّعها قدامك" or "تُقطَّع عند الطلب" |
+| T4 | The stock translated verbs | "اكتشف"، "احصل على"، "استمتع بـ"، "عيش تجربة" | the real action: "اطلب"، "شوف"، "اقبض" |
+| T5 | English images translated word for word | "جيلاتو غرقان في الإسبريسو" (from "drowned in espresso") | the dish and what happens to it: "سكوب جيلاتو وعليه شوت إسبريسو سخن" |
+
+The check: translate the Arabic back into English word by word. If it gives the English line, it is a translation; rewrite it unless it is a label, a status, a number, an ingredient or a legal fact.
 
 ## From the research (for longer or formal Arabic)
 

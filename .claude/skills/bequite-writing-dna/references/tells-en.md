@@ -19,6 +19,22 @@ Structure outlasts vocabulary: word lists change with every model generation (Wi
 13. Chat residue ("Great question", "I hope this helps"), knowledge-limit disclaimers.
 14. Even sentence lengths. Mid-2026 models write short sentences in a strict 8-20 word band with many full stops and commas (Wikipedia): uniform short is the new uniform long.
 
+## Page-level checks (landing pages, product pages, menus; measured 2026-12-12)
+
+The list above was built on posts and prose. On a page the same habits show up as a share across the headings, so a page is judged as a whole, not line by line. Sample: 46 live professional pages (35 English), 354 English headings, 41 heroes coded by hand, captured 2026-12-12. These are ranges, not targets; the full method is in `bequite-hooks-and-copy`.
+
+| Check | What a machine page does | Professional range | How to run it |
+|---|---|---|---|
+| Shape share across headings | one shape on most headings (the generic exam page: 80% short lines ending in a full stop) | short full-stop lines 18% of headings; labels and caps labels 47% | sort the headings by shape and count; over half in one shape needs a reason |
+| Turn-line share | turn lines (short full-stop lines plus "X. Y." pairs) on most headings | median 12.5% per page; phones up to 57%, each line carrying a feature | count per page; every turn line must pass the swap test |
+| Swap test | lines that fit any brand in the category | a name, number, place or process only this brand has | put a competitor's name in the hero, each turn line and three item lines |
+| Hero block specificity (0 to 3) | a quality claim with no number, name or process | mean 1.54 on 41 heroes; devices 2.0 | count number, name, place, process, own noun across the headline and subhead; 0 fails |
+| Subhead job | a second slogan under the first | the fact, what it is, or the objection removed | name the subhead's job before writing it |
+
+Tell 2 above ("one-line closers and dramatic fragments") is the main tell on landing pages, but on a page it is the share that marks it: one fragment on a page of labels is a style, the same fragment on 80% of headings is the machine. Line-level rates on professional headings: fragment pair 5.1%, virtue word 2.5%, participle tail ("Gelato, drowned in espresso.") 1.1%, mirrored pair ("Real cups, real fruit.") 0.6%, not-X-but-Y 0.3%.
+
+Do not over-correct on a page either: short fragment headlines, a literal rule of three and one not-X-but-Y on a page full of numbers all appear on professional pages. Replacing every heading with a plain label removes the tell and can leave no voice.
+
 ## Vocabulary by period (Wikipedia, "High density of AI vocabulary words")
 
 - 2023 to mid-2024: additionally, boasts, crucial, delve, intricate, interplay, landscape, meticulously, pivotal, tapestry, testament, underscore, vibrant.

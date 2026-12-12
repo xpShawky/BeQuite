@@ -26,6 +26,8 @@ Not for a new page or feature (`/bq-feature`), several design directions (`/bq-u
 
 Needs `BEQUITE_INITIALIZED` and a frontend in the project. An edit that touches more than one section re-runs the Design Continuity Gate on those sections (`DESIGN_CONTINUITY_PASS`). No browser tool is installed for this command: it uses the best one this session already has and says which.
 
+**The creative loop.** Visible output follows the `bequite-human-taste` loop (references, directions the owner picks, the judge, the owner's verdict); small edits use the quick loop (three references, one-line directions in chat, a line-up only).
+
 ## Steps
 
 1. **Detect** the stack and the dev command from the manifest; start the dev server only if the project has one and it needs no secrets the agent lacks.

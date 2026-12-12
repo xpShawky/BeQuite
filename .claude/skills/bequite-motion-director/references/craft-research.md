@@ -85,7 +85,7 @@ Source-quality legend: **[P]** primary (the maker, platform, or official docs) Â
 
 ### 2.3 Practical takeaways for /bq-motion type
 - Pair kinetic type with real UI captures. Text-only films are declining in software marketing; type layered over genuine product states, with selection boxes and cursors, is rising (ManvsMachine for Canva, advids data).
-- Add a texture pass (grain, halftone, slight boil) as an intentional signal (BUCK), which also breaks the sterile AI sheen (section 3).
+- Plan texture (grain, halftone, slight boil) from the style frames on, as part of the medium (BUCK). Corrected 2026-12-12: texture added at the end as a filter over finished animation is itself a tell; a working designer's 2026 picks praise texture that is planned from the start and stays under the image (`motion-failure-modes.md` section 5).
 - Keep on-screen text at 5â€“10 words per second in short form (TikTok official). For launch films, a few serif words sitting on the anchor, as in the Opus film, stays well under that ceiling.
 
 ---

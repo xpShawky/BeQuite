@@ -25,6 +25,8 @@ A route into `PIPELINE.md` stages 0, 1, 3 (scoped), 4, 5, 6, 7, 8, 9, 10 for one
 
 `BEQUITE_INITIALIZED`; the work's `PLAN_APPROVED` before build (auto mode states the plan and continues for safe, scoped work). UI types (1 frontend UI, 8 admin panel, 9 dashboard) also need `DESIGN_DNA_LOCKED` before build and set `DESIGN_CONTINUITY_PASS` and `VISUAL_QA_DONE` before done. Motion, video or 3D on the web adds `PERF_BUDGET_PASS`.
 
+**The creative loop.** Visible output follows the `bequite-human-taste` loop (references, directions the owner picks, the judge, the owner's verdict); small edits use the quick loop (three references, one-line directions in chat, a line-up only).
+
 ## Steps
 
 1. **Orient.** New work folder (`/bq-work new "<title>" type=feature`) unless the feature belongs to the active work.

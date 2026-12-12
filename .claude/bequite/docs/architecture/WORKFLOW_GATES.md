@@ -41,11 +41,11 @@ A gate has exactly one spelling: the one in the ledger or the work template. `sc
 | Research Only | initialized, mode | clarify, research | none | none | none | snapshot |
 | Release Readiness | initialized, mode | none | none | all, plus audit | all | snapshot |
 
-Creative work adds its own: `REFERENCES_STUDIED` before any creative output, `HUMAN_TEST_PASSED` before delivery, and for films `SCRIPT_APPROVED`, `STYLE_LOCKED`, `RENDER_PLAN_APPROVED`, `PICTURE_LOCKED`, `AUDIO_APPROVED`, `FINAL_QC_PASS`, `DELIVERY_APPROVED`.
+Creative work adds its own, set to pending as soon as the output is visible to a person: `REFERENCES_STUDIED` and `DIRECTION_SELECTED` (the owner picked a direction) before any final output, `JUDGE_DONE` (an independent verdict beside the references) and `HUMAN_TEST_PASSED` before delivery, and for films `SCRIPT_APPROVED`, `STYLE_LOCKED`, `RENDER_PLAN_APPROVED`, `PICTURE_LOCKED`, `AUDIO_APPROVED`, `FINAL_QC_PASS`, `DELIVERY_APPROVED`.
 
 ## Commands outside the lifecycle
 
-These need only `BEQUITE_INITIALIZED`, set no phase and do not change the mode: `/bequite`, `/bq-help`, `/bq-explain`, `/bq-suggest` (read-only); `/bq-presentation`, `/bq-content`, `/bq-watch`, `/bq-dna`, `/bq-job-finder`, `/bq-make-money`, `/bq-offer`, `/bq-start` (their own memory folders); `/bq-update`, `/bq-hooks`, `/bq-budget`, `/bq-taste`, `/bq-forge`, `/bq-eval`, `/bq-skill-audit` (maintenance). Running one in the middle of a feature leaves the feature's mode and gates as they are.
+These need only `BEQUITE_INITIALIZED`, set no phase and do not change the mode: `/bequite`, `/bq-help`, `/bq-explain`, `/bq-suggest` (read-only); `/bq-presentation`, `/bq-content`, `/bq-watch`, `/bq-dna`, `/bq-job-finder`, `/bq-make-money`, `/bq-offer`, `/bq-start` (their own memory folders); `/bq-update`, `/bq-hooks`, `/bq-budget`, `/bq-taste`, `/bq-forge`, `/bq-eval`, `/bq-skill-audit` (maintenance); `/bq-team`, `/bq-operator`, `/bq-remote` (they keep their own stops: approvals for the team, an explicit yes for anything that changes a server). Running one in the middle of a feature leaves the feature's mode and gates as they are.
 
 ## Hard human gates
 

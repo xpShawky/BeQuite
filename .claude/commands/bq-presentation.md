@@ -39,6 +39,8 @@ A word is a setting only as `key=value` or in a leading `[...]` block. In "a lec
 
 Needs `BEQUITE_INITIALIZED` and any source paths to exist. Hard human gates: installing a library or tool (each needs the ten decision questions and a yes), using brand assets the user has no rights to, publishing to any cloud slide service, and picking the winning variant. The plan is approved before any slide is built.
 
+**The creative loop.** Visible output follows the `bequite-human-taste` loop (references, directions the owner picks, the judge, the owner's verdict); small edits use the quick loop (three references, one-line directions in chat, a line-up only).
+
 ## Steps
 
 1. **Parse** the request and settings; write `.bequite/presentations/PRESENTATION_BRIEF.md` (topic, audience, duration, format and why, strict or creative, sources).

@@ -2,27 +2,27 @@
 
 **When confused, conflicted, or a capability is missing: come here first.** A compact index of one-liners and pointers; details live in the files named. Model doc: `.claude/bequite/docs/architecture/BEQUITE_ORCHESTRATION_MODEL.md`. Used by: bequite, suggest, discover, plan, auto, implement, review, verify, skill-audit (and both routers on a conflict).
 
-## 1-5. Commands (55 in three packs; full map: `.bequite/commands/COMMAND_ID_MAP.md`)
+## 1-5. Commands (56 in three packs; full map: `.bequite/commands/COMMAND_ID_MAP.md`)
 
 - **W0 setup:** bequite (update check + menu) · init · discover · doctor · mode · new · existing · work
-- **W1 framing:** clarify · research · scope (+from-interview, intake) · plan (+from-issues, delegate) · spec · multi-plan
+- **W1 framing:** clarify · research · scope (+from-interview, intake) · plan (+from-issues, delegate) · spec · multi-plan (the council through a lane, or paste)
 - **W2 build:** assign (+delegate) · implement · feature (+demo-data) · fix · uiux-variants · live-edit
 - **W3 quality:** test (+from-spec, fixtures) · audit (+client) · review (+delegate, persona) · red-team
 - **W4 release:** verify (+regressions, drift) · release (+readiness, announce, proof, demo-video) · changelog
 - **W5 memory:** memory · recover · handoff (+client)
 - **N navigation:** help · explain · suggest (main navigation assistant)
-- **O orchestrator:** auto (intents incl. `motion`; `phase=P0..P5`)
-- **C core capabilities:** writing-dna · knowledge (build, ask, rag-plan, export, recording, reference, integrate, automation) · team (command center) · operator (Telegram)
-- **C studio:** presentation · motion · content (radar, study, script, produce, package, queue, from-work, brand-kit, community, course) · watch · dna
+- **O orchestrator:** auto (intents incl. `motion`, `design`, `copy`, `agent`, `remote`; creative intents stop at `DIRECTION_SELECTED`; `phase=P0..P5`)
+- **C core capabilities:** writing-dna · knowledge (build, ask, rag-plan, export, recording, reference, integrate, automation) · team (command center; init templates, now, drill, retro) · operator (Telegram) · agent (design, review, team) · remote (targets, status, logs, diff, apply)
+- **C studio:** presentation · motion · design (stills: sketch, finish, judge) · content (radar, study, script, produce, package, queue, from-work, brand-kit, community, course) · watch · dna
 - **C business:** offer (offer, proposal, local-business, pain-radar, business-system) · make-money · job-finder · start · productize
 - **M maintenance and harness:** update (also automatic at every command) · skill-audit · hooks · budget · taste · forge · eval
 
-**Near-miss boundaries (conflict killers):** audit = whole project vs review = a diff · spec = one page vs scope = boundaries vs plan = blueprint · bequite = menu vs suggest = advisor · offer pain-radar = find problems vs make-money = find earning routes · offer proposal = one client vs offer = a standing package · content = one piece vs team = a standing team · watch = one video vs dna = a niche's format · verify = does it work vs release readiness = should it ship.
+**Near-miss boundaries (conflict killers):** audit = whole project vs review = a diff · spec = one page vs scope = boundaries vs plan = blueprint · bequite = menu vs suggest = advisor · offer pain-radar = find problems vs make-money = find earning routes · offer proposal = one client vs offer = a standing package · content = one piece vs team = a standing team · agent = design a new agent or team vs team = run one · design = a still vs motion = a film vs uiux-variants = a screen · remote = a server from this session vs release = prepare a release · watch = one video vs dna = a niche's format · verify = does it work vs release readiness = should it ship.
 
-## 6. Skills (38 in three packs; registry: `.bequite/skills/SKILL_REGISTRY.md`, router: `SKILL_ROUTER.md`)
+## 6. Skills (41 in three packs; registry: `.bequite/skills/SKILL_REGISTRY.md`, router: `SKILL_ROUTER.md`)
 
-**core:** orchestrator (routes, operating card, subagent cost rule) · context-engineer · anti-hallucination · guard-pass · researcher · project-architect · product-strategist · backend-architect · database-architect · security-reviewer · devops-cloud · testing-gate · release-gate · problem-solver · frontend-design-system (master) · ux-ui-designer · frontend-quality · live-edit · localization-rtl (auto-attach) · automation (official API first, Scrapling default) · delegation (strong plans, cheap builds, second plans) · writing-dna · human-taste (reference-first, the human test) · agent-team · skill-auditor · updater
-**studio:** motion-director · kinetic-type (BQ Kinetic engine) · sound-voice · render-pipeline · presentation-builder · video-intel · trend-radar · format-dna · hooks-and-copy · publish-prep
+**core:** orchestrator (routes, operating card, subagent cost rule) · context-engineer · anti-hallucination · guard-pass · researcher · project-architect · product-strategist · backend-architect · database-architect · security-reviewer · devops-cloud · testing-gate · release-gate · problem-solver · frontend-design-system (master) · ux-ui-designer · frontend-quality · live-edit · localization-rtl (auto-attach) · automation (official API first, Scrapling default) · delegation (strong plans, cheap builds, second plans) · writing-dna · hooks-and-copy (page and product copy; hooks, titles, captions) · human-taste (the creative loop, the ladder, the judge) · image-direction (art-directing an image model) · agent-team · agent-builder (designs an agent or a team before it is built) · skill-auditor (and outside skills) · updater
+**studio:** motion-director · kinetic-type (BQ Kinetic engine) · sound-voice · render-pipeline · presentation-builder · video-intel · trend-radar · format-dna · publish-prep · graphic-design (stills: posters, covers, social graphics, marks, key visuals)
 **business:** make-money · job-finder
 
 ## 7. Auto Mode rules → `.bequite/state/AUTO_MODE_RULES.md`
@@ -47,7 +47,7 @@ No fitting command/skill ⇒ emit `Missing Capability Detected:` block (needed �
 Contract step 12 (`COMMAND_EXECUTION_CONTRACT.md`); IDs are the shared vocabulary; capability suggestions only on task signals; gates never bypassed, blocked items appear under do-not-run-yet with the gate named.
 
 ## 16. Work folders + motion
-Every piece of work lives in `.bequite/work/NNNN-slug/` (brief · research · spec · plan · tasks · gates · evidence · review · verify · log); `ACTIVE.md` points at it; gates are per work; `/bq-work close` converges, merges spec deltas into `.bequite/specs/` and archives. Spec: `.claude/bequite/docs/architecture/WORK_FOLDERS.md`. Video/film requests route to C18 `/bq-motion` (skills motion-director + kinetic-type + sound-voice + render-pipeline); website motion routes to frontend-design-system `web-motion.md` (PERF_BUDGET_PASS). Creative work is plan-first even in auto mode.
+Every piece of work lives in `.bequite/work/NNNN-slug/` (brief · research · spec · plan · tasks · gates · evidence · review · verify · log); `ACTIVE.md` points at it; gates are per work; `/bq-work close` converges, merges spec deltas into `.bequite/specs/` and archives. Spec: `.claude/bequite/docs/architecture/WORK_FOLDERS.md`. Stills (posters, covers, social graphics, ads, key visuals, marks) route to C25 `/bq-design`. Video/film requests route to C18 `/bq-motion` (skills motion-director + kinetic-type + sound-voice + render-pipeline); website motion routes to frontend-design-system `web-motion.md` (PERF_BUDGET_PASS). Creative work is plan-first even in auto mode.
 
 ## 15. Skills-first + execution profile + post-phase verify
 Every command (workflow + capability + maintenance; trivial reads exempt) announces its `Skill Selection:` block BEFORE acting. `/bq-plan` records skills per phase; `/bq-assign` records per task + an Execution Profile (recommended model+tier · effort · confidence — `.claude/bequite/docs/architecture/TASK_EXECUTION_PROFILE.md`). `/bq-discover`+`/bq-research` may recommend a VERIFIED external skill on a real gap (user-approved install only). After each phase/task: select verification skills + run tests/verify with evidence before advancing (failure → `/bq-fix`). BeQuite recommends models, never switches them.

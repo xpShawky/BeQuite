@@ -13,6 +13,8 @@ Read-only. Never edits files.
 3. End with three starting points that fit the current state (read `.bequite/state/CURRENT_PHASE.md` and `.bequite/ACTIVE.md`), for example:
    - nothing set up yet → `/bq-init`, then `/bequite`
    - an idea for a film or reel → `/bq-motion "<idea>"`; a post or a Short → `/bq-content radar "<niche>"`
+   - a poster, a cover or a logo → `/bq-design "<brief>"`; an agent or a team for a purpose → `/bq-agent design "<purpose>"`
+   - a server to check or deploy to → `/bq-remote targets`, then `/bq-remote status`
    - a video to understand → `/bq-watch "<link>"`; a team that works on its own → `/bq-team init`
    - not sure → `/bq-suggest "<what you want>"`
 

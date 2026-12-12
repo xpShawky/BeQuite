@@ -2,7 +2,7 @@
 
 Load this for any site with scroll animation, pinned scenes, frame sequences, video, 3D or "Apple product page" storytelling. It pairs with `cinematic-ui-checklist.md` (when motion is worth it at all) and `visual-qa-checklist.md` (how to look at the result). It sets the targets and adds the `PERF_BUDGET_PASS` gate.
 
-Sources: a real project post-mortem (a scroll-storytelling site that was slow on phones: about 3.3 MB before the first scroll, 95 unsized images, a scroll handler that re-measured 34 elements per event, a canvas loop that never stopped), plus web.dev Core Web Vitals, MDN scroll-driven animations, the View Transitions API, and the React Three Fiber performance guide. Library sizes are UNVERIFIED until checked on the registry in the session.
+Sources: a real project post-mortem (a scroll-storytelling site that was slow on phones: about 3.3 MB before the first scroll, 95 unsized images, a scroll handler that re-measured 34 elements per event, a canvas loop that never stopped), plus web.dev Core Web Vitals, MDN scroll-driven animations, the View Transitions API, and the React Three Fiber performance guide. Sections 6 to 12 come from a web-motion study (2026-12-11 and 12): 16 sites measured in the browser (a probe sampling every animation frame of fresh reveals), the CSS and scripts of 17 sites scanned for curves, durations and reduced-motion blocks, 8 Sites of the Day of December 2026 measured, the default transitions read in the Motion library's source code, Material 3 spring tokens read in its source, Apple's spring guidance (WWDC23), W3C SC 2.3.3 and four design engineers' published rules. Library sizes are UNVERIFIED until checked on the registry in the session.
 
 ---
 
@@ -21,7 +21,7 @@ Pick a few of these per site and keep them consistent. Taste goes in the `Motion
 | Video inside type or logo | footage plays inside a mask | hero moments | one muted `playsinline` clip with a poster; mask stays still |
 | Real 3D | a model the user can rotate or that reacts | configurators, real 3D products | WebGL/WebGPU only when a pre-render can't do it (see §4) |
 
-Restraint rules: one hero effect per screen; motion explains the product, never decorates; content first. If removing the animation loses no meaning, it is decoration.
+Restraint rules (for product and marketing pages): one hero effect per screen; motion explains the product, never decorates; content first. If removing the animation loses no meaning, it is decoration. "One motion per screen, text never animates" was measured on product companies' sites; on a brand, launch or studio brief it under-delivers, because juried experience sites move type through line masks, pin long scenes and run a canvas. Choose the target by brief in section 6 and never mix the two on one page.
 
 ## 2. Choosing the technique (tool-neutral, cheapest first)
 
@@ -83,3 +83,23 @@ Smooth-scroll libraries (Lenis and similar) are optional; never make content unr
 ## 5. Tools to see and measure (any available tier)
 
 Built-in browser pane (local previews, screenshots, resize to a phone viewport) · Claude in Chrome (real sites, console, network, GIF recording of the scroll) · Lighthouse CLI or DevTools · computer use for a native browser or device mirror. Prefer what is already available; never auto-install.
+
+## 6. Choose the motion target by brief (two languages, never mixed)
+
+| | Product and marketing page | Brand experience, launch, studio site |
+|---|---|---|
+| Who it was measured on | Apple, Stripe, Linear, Vercel, Raycast, Cursor, Google Antigravity, Framer (2026-12-11) | Awwwards Site of the Year 2024 and 2025, 8 Sites of the Day of December 2026, award studios' own sites |
+| What moves | one product demonstration per screen (a looping illustration, a video that grows, a hero frame that settles, one 3D mark); text still on 7 of 8 tech sites; Apple moves section headlines once | a full-screen canvas or WebGL world (16 of 18 read 2025-2026 winners), type revealed through line masks, sideways galleries from vertical scroll, ambient loops |
+| Scroll | native; scroll-linked only for the hero moment; pinned chapters 2.2-3.4 viewports | smooth scroll (Lenis on 17 of 28 measured award pages); pinned tracks of 2-6.5 viewports, pages of 19-57 viewports |
+| Entrance | headline at first paint; no preloader | a designed preloader or gate is part of the piece (9 of 18 winners) |
+| Declared transitions (median) | about 220 ms | about 450 ms |
+| Curve | one or two house curves (`web-motion-choices.md` section 3) | one slow signature curve, arriving early (90% point 0.54-0.60) |
+
+Pick the column from the job card before any reference is measured (`web-method.md` section 3). A product page with a smooth-scroll library and a preloader, or a launch page with one 30 px fade per section, is the wrong target, not a style. Both columns keep the floors in section 7. Which animation to use when, durations, curve families, scroll mechanics and the tool-default tells are in `web-motion-choices.md`.
+
+## 7. Floors (every target)
+
+- **Performance tiers** (Motion's author's tier list): S transform, opacity, clip-path, small filters and CSS scroll or view timelines (compositor); A the same driven by JS; C paint (colours, gradients, masks, radius, variables on `html`, View Transitions); D layout (width, height, margin, top); F read-write thrashing. Stay in S and A inside scroll frames. One leading SaaS page runs its hero with a native CSS scroll timeline and no library.
+- **Reduced motion is engineering:** one payments site ships 91 `prefers-reduced-motion` blocks, a developer platform 35, a hardware page 37. Replace travel, scale, parallax and loops with fades; keep feedback. Opacity and colour changes are not "motion" under WCAG 2.2 SC 2.3.3. Write the reduced version first.
+- Motion that plays by itself for more than 5 s needs a pause control (WCAG 2.2.2).
+- **Checks before done:** count animated elements per screen in a scroll recording (product: one hero move plus one supporting move); every transition names its curve token (`web-motion-choices.md` section 3); no library transition left at default; UI 150-300 ms, reveals 800 ms or less; reduced motion toggled at the OS; no Layout or Paint in scroll frames and 55 fps or more on every scrubbed section (section 3); the same scroll beside the top reference at the same viewport, counts and durations within its range.

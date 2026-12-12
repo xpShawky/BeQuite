@@ -46,6 +46,10 @@ Not: inside a step whose route is already fixed, or for read-only commands with 
 | slides | `/bq-presentation` |
 | a film, ad or reel | `/bq-motion`; website motion goes to `bequite-frontend-design-system` |
 | content to post | `/bq-content`; a standing team: `/bq-team` |
+| a poster, a cover, a logo, a social graphic, an ad, a key visual, an illustration set | `/bq-design` (the `bequite-human-taste` loop with `bequite-graphic-design`; `bequite-image-direction` for a generated plate) |
+| page and product copy (hero, headings, items, buttons, words on an image) | `/bq-auto copy` (`bequite-hooks-and-copy` through the loop) |
+| build an agent, a multi-agent system or an expert agent | `/bq-agent design`; a standing team after the spec: `/bq-team` |
+| a remote server (status, logs, deploy) | `/bq-remote`; reading needs no yes, every change does |
 | a video to understand | `/bq-watch`; a niche's winning format: `/bq-dna` |
 | income / jobs / turning work into a product | `/bq-make-money` / `/bq-job-finder` / `/bq-productize` |
 
@@ -68,7 +72,7 @@ Log it to `.bequite/state/OPEN_QUESTIONS.md`; go on only with a safe workaround.
 
 - Allowed when the reading is wider than five sources, when a check must be independent of the builder, or when the output would flood the main context. Otherwise work inline.
 - Effort scaling: one fact is inline (3 to 10 tool calls); a comparison of two to four options gets two to four readers; never more readers than distinct questions. Sweeps run on the fast model.
-- The shipped subagents: `bq-researcher` (wide reading with cited findings), `bq-verifier` (re-runs the evidence), `bq-red-team` (attacks a plan or a diff), `bq-scout` (fast sweeps of trends and sources).
+- The shipped subagents: `bq-researcher` (wide reading with cited findings), `bq-verifier` (re-runs the evidence), `bq-judge` (compares a creative piece with real references and proposes its level), `bq-red-team` (attacks a plan or a diff), `bq-scout` (fast sweeps of trends and sources), and the lean workers `bq-reader` and `bq-worker` for delegated jobs. The doctrine for more than one agent (single agent first, the cast, the eight-field brief, the estimate, the retro) is `.claude/bequite/docs/architecture/ORCHESTRA.md`; `bequite-delegation` runs it.
 
 ## Output of a recommendation
 

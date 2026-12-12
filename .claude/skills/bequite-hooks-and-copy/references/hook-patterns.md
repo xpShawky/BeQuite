@@ -1,5 +1,18 @@
 # Hook patterns measured in Arabic AI Shorts (2026-11-21)
 
+For the openings of short videos and posts only. A page hero is a different object (measured median 4 words on 41 pages, 2026-12-12): use `copy-by-product-type.md` for heroes, never the patterns below.
+
+## What the platforms say (primary, dated)
+
+- Instagram Reels: the most important predictions are reshare, watching all the way through, liking, and visiting the audio page (Instagram, May 31, 2023).
+- TikTok: finishing a longer video is a strong signal; follower count and past hits are not direct factors (TikTok newsroom).
+- YouTube: satisfaction surveys matter, "not just watch time"; the Shorts feed is personalised and may favour recency (YouTube Help).
+- So a hook earns its place only if the rest of the video keeps the promise: the opening buys the first seconds, completion and sends are decided by what follows (MrBeast production doc: the first minute proves the thumbnail's promise).
+
+Everything else (exact weights, "post at 7 pm", "the first 1.7 s") is not stated by the platforms: treat it as `UNVERIFIED:`.
+
+## The patterns
+
 Source: opening caption lines (`ar-orig`) of 11 recent Shorts from five channels whose videos beat their own Shorts median (2.6x-30.9x). "Formula" maps each to the closest of the 21 in youtube-agent-skill's `hooks.json`; "new" means none of the 21 fits.
 
 | Pattern | Real opening (channel) | Formula | Why it works | Fails when |
@@ -25,3 +38,7 @@ Source: opening caption lines (`ar-orig`) of 11 recent Shorts from five channels
 ## The 21 formulas as a checklist
 
 Statistic · Someone Else's Result · The Mistake · Contrarian Flip · The Reveal · The Superlative · The Clock · I Tried It · The Question · Before and After · The Teardown · The Stack · The Warning · The List · The Receipt · The Insider · The Impossible Claim · The Comparison · The Origin · The Deadline · The Direct Address (youtube-agent-skill, MIT). Use them to name and vary a pattern, not as a source of wording. Its own scorer is honest about its limits: it separates bad hooks from real ones, but a creator's hits from their misses "barely at all".
+
+## Worked example (2026-11-21, a hook for a news Short)
+
+Topic: a vendor's assistant can now operate a desktop computer (announced two days earlier; a trends spike in the market). References: 11 real openings from recent Arabic AI Shorts. Five hooks written (persona and number, dated news, I tried it, direct-address warning, result first). Blind pick, five judges: 0 of 5 found the generated hook; every judge chose a real line, most often a real creator's bare superlative ("the strongest free tool for detecting AI writing"). Rule added: never open on a bare superlative. Promise check: two hooks claimed a run that could not be done from the market (the feature had rolled out in one country only), so they waited.

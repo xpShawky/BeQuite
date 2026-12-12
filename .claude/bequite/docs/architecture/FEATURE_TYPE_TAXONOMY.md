@@ -11,7 +11,7 @@
 | 2 | **Internal reliability feature** | the agent fails less; user does nothing new | execution contract · file-risk tiers · evidence log · skill routing · confidence calibration mechanics |
 | 3 | **Workflow gate** | something is BLOCKED until a condition | 23 ledger gates · 17 hard human gates · design continuity gates · uncertain-scope/R3 |
 | 4 | **Skill-only capability** | deep procedure invoked by commands, never by users directly | all 27 `bequite-*` skills (incl. orchestrator) |
-| 5 | **Command capability** | user-invokable slash command | the 46 commands |
+| 5 | **Command capability** | user-invokable slash command | the slash commands (count and IDs in `COMMAND_ID_MAP.md`) |
 | 6 | **Memory pattern** | a file shape + update discipline | DNA files · CONTEXT_SUMMARY · MISTAKE_MEMORY · registries · logs |
 | 7 | **Documentation pattern** | knowledge with no runtime behavior | strategy docs · playbook · this taxonomy |
 | 8 | **Roadmap-only idea** | tracked, not built | discovery trackers V1+V2 entries |

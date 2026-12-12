@@ -16,10 +16,10 @@ Stage 8 of `PIPELINE.md`. Procedure: `bequite-guard-pass` (the failure modes gen
 ## Syntax
 
 ```
-/bq-review [<git range or branch>] [delegate | persona]
+/bq-review [<git range or branch>] [delegate | persona] [council=on]
 ```
 
-Default scope: uncommitted changes plus the last one to three commits. `delegate` reviews the task pack results in `work/<id>/delegate/` task by task (approved, approved with comments, rejected). `persona` walks the feature as a named user and reports friction, not code.
+Default scope: uncommitted changes plus the last one to three commits. `delegate` reviews the task pack results in `work/<id>/delegate/` task by task (approved, approved with comments, rejected). `persona` walks the feature as a named user and reports friction, not code. `council=on` adds an after-task second opinion: the done-report and the diff or document go, read-only, to each available lane as a council seat (`bequite-delegation`, `references/lanes-and-council.md`) with the question "what is missing, what is wrong"; our own verdict is written first, each reply is saved in `work/<id>/delegation/` and every point is accepted, dismissed with a reason or deferred in `MERGE.md`. Off by default, because it costs.
 
 ## Gates
 

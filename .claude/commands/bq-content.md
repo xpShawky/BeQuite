@@ -33,7 +33,7 @@ description: The content studio. One piece from what is moving to a packaged dra
 | radar | `bequite-trend-radar` | `research/radar/brief-*.md` | - |
 | study | `bequite-format-dna` (+ `bequite-video-intel`) | `research/format/format-sheet-*.md` | `REFERENCES_STUDIED` (owner approves the five) |
 | script | `bequite-hooks-and-copy`, `bequite-writing-dna` | `script.md`, `captions.srt`, `hooks.md`, blind-pick record | needs `REFERENCES_STUDIED` |
-| produce | `bequite-motion-director` / `bequite-render-pipeline` | the video, a contact sheet | `HUMAN_TEST_PASSED` before package |
+| produce | `bequite-motion-director` / `bequite-render-pipeline` | the video, a contact sheet | needs `DIRECTION_SELECTED`; `JUDGE_DONE` and `HUMAN_TEST_PASSED` before package |
 | package | `bequite-publish-prep` | `package/<piece>/` + `package_check.py` output | - |
 | queue | `bequite-publish-prep` | `APPROVAL.md` PENDING | the owner's yes, per post |
 | from-work | `bequite-writing-dna` + this command's from-work steps | `drafts/from-work-*.md` | `HUMAN_TEST_PASSED` |

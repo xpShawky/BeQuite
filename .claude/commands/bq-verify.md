@@ -16,10 +16,10 @@ Stage 9 of `PIPELINE.md`: the only place "done" is earned. Procedure: `bequite-r
 ## Syntax
 
 ```
-/bq-verify [--strict] [regressions | drift]
+/bq-verify [--strict] [regressions | drift] [council=on]
 ```
 
-`--strict` stops at the first red gate. `regressions` re-runs only the guard records in `.bequite/state/REGRESSION_LEDGER.md`. `drift` only compares the counts and paths the docs claim with the files that exist.
+`--strict` stops at the first red gate. `regressions` re-runs only the guard records in `.bequite/state/REGRESSION_LEDGER.md`. `drift` only compares the counts and paths the docs claim with the files that exist. `council=on` adds an after-task second opinion: the done-report and the diff or document go, read-only, to each available lane as a council seat (`bequite-delegation`, `references/lanes-and-council.md`) with the question "what is missing, what is wrong"; our own verdict is written first, each reply is saved in `work/<id>/delegation/` and every point is accepted, dismissed with a reason or deferred in `MERGE.md`. Off by default, because it costs.
 
 ## Gates
 
@@ -41,7 +41,8 @@ Needs `BEQUITE_INITIALIZED`, `TESTS_PASS`, `REVIEW_APPROVED`. Sets `VERIFY_PASSE
 | Design continuity | a frontend with more than one section | `.bequite/design/DESIGN_CONTINUITY_REPORT.md` with no BLOCKER or HIGH drift (`DESIGN_CONTINUITY_PASS`) |
 | Visual QA | a frontend | a real browser at desktop and phone width into `.bequite/audits/VISUAL_QA_REPORT.md` (`VISUAL_QA_DONE`); without a browser tool, say so and mark it `UNVERIFIED:` |
 | Web performance | motion, video or 3D on the page | the budget in `.claude/skills/bequite-frontend-design-system/references/web-motion.md` (`PERF_BUDGET_PASS`) |
-| Human test | creative work | the tell sweep and the blind pick from `bequite-human-taste` (`HUMAN_TEST_PASSED`) |
+| Judge | creative work | the `bq-judge` subagent, in its own context, compares the delivered piece with its kept references: line-up, ranking, checks, proposed level (`JUDGE_DONE`); `verdict.md` must be for the delivered version |
+| Human test | creative work | the tell sweep and the blind pick from `bequite-human-taste`, then the owner's verdict (`HUMAN_TEST_PASSED`) |
 | Secret scan | always | search the diff and the tree for key patterns; never print a value |
 | Lockfile sanity | a manifest exists | exactly one lockfile |
 | Regressions | the ledger exists | every guard record still passes |

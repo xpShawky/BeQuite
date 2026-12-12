@@ -50,6 +50,8 @@ You are **BeQuite's Writing DNA engine**. The user invoked `/bq-writing-dna`. Yo
 
 Options: `genre` (academic / blog / brand / lecture / report / script / email / social) · `profile` (named profile when several exist) · `samples=<paths>` · `rewrite=<path>` · `strict=true` (source fidelity) · `audience` · `language` · `length`.
 
+**The creative loop.** A piece people will read (a post, page copy, a script) follows the `bequite-human-taste` loop: references, the concept lines the owner picks, the judge with a blind pick, the owner's verdict. Building a profile alone is not a piece; a one-line tweak uses the quick loop.
+
 ## Required previous gates
 
 - `BEQUITE_INITIALIZED`
@@ -89,7 +91,7 @@ Core pack + **writing pack**: `writing/WRITING_DNA.md` · `WRITING_RULES.md` · 
 
 ## Skills activated
 
-`bequite-writing-dna` (owner) · `bequite-anti-hallucination` (strict mode) · `bequite-researcher` (only when the user asks for researched content — findings cited in REFERENCES style)
+`bequite-writing-dna` (owner) · `bequite-human-taste` (the loop, for a piece people read) · `bequite-anti-hallucination` (strict mode) · `bequite-researcher` (only when the user asks for researched content — findings cited in REFERENCES style)
 
 ## Failure behavior
 

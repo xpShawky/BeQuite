@@ -1,5 +1,5 @@
 ---
-description: Scoped autonomous runner. Parses the intent (new, existing, feature, fix, uiux, frontend, backend, database, security, testing, devops, scraping, automation, deploy, live-edit, variants, release, motion, content), runs the BeQuite pipeline for that scope only, and continues until the work is verified and written back. Pauses only at hard human gates; creative work stops at the plan.
+description: Scoped autonomous runner. Parses the intent (new, existing, feature, fix, uiux, frontend, backend, database, security, testing, devops, scraping, automation, deploy, live-edit, variants, release, motion, content, design, copy, agent, remote), runs the BeQuite pipeline for that scope only, and continues until the work is verified and written back. Pauses only at hard human gates; creative work stops for the owner's pick of a direction.
 ---
 
 # /bq-auto: the pipeline, end to end, for one intent
@@ -38,8 +38,14 @@ Intent: one keyword below, or inferred from the task (ambiguous: one question, t
 | `release` | verify, changelog, print the release commands, stop for the user's push and tag | release-gate |
 | `motion` | `/bq-motion`: M0 brief and M1 references, then **always stops at the plan** (script, style, render plan each wait for a yes) | motion-director, kinetic-type, sound-voice, render-pipeline |
 | `content` | `/bq-content`: radar to a packaged draft; stops at the approval per post | trend-radar, format-dna, hooks-and-copy, publish-prep |
+| `design` | `/bq-design`: a poster, cover, social graphic, ad, key visual, mark or illustration set; references and directions, then stops at `DIRECTION_SELECTED` | human-taste, graphic-design, image-direction, localization-rtl |
+| `copy` | page and product copy (hero, headings, items, buttons, words on an image) through the creative loop; stops at `DIRECTION_SELECTED` | hooks-and-copy, human-taste, localization-rtl |
+| `agent` | `/bq-agent design`: study the domain, the spec, a pilot; stops at the spec's approval | agent-builder, researcher, delegation |
+| `remote` | `/bq-remote`: status, logs and diff run; every change on a server stops for a yes | devops-cloud |
 
-Creative work (motion, content, variants, presentations, brand work, new products) is plan-first even in auto mode: research and options, then the plan waits for approval before output.
+Creative work (motion, content, design, copy, variants, presentations, brand work, new products) is plan-first even in auto mode: research and options, then every creative intent stops at `DIRECTION_SELECTED` and the plan waits for approval before output.
+
+**Learn, then plan.** Before a job of a kind this project has not done, study how people who do it well work (who does it well this year, how they think, what they check, what goes wrong) and write a short "how experts do this" note in the work's `research.md` before the plan. For creative work this is stage 1 of the loop (`bequite-human-taste`).
 
 ## Hard human gates (the only pauses)
 

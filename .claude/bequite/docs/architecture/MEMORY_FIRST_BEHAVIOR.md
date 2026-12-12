@@ -117,7 +117,7 @@ When the user is on a tight session budget (e.g. `--mode token-saver` on `/bq-au
 1. **Read only what's needed for this step.** Don't load the full plan if you're only running one task.
 2. **Summarize older log entries.** `AGENT_LOG.md` can be 200 entries deep; load the last 5-10 unless the user is debugging.
 3. **Cache research.** If `work/<id>/research.md` was written this session, don't re-fetch the same WebFetch responses.
-4. **Use focused skills.** Don't load all 18 skills every time; only load skills the current task activates.
+4. **Use focused skills.** Don't load every skill every time; only load skills the current task activates.
 5. **Avoid loading all docs every session.** `commands.md` (~1500 lines) doesn't need to be in context if the agent already knows the surface from skill descriptions.
 6. **Re-derive from snapshots.** If `MEMORY_SNAPSHOT_<date>.md` exists, prefer it over reading 10 source files for the same context.
 
@@ -208,7 +208,7 @@ Standard writeback template:
 
 - ❌ Re-reading all memory on every micro-step (waste of tokens)
 - ❌ Skipping `MISTAKE_MEMORY.md` (user paid to write project lessons — honor them)
-- ❌ Loading all 18 skills when only 1 is needed
+- ❌ Loading every skill when only 1 is needed
 - ❌ Loading the full `commands.md` when the agent already knows commands from skill descriptions
 - ❌ Writing to memory files outside the documented matrix (creates drift)
 - ❌ Forgetting `LAST_RUN.md` update (the next `/bequite` lies about state)

@@ -42,7 +42,7 @@ List semantic roles, not raw swatches: background, surface, surface-raised, bord
 - ClinicFlow: primary = calm clinical teal (OKLCH), cool tinted-neutral backgrounds, single accent for CTAs, semantic success/warning/danger; no purple/pink gradient.
 
 ### 7 — Typography
-Name display and body families and **record a reason for each** — never default to Inter (or any font) without a recorded reason. Set a modular scale ratio ≥1.2, a base body size of 16px, and line-height (1.1-1.2 headings / 1.5-1.7 body).
+Name display and body families and **record a reason for each** — never default to Inter (or any font) without a recorded reason. Set a modular scale ratio ≥1.2, a base body size of 16px, and line height by size band, not by tag (display 48 px and up 0.95-1.1, subheads 1.1-1.25, body 1.4-1.55), tracking as a curve (tight at display on product pages, body within ±0.025em). Ranges and evidence: `visual-qa-checklist.md`, "Measured checks".
 - Pick a display face with character for headings; pick a clean, legible body face; confirm both have the weights and language coverage you need.
 - All-caps only on labels ≤4 words at 0.05-0.12em tracking; never on sentences or buttons.
 - Constrain body measure to 45-75ch.
@@ -64,7 +64,7 @@ Lock ONE icon family and one weight/size. Mixing families or weights looks unfin
 - No emoji as functional UI icons. Decide stroke vs filled once and keep it.
 
 ### 12 — Motion
-Set the budget: exponential ease-out (cubic-bezier(0.16,1,0.3,1) family), 100-150ms feedback / 200-300ms state / 300-500ms layout, exit ~75% of entrance. NO bounce/elastic.
+Set the budget: one named curve family chosen by the brand's tone (`web-motion-choices.md` section 3: a strong ease-out for tech UI, the symmetric calm family for calm premium brands), 100-150ms feedback / 150-300ms UI / scroll-linked or 500-800ms for story moments, exits shorter than entrances. No library-default bounce; springs on content at bounce 0. Name the motion target (product page or experience site) here.
 - Animate transform + opacity only; never animate `img` on hover; never gate content visibility on the animation (reveal-safety — content shows if JS/animation fails).
 - A `prefers-reduced-motion: reduce` fallback is mandatory; declare it here.
 - ClinicFlow: subtle fades + small translates only; calm, never playful.

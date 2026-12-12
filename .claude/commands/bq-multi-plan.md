@@ -1,5 +1,5 @@
 ---
-description: Unbiased multi-model planning via manual paste. External-model prompts contain ZERO mention of Claude's plan — each model starts from the same raw briefing and proposes independently. Merges into a final plan. ToS-clean, zero provider auth.
+description: Independent second plans from other models, asked blind. Every outside prompt carries the same neutral briefing and no mention of this session's plan; our own plan is written first. Runs by itself when another agent's command-line tool is available as a lane, with manual paste as the fallback. Each reply is checked point by point (accept, dismiss with a reason, defer), dissent is kept, and the result is one merged plan.
 ---
 
 # /bq-multi-plan: a second plan that never saw the first
@@ -12,6 +12,18 @@ description: Unbiased multi-model planning via manual paste. External-model prom
 <!-- /bq:contract -->
 
 For high-stakes plans. A second model that is shown the first plan reviews it and anchors on it; a second model given the same raw briefing proposes its own. The user carries the prompt and the answer by hand between their own subscriptions: no API key, no provider login, no extra cost. Procedure: `bequite-delegation` (the collaboration modes: parallel, specialist, debate, judge, red team).
+
+## Automatic council (when a lane exists)
+
+When another agent's command-line tool is available as a lane (`.bequite/state/CAPABILITIES.md`, filled by `/bq-doctor`; rules in `bequite-delegation`, `references/lanes-and-council.md`), the council runs without the user carrying text by hand:
+
+1. **Our own plan first.** `work/<id>/plan.md` (or our verdict) is written and its time noted before any reply is read.
+2. **The neutral briefing:** `work/<id>/delegation/PROMPT.md`, the question as the user asked it, tidied and complete, with none of our plan and no opinion of ours. Byte-identical for every seat apart from the label.
+3. **Each seat answers cold:** one read-only command per lane, in an empty folder, a fresh thread, a point cap. Each reply is saved as `delegation/ANSWER_<seat>.md` with the model that actually answered (a route may substitute its configured model).
+4. **The merge:** `delegation/MERGE.md`, one row per point, each accepted, accepted in part, dismissed with a reason, already planned, or deferred to the user. Dissent is kept with both reasons; agreement is not proof. Rounds are capped (two by default).
+5. Only the artifact leaves the machine: never secrets, keys, env files or client material. The council is switched on per project by the user.
+
+The merged plan and its decision close `MULTI_PLAN_DECISION`. **Manual paste stays the fallback** for any model without a lane: the steps below.
 
 ## Gates
 

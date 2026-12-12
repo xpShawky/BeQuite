@@ -10,6 +10,10 @@ Read on 2026-11-21 from the Claude Code docs (scheduled-tasks, desktop-scheduled
 | **D. Cloud routine** | no: fresh clone of a repo, no local files | yes | per run | a GitHub repo holding the team folder; 1-hour minimum | only if the team folder lives in a repo and nothing private is in it; step 2 (VPS) is the better answer |
 | **E. Agent teams** (experimental) | yes | no: interactive only, not `-p` | the lead and every teammate keep a context | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` | a live "war room" for one big piece, not a heartbeat |
 
+## Route 0: no clock (the owner starts each run)
+
+Added 2026-12-12 from three weeks of a real team. The team ran the whole time with no schedule: every run began when the owner said "run the team" in a session in the team folder, and the conductor procedure (`references/conductor-procedure.md`) started with the budget check. This is the safest start for a new team: no standing configuration, the owner sees each run, and the on-demand way (one agent now) needs no clock at all. Add route A or B only after the drill passed, a few runs have a retro, and the owner says yes to a schedule.
+
 ## Route A in practice (measured 2026-11-21)
 
 - `create_scheduled_task` with no cron and no fireAt makes a manual-only task, stored at `~/.claude/scheduled-tasks/<id>/SKILL.md`.

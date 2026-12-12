@@ -1,6 +1,6 @@
 # Style system for THIS product
 
-Most important first: **default to a quiet neutral stage + ONE brand accent + ONE type family.** Choose the style per product from its own UI, audience and feeling; never paste one look onto every film. The locked result goes in `spec.md` § Motion DNA (template in `phases-and-artefacts.md`).
+Most important first: **default to a quiet neutral stage + ONE brand accent + ONE type family.** The style itself (in-camera, hand-drawn, luxury CG, calm product grammar and the rest) is chosen in M2 from `motion-styles.md`; this file sets the stage, colour, type and depth inside it. Choose the style per product from its own UI, audience and feeling; never paste one look onto every film. The locked result goes in `spec.md` § Motion DNA (template in `phases-and-artefacts.md`).
 
 ## Four questions before any styleframe
 
@@ -80,6 +80,6 @@ multi-hue blurred blobs · purple→blue or pink→orange gradients with no bran
 - [ ] ONE type family, weights, tracking, size scale; checked at phone size
 - [ ] Grid: columns, margins, base unit
 - [ ] One shadow recipe; glass rule
-- [ ] Easing set + spring rule (`motion-grammar.md`)
+- [ ] One curve family, arrival curve, camera rule, offsets and overshoot budget, each with its source (`motion-grammar.md` section 3, `motion-checks.md`; template in `phases-and-artefacts.md` M3)
 - [ ] Graphic or filmed; grade and grain if filmed
 - [ ] Banned list

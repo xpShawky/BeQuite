@@ -61,6 +61,9 @@ Motion: `SCRIPT_APPROVED` · `STYLE_LOCKED` · `RENDER_PLAN_APPROVED` · `PICTUR
 | `/bq-implement` | `TASKS_ASSIGNED` (work) |
 | `/bq-feature`, `/bq-fix`, `/bq-spec` | `BEQUITE_INITIALIZED` (self-contained; create their own work) |
 | `/bq-motion` | `BEQUITE_INITIALIZED` (creates a `motion` work; its phases are gated by the motion work gates) |
+| `/bq-design` | `BEQUITE_INITIALIZED` (creates a `design` work with the four creative gates pending; build waits for `DIRECTION_SELECTED`) |
+| `/bq-agent` | `BEQUITE_INITIALIZED` (creates an `agent` work; the pilot waits for `PLAN_APPROVED`) |
+| `/bq-remote` | `BEQUITE_INITIALIZED`; `apply` needs `VERIFY_PASSED` (work) and a yes per change on a server |
 | `/bq-test` | `IMPLEMENTATION_STARTED` (work) |
 | `/bq-review`, `/bq-red-team` | `IMPLEMENTATION_DONE` (work) |
 | `/bq-audit` | `BEQUITE_INITIALIZED` (project audit; anytime) |

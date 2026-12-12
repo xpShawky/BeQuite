@@ -21,7 +21,7 @@ It never asks "should I continue?", "do you approve the plan?" (for safe, scoped
 
 ## Plan-first exceptions
 
-Creative work is plan-first even in auto mode: films, content, UI variants, presentations, brand work and new products run references, research and options, then stop at the plan. A film stops three times before any build: script, style, and the tool and render plan with prices.
+Creative work is plan-first even in auto mode: films, stills, content, UI variants, presentations, brand work and new products run references, research and directions, then stop for the owner's pick of a direction (`DIRECTION_SELECTED`). A film stops three times before any build: script, style, and the tool and render plan with prices.
 
 ## Hard human gates
 
@@ -42,10 +42,10 @@ Auto mode pauses for an explicit yes before each of these, in every mode:
 13. The wall-clock ceiling (default 6 hours).
 14. A banned word in a completion claim that cannot be replaced by evidence.
 15. Three consecutive failures on one task.
-16. Picking the winning UI or presentation variant.
+16. Picking the winning UI or presentation variant, or the creative direction (`DIRECTION_SELECTED`).
 17. A release push or tag (always run by the user).
 
-Two families ride on the same rule and are not numbered separately. **Creative work** stops at the script, the style, the render plan, picture lock, the final render and delivery (gates 11 and 16 in creative form). **Anything that leaves the machine in the user's name** (a post, a message, an upload, a new account, accepted terms) is the user's to do or to approve each time.
+Two families ride on the same rule and are not numbered separately. **Creative work** stops at the pick of a direction, the script, the style, the render plan, picture lock, the final render, the owner's verdict (`HUMAN_TEST_PASSED`) and delivery (gates 11 and 16 in creative form). **Anything that leaves the machine in the user's name** (a post, a message, an upload, a new account, accepted terms) is the user's to do or to approve each time.
 
 A mode changes depth, speed and cost. No mode removes a gate.
 

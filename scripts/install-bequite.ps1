@@ -9,6 +9,12 @@
 # -Force re-installs commands and skills over an existing install.
 # -Packs core,studio,business (or $env:BEQUITE_PACKS) picks the packs; core is always installed; default: all three,
 #   or the choice saved in .bequite\state\PACKS.md by an earlier install, so updates keep the same packs.
+# -Agents (or $env:BEQUITE_AGENTS) claude|all|codex,cursor,antigravity,opencode,copilot,gemini also sets the
+#   project up for other agents (skills in .agents\skills\, a BeQuite block in AGENTS.md); default: claude
+#   alone, or the choice saved in .bequite\state\OTHER_AGENTS.md, so updates repeat it.
+# -WithDelegate (or $env:BEQUITE_WITH_DELEGATE='1'; optional, off by default) also installs the delegate-skills of
+#   the agent command-line tools found on this machine (amElnagdy/delegate-skills, MIT, another author's code),
+#   through npx; a failure only warns. $env:BEQUITE_DELEGATE_DRYRUN='1' prints the command and runs nothing.
 # Project memory in .bequite\ is NEVER overwritten (missing files are added).
 #
 # Rules for this file (checked by scripts/bq_check.py): pure ASCII, no BOM, no param()/CmdletBinding
@@ -17,17 +23,21 @@
 $BqFromLocal = if ($env:BEQUITE_FROM_LOCAL) { $env:BEQUITE_FROM_LOCAL } else { "" }
 $BqForce = [bool]($env:BEQUITE_FORCE)
 $BqPacks = if ($env:BEQUITE_PACKS) { $env:BEQUITE_PACKS } else { "" }
+$BqAgents = if ($env:BEQUITE_AGENTS) { $env:BEQUITE_AGENTS } else { "" }
+$BqWithDelegate = [bool]($env:BEQUITE_WITH_DELEGATE -and $env:BEQUITE_WITH_DELEGATE -ne "0")
 for ($i = 0; $i -lt $args.Count; $i++) {
   switch -regex ("$($args[$i])") {
     '^-+[Ff]rom[Ll]ocal$' { if ($i + 1 -lt $args.Count) { $i++; $BqFromLocal = "$($args[$i])" } }
     '^-+[Ff]orce$'        { $BqForce = $true }
     '^-+[Pp]acks$'        { if ($i + 1 -lt $args.Count) { $i++; $BqPacks = "$($args[$i])" } }
+    '^-+[Aa]gents$'       { if ($i + 1 -lt $args.Count) { $i++; $BqAgents = "$($args[$i])" } }
+    '^-+[Ww]ith[Dd]elegate$' { $BqWithDelegate = $true }
   }
 }
 
-function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs) {
+function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs, [string]$Agents, [bool]$WithDelegate) {
   $ErrorActionPreference = "Stop"
-  $Version = "v5.0.0"
+  $Version = "v5.5.0"
   $RepoUrl = "https://github.com/xpShawky/BeQuite.git"
   $Target = (Get-Location).Path
   $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
@@ -75,6 +85,21 @@ function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs) {
   if ($Packs -eq "") { $Packs = "core,studio,business" }
   $packList = @("core") + @($Packs.Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" -and $_ -ne "core" })
   $Packs = ($packList | Select-Object -Unique) -join ","
+  # agents: the argument, else the choice saved by an earlier install, else Claude Code alone
+  $allAgents = @("claude", "codex", "cursor", "antigravity", "opencode", "copilot", "gemini")
+  if ($Agents -eq "" -and (Test-Path ".\.bequite\state\OTHER_AGENTS.md")) {
+    $am = [regex]::Match([System.IO.File]::ReadAllText((Join-Path $Target ".bequite\state\OTHER_AGENTS.md")), '(?m)^\*\*Agents:\*\* *([^\r\n]*)')
+    if ($am.Success) { $Agents = $am.Groups[1].Value }
+  }
+  if ($Agents.Trim() -eq "") { $Agents = "claude" }
+  $wanted = @($Agents.ToLower().Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" })
+  if ($wanted -contains "all") { $wanted = $allAgents }
+  $agentList = @("claude")
+  foreach ($ag in $wanted) {
+    if ($allAgents -contains $ag) { if (-not ($agentList -contains $ag)) { $agentList += $ag } }
+    else { Write-Host "unknown agent: $ag (known: $($allAgents -join ','), all)" -ForegroundColor Red }
+  }
+  $Agents = $agentList -join ","
   $excluded = @{}
   $packsFile = Join-Path $Source ".claude\bequite\PACKS.txt"
   if (Test-Path $packsFile) {
@@ -165,6 +190,9 @@ function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs) {
     New-Item -ItemType Directory -Force ".\.bequite\state" | Out-Null
     $packsMd = "# BeQuite packs`n`n**Packs:** $Packs`n`nChange with: set `$env:BEQUITE_PACKS and `$env:BEQUITE_FORCE=1 before the installer line (or --packs with install-bequite.sh).`n"
     [System.IO.File]::WriteAllText((Join-Path $Target ".bequite\state\PACKS.md"), $packsMd, $Utf8NoBom)
+    # the agents choice too (the file name avoids AGENTS.md: several agents read every AGENTS.md they find)
+    $agentsMd = "# BeQuite agents`n`n**Agents:** $Agents`n`nChange with: set `$env:BEQUITE_AGENTS (all, or codex,cursor,...) and `$env:BEQUITE_FORCE=1 before the installer line (or --agents with install-bequite.sh).`n"
+    [System.IO.File]::WriteAllText((Join-Path $Target ".bequite\state\OTHER_AGENTS.md"), $agentsMd, $Utf8NoBom)
     # version metadata is not memory: it always says what is installed now
     $vf = Join-Path $Target ".bequite\state\BEQUITE_VERSION.md"
     if (Test-Path $vf) {
@@ -225,13 +253,128 @@ function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs) {
       }
     }
 
-    # --- 6. Done --------------------------------------------------------------
+    # --- 6. Other agents (AGENTS.md + .agents\skills\) -------------------------
+    # same result as .claude/bequite/bin/bq-mirror.sh, in PowerShell (bash may be missing on Windows)
+    $agentsBlock = [System.IO.File]::ReadAllText((Join-Path $Source "templates\AGENTS.bequite.md")).Replace("{{VERSION}}", $Version).Replace("`r", "")
+    [System.IO.File]::WriteAllText((Join-Path $Target ".claude\bequite\AGENTS.bequite.md"), $agentsBlock, $Utf8NoBom)
+    if ($Agents -ne "claude") {
+      Section ("Setting up other agents (" + $Agents.Substring(7) + ")")
+      $mark = "<!-- generated by BeQuite bq-mirror.sh: edit the command file, not this one -->"
+      $dest = Join-Path $Target ".agents\skills"
+      New-Item -ItemType Directory -Force $dest | Out-Null
+      $nSk = 0
+      Get-ChildItem ".\.claude\skills" -Directory -Filter "bequite-*" | ForEach-Object {
+        $to = Join-Path $dest $_.Name
+        if (Test-Path $to) { Remove-Item $to -Recurse -Force }
+        Copy-Item -Path $_.FullName -Destination $to -Recurse -Force
+        $nSk++
+      }
+      Get-ChildItem $dest -Recurse -Directory -Filter "__pycache__" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+      $nCs = 0; $skippedCs = @(); $removedCs = 0
+      Get-ChildItem ".\.claude\commands" -Filter "*.md" | ForEach-Object {
+        $name = $_.BaseName
+        $dir = Join-Path $dest $name
+        $skillFile = Join-Path $dir "SKILL.md"
+        if ((Test-Path $skillFile) -and -not ([System.IO.File]::ReadAllText($skillFile).Contains($mark))) { $skippedCs += $name; return }
+        $text = [System.IO.File]::ReadAllText($_.FullName).Replace("`r", "")
+        $desc = '"BeQuite command"'
+        $fm = [regex]::Match($text, '^---\n([\s\S]*?)\n---')
+        if ($fm.Success) {
+          $dm = [regex]::Match($fm.Groups[1].Value, '(?m)^description:[ \t]*(.*)$')
+          if ($dm.Success) {
+            $v = $dm.Groups[1].Value.TrimEnd()
+            if ($v.Length -ge 2 -and $v.StartsWith('"') -and $v.EndsWith('"')) { $desc = $v }
+            else {
+              if ($v.Length -ge 2 -and $v.StartsWith("'") -and $v.EndsWith("'")) { $v = $v.Substring(1, $v.Length - 2).Replace("''", "'") }
+              $desc = '"' + $v.Replace('\', '\\').Replace('"', '\"') + '"'
+            }
+          }
+        }
+        New-Item -ItemType Directory -Force $dir | Out-Null
+        $body = "---`nname: $name`ndescription: $desc`n---`n$mark`n`n# $name (BeQuite command)`n`n" +
+          "Open ``.claude/commands/$name.md`` and follow it exactly, step by step, as the procedure for this turn.`n`n" +
+          "- Whatever the user typed after the skill name is the command's arguments: use it wherever the file says ```$ARGUMENTS``.`n" +
+          "- Read the BeQuite block in ``AGENTS.md`` first if you have not read it in this session.`n" +
+          "- The command file is the single source. This skill is only a pointer to it.`n"
+        [System.IO.File]::WriteAllText($skillFile, $body, $Utf8NoBom)
+        $nCs++
+      }
+      Get-ChildItem $dest -Directory | ForEach-Object {
+        $sf2 = Join-Path $_.FullName "SKILL.md"
+        if ((Test-Path $sf2) -and [System.IO.File]::ReadAllText($sf2).Contains($mark) -and -not (Test-Path (Join-Path ".\.claude\commands" ($_.Name + ".md")))) {
+          Remove-Item $_.FullName -Recurse -Force; $removedCs++
+        }
+      }
+      $staleSk = @(Get-ChildItem $dest -Directory -Filter "bequite-*" | Where-Object { -not (Test-Path (Join-Path ".\.claude\skills" $_.Name)) } | ForEach-Object { $_.Name })
+      $agentsFile = Join-Path $Target "AGENTS.md"
+      $block = $agentsBlock.TrimEnd()
+      if (-not (Test-Path $agentsFile)) {
+        [System.IO.File]::WriteAllText($agentsFile, "# AGENTS.md`n`n" + $block + "`n", $Utf8NoBom)
+        $agStatus = "created AGENTS.md"
+      } else {
+        $cur = [System.IO.File]::ReadAllText($agentsFile)
+        $a = $cur.IndexOf("<!-- BEQUITE -->")
+        $b = $cur.IndexOf("<!-- /BEQUITE -->")
+        if ($a -ge 0 -and $b -gt $a) {
+          [System.IO.File]::WriteAllText($agentsFile, $cur.Substring(0, $a) + $block + $cur.Substring($b + "<!-- /BEQUITE -->".Length), $Utf8NoBom)
+          $agStatus = "refreshed the BeQuite block in AGENTS.md"
+        } else {
+          [System.IO.File]::WriteAllText($agentsFile, $cur.TrimEnd() + "`n`n---`n`n" + $block + "`n", $Utf8NoBom)
+          $agStatus = "appended the BeQuite block to AGENTS.md"
+        }
+      }
+      Write-Host "  $nSk skills copied to .agents\skills\, $nCs command skills written there (.agents\skills\<command>\SKILL.md)" -ForegroundColor Green
+      Write-Host "  $agStatus"
+      if ($skippedCs.Count -gt 0) { Write-Host ("  skipped (a skill of yours has the same name): " + ($skippedCs -join " ")) }
+      if ($removedCs -gt 0) { Write-Host "  removed $removedCs generated command skill(s) whose command is gone" }
+      if ($staleSk.Count -gt 0) { Write-Host ("  left in place (no longer in .claude\skills; delete them yourself if unused): " + ($staleSk -join " ")) }
+      if ($agentList -contains "gemini") { Write-Host '  Gemini CLI reads AGENTS.md only when asked to: add  "context": {"fileName": ["AGENTS.md", "GEMINI.md"]}  to .gemini\settings.json' }
+    }
+
+    # --- 7. Delegate skills (optional) ----------------------------------------
+    # amElnagdy/delegate-skills (MIT): one skill per agent command-line tool, so this session can hand it a job.
+    # BeQuite uses them when installed and never copies them into the pack. A failure here never fails the install.
+    $delegateFound = @("codex", "cursor-agent", "agy", "opencode", "copilot", "aider", "claude") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue }
+    if ($WithDelegate) {
+      Section "Delegate skills (optional)"
+      if (@($delegateFound).Count -eq 0) {
+        Write-Host "  no supported agent command-line tool found on the PATH (codex, cursor-agent, agy, opencode, copilot, aider, claude); nothing to install"
+      } else {
+        $dargs = @("--yes", "skills", "add", "amElnagdy/delegate-skills")
+        foreach ($t in $delegateFound) {
+          if ($t -eq "cursor-agent") { $dargs += @("--skill", "cursor-delegate") } else { $dargs += @("--skill", "$t-delegate") }
+        }
+        $dargs += @("--skill", "delegate-setup", "--global", "--agent", "claude-code", "--copy", "--yes")
+        $dcmd = "npx " + ($dargs -join " ")
+        Write-Host ("  tools found: " + (@($delegateFound) -join " "))
+        if ($env:BEQUITE_DELEGATE_DRYRUN -eq "1") {
+          Write-Host "  dry run, would run: $dcmd"
+        } elseif (-not (Get-Command npx -ErrorAction SilentlyContinue)) {
+          Write-Host "  npx not found. Install Node.js, then run: $dcmd" -ForegroundColor Yellow
+        } else {
+          try {
+            & npx @dargs
+            if ($LASTEXITCODE -eq 0) { Write-Host "  delegate skills installed" -ForegroundColor Green }
+            else { Write-Host "  warning: the delegate skills step failed (exit $LASTEXITCODE); BeQuite itself is installed. To retry: $dcmd" -ForegroundColor Yellow }
+          } catch {
+            Write-Host "  warning: the delegate skills step failed ($($_.Exception.Message)); BeQuite itself is installed. To retry: $dcmd" -ForegroundColor Yellow
+          }
+        }
+      }
+      Write-Host "  These skills are another author's code and run with your agent's permissions: review them before use."
+    } elseif (@($delegateFound | Where-Object { $_ -ne "claude" }).Count -gt 0) {
+      Write-Host ""
+      Write-Host "  Tip: agent command-line tools found here. Re-run with `$env:BEQUITE_WITH_DELEGATE='1' to also install their delegate skills (optional, another author's code)."
+    }
+
+    # --- 8. Done --------------------------------------------------------------
     Section "BeQuite $Version installed"
     Write-Host ""
     Write-Host "  In Claude Code, start with:"
     Write-Host "    /bequite        menu: project state + next recommended commands"
     Write-Host "    /bq-help        full command reference (also commands.md)"
     Write-Host "    /bq-auto `"..`"   autonomous runner; stops only at hard gates"
+    if ($Agents -ne "claude") { Write-Host "  In other agents: `$bq-auto (Codex), /bq-auto (Cursor, Antigravity), @bq-auto (OpenCode); AGENTS.md lists them all." }
     Write-Host "  Every BeQuite command first checks for a new official release and installs it (off switch: .bequite\state\UPDATE_SOURCE.md)."
     Write-Host ""
   } finally {
@@ -239,4 +382,4 @@ function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs) {
   }
 }
 
-Install-BeQuite -FromLocal $BqFromLocal -Force $BqForce -Packs $BqPacks
+Install-BeQuite -FromLocal $BqFromLocal -Force $BqForce -Packs $BqPacks -Agents $BqAgents -WithDelegate $BqWithDelegate

@@ -9,23 +9,33 @@
 # --force re-installs commands and skills over an existing install.
 # --packs core,studio,business picks the packs (core is always installed; default: all three, or the
 #   choice saved in .bequite/state/PACKS.md by an earlier install, so updates keep the same packs).
+# --agents claude|all|codex,cursor,antigravity,opencode,copilot,gemini also sets the project up for other
+#   agents (skills in .agents/skills/, a BeQuite block in AGENTS.md); default: claude alone, or the
+#   choice saved in .bequite/state/OTHER_AGENTS.md, so updates repeat it.
+# --with-delegate (optional, off by default) also installs the delegate-skills of the agent command-line tools
+#   found on this machine (amElnagdy/delegate-skills, MIT, another author's code), through npx; a failure only
+#   warns. BEQUITE_DELEGATE_DRYRUN=1 prints the command and runs nothing.
 # Project memory in .bequite/ is NEVER overwritten (missing files are added).
 
 set -uo pipefail
 
-BEQUITE_VERSION="v5.0.0"
+BEQUITE_VERSION="v5.5.0"
 REPO_URL="https://github.com/xpShawky/BeQuite.git"
 TARGET="$(pwd)"
 FROM_LOCAL=""
 FORCE=false
 PACKS=""
+AGENTS=""
+WITH_DELEGATE=false
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --from-local) FROM_LOCAL="${2:-}"; shift 2 ;;
     --force) FORCE=true; shift ;;
     --packs) PACKS="${2:-}"; shift 2 ;;
-    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
+    --agents) AGENTS="${2:-}"; shift 2 ;;
+    --with-delegate) WITH_DELEGATE=true; shift ;;
+    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
     *) echo "unknown arg: $1" >&2; exit 1 ;;
   esac
 done
@@ -79,6 +89,19 @@ if [[ -f "$SOURCE/.claude/bequite/PACKS.txt" ]]; then
     case ",$PACKS," in *",$pk,"*) ;; *) EXCLUDE="$EXCLUDE|$path|" ;; esac
   done < "$SOURCE/.claude/bequite/PACKS.txt"
 fi
+# agents: the flag, else the choice saved by an earlier install, else Claude Code alone
+ALL_AGENTS="claude,codex,cursor,antigravity,opencode,copilot,gemini"
+if [[ -z "$AGENTS" && -f ./.bequite/state/OTHER_AGENTS.md ]]; then AGENTS="$(sed -n 's/^\*\*Agents:\*\* *//p' ./.bequite/state/OTHER_AGENTS.md | head -n 1 | tr -d '\r ')"; fi
+AGENTS="$(printf '%s' "${AGENTS:-claude}" | tr 'A-Z' 'a-z' | tr -d ' ')"
+case ",$AGENTS," in *,all,*) AGENTS="$ALL_AGENTS" ;; esac
+agents_ok="claude"
+for ag in $(printf '%s' "$AGENTS" | tr ',' ' '); do
+  case ",$ALL_AGENTS," in
+    *",$ag,"*) case ",$agents_ok," in *",$ag,"*) ;; *) agents_ok="$agents_ok,$ag" ;; esac ;;
+    *) echo "$(red "unknown agent:") $ag (known: $ALL_AGENTS, all)" >&2 ;;
+  esac
+done
+AGENTS="$agents_ok"
 excluded() { case "$EXCLUDE" in *"|$1|"*) return 0 ;; esac; return 1; }
 
 # --- 3. Commands, skills, hooks ---------------------------------------------
@@ -148,6 +171,13 @@ printf '# BeQuite packs
 
 Change with: install-bequite.sh --force --packs core,studio,business (or $env:BEQUITE_PACKS on Windows).
 ' "$PACKS" > ./.bequite/state/PACKS.md
+# the agents choice too (the file name avoids AGENTS.md: several agents read every AGENTS.md they find)
+printf '# BeQuite agents
+
+**Agents:** %s
+
+Change with: install-bequite.sh --force --agents all (or codex,cursor,...); $env:BEQUITE_AGENTS on Windows.
+' "$AGENTS" > ./.bequite/state/OTHER_AGENTS.md
 # version metadata is not memory: it always says what is installed now
 vf=./.bequite/state/BEQUITE_VERSION.md
 if [[ -f "$vf" ]]; then
@@ -204,12 +234,62 @@ else
   echo "  appended the BeQuite section"
 fi
 
-# --- 6. Done ------------------------------------------------------------------
+# --- 6. Other agents (AGENTS.md + .agents/skills/) --------------------------
+# the block source travels with the install, so the updater and a hand-run mirror find it
+sed "s/{{VERSION}}/$BEQUITE_VERSION/g" "$SOURCE/templates/AGENTS.bequite.md" | tr -d '\r' > ./.claude/bequite/AGENTS.bequite.md
+if [[ "$AGENTS" != "claude" ]]; then
+  section "Setting up other agents (${AGENTS#claude,})"
+  bash ./.claude/bequite/bin/bq-mirror.sh --agents "$AGENTS" || { echo "$(red "FATAL:") the mirror for other agents failed." >&2; exit 1; }
+fi
+
+# --- 7. Delegate skills (optional) -------------------------------------------
+# amElnagdy/delegate-skills (MIT): one skill per agent command-line tool, so this session can hand it a job.
+# BeQuite uses them when installed and never copies them into the pack. A failure here never fails the install.
+delegate_found=""
+for t in codex cursor-agent agy opencode copilot aider claude; do
+  command -v "$t" >/dev/null 2>&1 && delegate_found="$delegate_found $t"
+done
+if [[ "$WITH_DELEGATE" == true ]]; then
+  section "Delegate skills (optional)"
+  if [[ -z "$delegate_found" ]]; then
+    echo "  no supported agent command-line tool found on the PATH (codex, cursor-agent, agy, opencode, copilot, aider, claude); nothing to install"
+  else
+    dcmd=(npx --yes skills add amElnagdy/delegate-skills)
+    for t in $delegate_found; do
+      case "$t" in cursor-agent) dcmd+=(--skill cursor-delegate) ;; *) dcmd+=(--skill "$t-delegate") ;; esac
+    done
+    dcmd+=(--skill delegate-setup --global --agent claude-code --copy --yes)
+    echo "  tools found:$delegate_found"
+    if [[ "${BEQUITE_DELEGATE_DRYRUN:-}" == "1" ]]; then
+      echo "  dry run, would run: ${dcmd[*]}"
+    elif ! command -v npx >/dev/null 2>&1; then
+      echo "  $(yellow "npx not found.") Install Node.js, then run: ${dcmd[*]}"
+    elif "${dcmd[@]}"; then
+      echo "  $(green "delegate skills installed")"
+    else
+      echo "  $(yellow "warning:") the delegate skills step failed; BeQuite itself is installed. To retry: ${dcmd[*]}" >&2
+    fi
+  fi
+  echo "  These skills are another author's code and run with your agent's permissions: review them before use."
+else
+  for t in $delegate_found; do
+    if [[ "$t" != "claude" ]]; then
+      echo
+      echo "  Tip: agent command-line tools found here. Re-run with --with-delegate to also install their delegate skills (optional, another author's code)."
+      break
+    fi
+  done
+fi
+
+# --- 8. Done ------------------------------------------------------------------
 section "BeQuite $BEQUITE_VERSION installed"
 echo
 echo "  In Claude Code, start with:"
 echo "    /bequite        menu: project state + next recommended commands"
 echo "    /bq-help        full command reference (also commands.md)"
 echo "    /bq-auto \"..\"   autonomous runner; stops only at hard gates"
+if [[ "$AGENTS" != "claude" ]]; then
+  echo "  In other agents: \$bq-auto (Codex), /bq-auto (Cursor, Antigravity), @bq-auto (OpenCode); AGENTS.md lists them all."
+fi
 echo "  Every BeQuite command first checks for a new official release and installs it (off switch: .bequite/state/UPDATE_SOURCE.md)."
 echo

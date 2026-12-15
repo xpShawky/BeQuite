@@ -12,11 +12,20 @@ description: The content studio. One piece from what is moving to a packaged dra
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
+## Modes with their own playbook
+
+When the first word he typed after the command is in this table, open that playbook (in a plugin install the path starts at `${CLAUDE_PLUGIN_ROOT}/`) and follow it in place of the steps below; the words after it are its arguments (`$ARGUMENTS` in the playbook).
+
+| First word | For | Playbook |
+|---|---|---|
+| `dna` | measure how the winners of a niche make their videos | `.claude/bequite/playbooks/dna.md` |
+| `voice` | learn a voice from real samples and write in it | `.claude/bequite/playbooks/voice.md` |
+
 ## Syntax
 
 ```
 /bq-content radar "<niche>" [--country EG]        what is moving this week, with links and numbers
-/bq-content study "<niche>"                        the format sheet of the niche's top five (same as /bq-dna)
+/bq-content study "<niche>"                        the format sheet of the niche's top five (same as /bq-content dna)
 /bq-content script "<topic>" [--voice <name>]      hook + beats + captions in the measured format and voice
 /bq-content produce                                hand the script to the production route (motion, screen, face cam)
 /bq-content package                                per-platform files and texts, checked against the platform limits

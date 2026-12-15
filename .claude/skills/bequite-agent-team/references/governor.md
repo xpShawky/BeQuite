@@ -58,7 +58,7 @@ A course, a playlist or a research batch states its ceiling before it starts. Or
 
 ## Who changes it
 
-Only the owner. Agents may propose a change in the weekly analysis or a retro, with the numbers behind it. The shipped `budget.json` holds token caps per role per month (warn at 80%, pause at 100%; a role at its cap files one `spend` approval). The point-based governor above is carried out by the conductor beside it; `/bq-budget plan` is the subscription mode: it reads the usage before and after, budgets in limit points, and runs a pilot job when the cost is unknown.
+Only the owner. Agents may propose a change in the weekly analysis or a retro, with the numbers behind it. The shipped `budget.json` holds token caps per role per month (warn at 80%, pause at 100%; a role at its cap files one `spend` approval). The point-based governor above is carried out by the conductor beside it; `/bq-pack budget plan` is the subscription mode: it reads the usage before and after, budgets in limit points, and runs a pilot job when the cost is unknown.
 
 ## Hard stops (all of them, in one place)
 

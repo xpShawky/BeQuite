@@ -9,7 +9,7 @@ Strategy: `.claude/bequite/docs/architecture/CONTEXT_COMPACTION_STRATEGY.md` · 
 | ~75% | stop starting new tasks; finish current writeback |
 | ~85% | write handoff (Context Compact block + LAST_RUN); ask user for fresh session |
 
-**Laws:** critical facts never live only in chat · check pressure at every task boundary · `/bq-recover` reads CONTEXT_SUMMARY first.
+**Laws:** critical facts never live only in chat · check pressure at every task boundary · `/bequite recover` reads CONTEXT_SUMMARY first.
 
 ```
 Context Compact:

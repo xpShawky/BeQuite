@@ -1,6 +1,6 @@
-# Starting Path Advisor — `/bq-start` (C17)
+# Starting Path Advisor — `/bq-business start` (C17)
 
-Help a user choose **how to start** — most people fail at starting/choosing, not building. Command: `bq-start.md`. Skills: product-strategist + make-money + job-finder + writing-dna + researcher + localization-rtl.
+Help a user choose **how to start** — most people fail at starting/choosing, not building. Command: `.claude/bequite/playbooks/start.md`. Skills: product-strategist + make-money + job-finder + writing-dna + researcher + localization-rtl.
 
 ## Why a command
 

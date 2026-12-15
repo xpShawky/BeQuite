@@ -1,6 +1,6 @@
 ---
 name: bequite-video-intel
-description: "Use whenever a task needs to know what is in a video (YouTube, Shorts, TikTok, Reels, a local file): a breakdown, a tutorial's exact steps, what a creator claims, how a reference film is cut, or the format of a niche's top videos. Starts at the cheapest route that can answer, checks every claim it will act on, and reports what each step cost. Used by /bq-watch, /bq-dna, /bq-content study, /bq-motion and bequite-human-taste."
+description: "Use whenever a task needs to know what is in a video (YouTube, Shorts, TikTok, Reels, a local file): a breakdown, a tutorial's exact steps, what a creator claims, how a reference film is cut, or the format of a niche's top videos. Starts at the cheapest route that can answer, checks every claim it will act on, and reports what each step cost. Used by /bq-knowledge watch, /bq-content dna, /bq-content study, /bq-motion and bequite-human-taste."
 last_verified: 2026-11-21
 sources:
   - https://github.com/yt-dlp/yt-dlp/blob/master/README.md  # --download-sections, -S res (short side), +size over worst, --sleep-subtitles (read 2026-11-21)

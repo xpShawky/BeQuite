@@ -2,7 +2,7 @@
 
 **Status:** active
 **Adopted:** 2026-05-11
-**Reference:** `.claude/commands/bq-feature.md`, `.claude/commands/bq-fix.md`
+**Reference:** `.claude/bequite/playbooks/feature.md`, `.claude/commands/bq-fix.md`
 
 ---
 
@@ -17,9 +17,9 @@ Both deserve a structured workflow that classifies the work, activates the right
 
 ---
 
-## /bq-feature — 12-type router
+## /bq-auto feature — 12-type router
 
-When you run `/bq-feature "title"`, the agent classifies the feature into one of 12 types and activates the matching skills:
+When you run `/bq-auto feature "title"`, the agent classifies the feature into one of 12 types and activates the matching skills:
 
 | # | Type | Skills activated |
 |---|---|---|
@@ -92,7 +92,7 @@ Quality gate: reproduction confirmed before any code change; smallest patch; reg
 
 ## Integration with auto-mode
 
-`/bq-auto feature "..."` → dispatches to `/bq-feature`
+`/bq-auto feature "..."` → the playbook `.claude/bequite/playbooks/feature.md`
 `/bq-auto fix "..."` → dispatches to `/bq-fix`
 
 Both continue by default; pause only at hard human gates.
@@ -107,7 +107,7 @@ Both continue by default; pause only at hard human gates.
 
 ## See also
 
-- `.claude/commands/bq-feature.md` — full feature spec
+- `.claude/bequite/playbooks/feature.md` — full feature spec
 - `.claude/commands/bq-fix.md` — full fix spec
 - `.claude/skills/bequite-problem-solver/SKILL.md` — reproduce-first discipline
 - WORKFLOW_GATES.md — which gates feature/fix update

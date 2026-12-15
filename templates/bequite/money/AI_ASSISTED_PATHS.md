@@ -1,6 +1,6 @@
 # AI-Assisted Earning Paths
 
-Earning paths where the user's AI tools provide a real **multiplier** — not just incremental help. Populated by `/bq-make-money AI_assisted=true`.
+Earning paths where the user's AI tools provide a real **multiplier** — not just incremental help. Populated by `/bq-business earn AI_assisted=true`.
 
 ---
 
@@ -47,13 +47,13 @@ Earning paths where the user's AI tools provide a real **multiplier** — not ju
   - **Hidden multiplier:** <what makes the user's AI stack a competitive edge here>
 -->
 
-(no paths surfaced yet — populated by `/bq-make-money AI_assisted=true` runs)
+(no paths surfaced yet — populated by `/bq-business earn AI_assisted=true` runs)
 
 ---
 
 ## How to use this file
 
-When `/bq-make-money AI_assisted=true` runs:
+When `/bq-business earn AI_assisted=true` runs:
 
 1. Claude reads `MONEY_PROFILE.md` to know your AI tool stack + country + payout methods + risk tolerance + skills
 2. Cross-references the categories above

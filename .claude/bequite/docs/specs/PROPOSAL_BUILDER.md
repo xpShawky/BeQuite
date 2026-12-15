@@ -1,10 +1,10 @@
-# Proposal Builder — `/bq-offer proposal` (C8)
+# Proposal Builder — `/bq-business offer proposal` (C8)
 
 Turn a job post, client request, RFP, or discovered opportunity (C6/C9 output) into a tailored, honest proposal.
 
 ## Uses
 
-Writing DNA (the user's voice, not template-speak) · Confidence Forecast (win-likelihood + delivery-confidence stated) · proof/case studies **if present in memory** (`.bequite/` evidence, `/bq-release proof` packs) · client pain analysis · milestones · pricing options (2–3 structures with trade-offs) · risk notes · honest scope boundaries (what's explicitly NOT included).
+Writing DNA (the user's voice, not template-speak) · Confidence Forecast (win-likelihood + delivery-confidence stated) · proof/case studies **if present in memory** (`.bequite/` evidence, `/bq-ship release proof` packs) · client pain analysis · milestones · pricing options (2–3 structures with trade-offs) · risk notes · honest scope boundaries (what's explicitly NOT included).
 
 ## Hard rules (refusal-grade)
 
@@ -16,4 +16,4 @@ PROPOSAL · CLIENT_NEEDS · MILESTONES · PRICING_OPTIONS · RISK_NOTES · QUEST
 
 ## Routing
 
-Skills: writing-dna + product-strategist + job-finder/make-money intake discipline + anti-hallucination. Usually follows C9 job-finder or C6 pain-radar; **sending the proposal is always user-performed** (external publishing = human action, never automated). Sibling: C11 `/bq-offer` — the standing productized package this command pitches per-client; an offer pack’s PROPOSAL_ANGLE.md feeds this builder directly.
+Skills: writing-dna + product-strategist + job-finder/make-money intake discipline + anti-hallucination. Usually follows C9 job-finder or C6 pain-radar; **sending the proposal is always user-performed** (external publishing = human action, never automated). Sibling: C11 `/bq-business offer` — the standing productized package this command pitches per-client; an offer pack’s PROPOSAL_ANGLE.md feeds this builder directly.

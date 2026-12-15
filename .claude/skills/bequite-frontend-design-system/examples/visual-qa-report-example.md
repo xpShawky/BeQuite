@@ -84,7 +84,7 @@ This run did NOT verify the staff dashboard (`/dashboard/*`) — it is auth-gate
 
 ## Follow-up re-run (after fixes)
 
-Fixes F1–F5 applied via `/bq-live-edit` section passes, then re-tested with the same Playwright tier and viewports.
+Fixes F1–F5 applied via `/bq-ui edit` section passes, then re-tested with the same Playwright tier and viewports.
 
 | Field | Value |
 |---|---|

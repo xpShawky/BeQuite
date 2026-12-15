@@ -1,6 +1,6 @@
 # Presentation variants report
 
-> Written by `/bq-presentation` when `variants>1`. One file with N variants; user picks winner; agent merges and proceeds.
+> Written by `/bq-design deck` when `variants>1`. One file with N variants; user picks winner; agent merges and proceeds.
 
 > Variants must be **different design directions**, not color swaps. Same content plan — different visual / typography / motion / mood.
 

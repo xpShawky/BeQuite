@@ -22,21 +22,21 @@ The master does NOT restate the supporting skills' canonical lists — it **call
 - **`bequite-frontend-design-system` (master)** — activates whenever a frontend task spans more than one section or needs design identity held across a page/app: new UI builds, redesigns, full-page audits, variant merges, "make the whole thing consistent." It defines/reads the DNA, plans the section map, runs the section-by-section loop, and runs the Design Continuity Gate + visual QA. It decides which supporting skill to call for each step.
 - **`bequite-ux-ui-designer`** — when *generating* design: picking palette/type/spacing, designing a new screen, proposing variant directions. Called by the master for "design this section."
 - **`bequite-frontend-quality`** — when *detecting* slop in existing/just-written code: the 15-tell scan, tokens.css discipline, real-states check. Called by the master during the continuity gate.
-- **`bequite-live-edit`** — when *editing one section* of a running frontend: section→file mapping, smallest-change edit, browser screenshot tiers. Called by the master during the section loop and by `/bq-live-edit` directly.
+- **`bequite-live-edit`** — when *editing one section* of a running frontend: section→file mapping, smallest-change edit, browser screenshot tiers. Called by the master during the section loop and by `/bq-ui edit` directly.
 
 ## Which commands activate which skill
 
 | Command | Master | ux-ui-designer | frontend-quality | live-edit |
 |---|---|---|---|---|
-| `/bq-feature` (UI types 1/8/9) | ✅ orchestrate | ✅ design | ✅ detect | – |
+| `/bq-auto feature` (UI types 1/8/9) | ✅ orchestrate | ✅ design | ✅ detect | – |
 | `/bq-fix` (types 1/15) | ✅ continuity re-check | – | ✅ detect | ✅ edit |
 | `/bq-auto` (`uiux`/`frontend`/`live-edit`/`variants`) | ✅ orchestrate | ✅ | ✅ | ✅ |
-| `/bq-uiux-variants` | ✅ continuity per variant | ✅ directions | ✅ slop check | – |
-| `/bq-live-edit` | ✅ section loop | – | ✅ post-edit | ✅ primary |
-| `/bq-audit` (frontend present) | ✅ full sweep | – | ✅ detect | – |
-| `/bq-review` (UI diff) | ✅ continuity dim | – | ✅ | – |
-| `/bq-red-team` (UI) | ✅ "worst section" angle | – | ✅ | – |
-| `/bq-verify` (frontend present) | ✅ gate matrix | – | ✅ | – |
+| `/bq-ui variants` | ✅ continuity per variant | ✅ directions | ✅ slop check | – |
+| `/bq-ui edit` | ✅ section loop | – | ✅ post-edit | ✅ primary |
+| `/bq-check audit` (frontend present) | ✅ full sweep | – | ✅ detect | – |
+| `/bq-check review` (UI diff) | ✅ continuity dim | – | ✅ | – |
+| `/bq-check red-team` (UI) | ✅ "worst section" angle | – | ✅ | – |
+| `/bq-check verify` (frontend present) | ✅ gate matrix | – | ✅ | – |
 
 ## Which docs / memory each updates
 
@@ -51,7 +51,7 @@ The master does NOT restate the supporting skills' canonical lists — it **call
 
 - `.claude/bequite/docs/architecture/DESIGN_CONTINUITY_GATE.md` — the gate the master runs
 - `.claude/bequite/docs/architecture/FRONTEND_CONTEXT_ENGINEERING.md` — why design is persisted, not held in chat
-- `bequite-live-edit` and `bequite-ux-ui-designer` (its Variants section): the two frontend workflows, run by `/bq-live-edit` and `/bq-uiux-variants`
+- `bequite-live-edit` and `bequite-ux-ui-designer` (its Variants section): the two frontend workflows, run by `/bq-ui edit` and `/bq-ui variants`
 - `.claude/bequite/docs/architecture/MEMORY_FIRST_BEHAVIOR.md` — read design memory before acting
 
 ## Anti-clutter rule

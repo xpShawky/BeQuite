@@ -23,7 +23,7 @@ Generated interfaces look alike because they are built from the same defaults: o
 
 ## When to use
 
-- Called by `bequite-frontend-design-system` for each section; by `/bq-feature` for a new screen; by `/bq-uiux-variants` for directions; whenever `tokens.css` or the theme changes.
+- Called by `bequite-frontend-design-system` for each section; by `/bq-auto feature` for a new screen; by `/bq-ui variants` for directions; whenever `tokens.css` or the theme changes.
 
 Not for: checking a finished page (`bequite-frontend-quality`), editing a running app (`bequite-live-edit`), brand strategy, copy or illustration.
 
@@ -40,7 +40,7 @@ Not for: checking a finished page (`bequite-frontend-quality`), editing a runnin
 9. **Motion tokens.** One curve family and its durations from `../bequite-frontend-design-system/references/web-motion-choices.md` section 3, chosen by the brand's tone; UI 150 to 300 ms; every animation respects `prefers-reduced-motion: reduce`.
 10. **Hand to the check.** The section goes to `bequite-frontend-quality` for the sweep in the browser; fixes come back here.
 
-### Variants (`/bq-uiux-variants`)
+### Variants (`/bq-ui variants`)
 
 Each direction starts from a different reference set and a different named style (not a colour swap), lives in its own route or folder, meets the same checks, and is compared side by side at desktop and phone width in `UIUX_VARIANTS_REPORT.md`. The user picks the winner (hard human gate); the others are archived.
 

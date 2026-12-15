@@ -1,6 +1,6 @@
 ---
 name: bequite-make-money
-description: Use when someone asks how to earn money from their skills, time, AI tools or audience, in their country, through /bq-make-money or in plain words ("how can I make money from X", "which platform pays in Egypt"). Finds legitimate routes, checks each one on the platform's own pages for that country (eligibility, payout method, fees, minimums), and turns the best two or three into a seven-day plan. Refuses scams and terms violations.
+description: Use when someone asks how to earn money from their skills, time, AI tools or audience, in their country, through /bq-business earn or in plain words ("how can I make money from X", "which platform pays in Egypt"). Finds legitimate routes, checks each one on the platform's own pages for that country (eligibility, payout method, fees, minimums), and turns the best two or three into a seven-day plan. Refuses scams and terms violations.
 last_verified: 2026-11-21
 sources:
   - https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee
@@ -21,10 +21,10 @@ Legitimate income routes, checked for the user's country on the platform's own p
 
 ## When to use
 
-- `/bq-make-money`, and any "how do I earn from ..." request.
+- `/bq-business earn`, and any "how do I earn from ..." request.
 - Before recommending any platform, programme or marketplace to a user in a specific country.
 
-Not for: jobs with an employer (`bequite-job-finder`); packaging one offer (`/bq-offer`); turning finished work into a product (`/bq-productize`); tax or legal advice (say so and suggest an accountant).
+Not for: jobs with an employer (`bequite-job-finder`); packaging one offer (`/bq-business offer`); turning finished work into a product (`/bq-business productize`); tax or legal advice (say so and suggest an accountant).
 
 ## Inputs (from `.bequite/money/MONEY_PROFILE.md`, else ask once)
 

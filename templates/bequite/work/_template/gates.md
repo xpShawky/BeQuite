@@ -9,13 +9,13 @@ Each gate: state (pending / done / n/a - reason) and evidence (file or command).
 | `RESEARCH_COMPLETE` | pending | research.md has sourced findings |
 | `SCOPE_LOCKED` | pending | spec.md approved by the user |
 | `PLAN_APPROVED` | pending | plan.md approved by the user |
-| `MULTI_PLAN_DECISION` | n/a | merged plan approved (only if /bq-multi-plan ran) |
+| `MULTI_PLAN_DECISION` | n/a | merged plan approved (only if /bq-plan council ran) |
 | `TASKS_ASSIGNED` | pending | tasks.md has atomic tasks with profiles |
 | `IMPLEMENTATION_STARTED` | pending | at least one task `[~]` or `[x]` |
 | `IMPLEMENTATION_DONE` | pending | all required tasks `[x]` |
 | `TESTS_PASS` | pending | evidence.md shows green tests |
 | `REVIEW_APPROVED` | pending | review.md verdict Approved |
-| `RED_TEAM_RESOLVED` | n/a | red-team blockers resolved (only if /bq-red-team ran) |
+| `RED_TEAM_RESOLVED` | n/a | red-team blockers resolved (only if /bq-check red-team ran) |
 | `VERIFY_PASSED` | pending | verify.md verdict PASS |
 | `CONVERGED` | pending | every acceptance criterion has evidence |
 

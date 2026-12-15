@@ -4,7 +4,7 @@ The builder is the worst judge of its own piece. Stage 6 hands the piece to a re
 
 ## 1. Who
 
-- In Claude Code: the `bq-judge` subagent, in its own context. Its definition is `agents/bq-judge.md` in the pack. A script install copies the pack's `agents/bq-*.md` into the project's `.claude/agents/`; a plugin install serves them from the plugin's own `agents/` folder. If neither has it, the pack is out of date: run `/bq-update`, or use a fresh session as below.
+- In Claude Code: the `bq-judge` subagent, in its own context. Its definition is `agents/bq-judge.md` in the pack. A script install copies the pack's `agents/bq-*.md` into the project's `.claude/agents/`; a plugin install serves them from the plugin's own `agents/` folder. If neither has it, the pack is out of date: run `/bq-pack update`, or use a fresh session as below.
 - In an agent without subagents: a fresh session that is given only the files below.
 - Never the session that built the piece, and never with the builder's notes or reasoning.
 

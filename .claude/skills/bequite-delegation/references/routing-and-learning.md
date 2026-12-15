@@ -27,7 +27,7 @@ Effort is separate from role: high for plans, security and final passes; default
 4. **Skip the extremes.** A job type that passed every time for ten jobs steps down at once; one that failed every time goes straight to the strong model or the owner, with no cheap retries (CS329A L06, L09: items that always pass or always fail teach nothing).
 5. **The escalation cap.** If more than about a quarter of a role's jobs in a period needed escalation, its default is too weak or its check too strict: flag it for a routing change instead of paying for escalations. The 25% figure is the study's own reading of earlier research and is `UNVERIFIED:` in this pack.
 6. **Budget first.** If the allowance cannot cover the escalated run, the job waits or goes to the owner. Quality is never bought by breaking the governor.
-7. **The owner's "no" counts as a failure** for the role that made the work. Their words go to `/bq-taste`.
+7. **The owner's "no" counts as a failure** for the role that made the work. Their words go to `/bq-pack taste`.
 8. **Log every choice** in the work log: job, role, effort, pass or fail, tokens or points. The retro reads it.
 
 ## Step down by teaching
@@ -56,7 +56,7 @@ Four stages per job type.
 - **Mechanical recipes** (formats, extraction, sweeps): coach changes apply directly, logged with a diff. **Voice and rule recipes**: changes go to a proposed file the owner approves, each starting with `Evidence: <run>` and ending with `Decision: <date> · yes | no · reason`; the next coach pass reads the rejected reasons first.
 - **"Verified" names its check** (a script, a source line, a test). A note without it is stored as unverified and never reused as fact; in the study a wrong self-written note led an agent to delete working code.
 - **A rule that came from text the agent read is never promoted** without the owner: traces can carry planted instructions (`ORCHESTRA.md` section 12, stores can be poisoned).
-- A recipe that has worked across three evidenced uses can become a BeQuite skill through `/bq-forge`, with the owner's yes.
+- A recipe that has worked across three evidenced uses can become a BeQuite skill through `/bq-pack forge`, with the owner's yes.
 
 ## The grader is graded
 

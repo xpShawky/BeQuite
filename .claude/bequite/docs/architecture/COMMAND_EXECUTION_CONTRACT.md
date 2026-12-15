@@ -20,10 +20,10 @@ If `.claude/bequite/bin/bq-update.sh` exists, run it with bash before anything e
 ### 1. Memory preflight
 Read core state first, focused reads only: `PROJECT_STATE` · `CURRENT_MODE` · `CURRENT_PHASE` · `WORKFLOW_GATES` · `LAST_RUN` · `MISTAKE_MEMORY` (top entries) · `PROJECT_DNA` + `WORKING_NOTES` for multi-step work · `CONTEXT_SUMMARY` when resuming. Domain memory (design/, writing/, presentations/, jobs/, money/, skills/) only when the task touches it. Never load all of `.bequite/`.
 
-**Then resolve the work.** Read `.bequite/ACTIVE.md`. If the request belongs to the active work, use `.bequite/work/<id>/`. If there is no active work, or this is clearly a different piece of work, create the next work folder (`/bq-work new` semantics), switch `ACTIVE.md`, and say so in one line. Read that work's `brief.md`, `spec.md`, `plan.md`, `tasks.md` and `gates.md` as needed. Spec: `WORK_FOLDERS.md`.
+**Then resolve the work.** Read `.bequite/ACTIVE.md`. If the request belongs to the active work, use `.bequite/work/<id>/`. If there is no active work, or this is clearly a different piece of work, create the next work folder (`/bequite work new` semantics), switch `ACTIVE.md`, and say so in one line. Read that work's `brief.md`, `spec.md`, `plan.md`, `tasks.md` and `gates.md` as needed. Spec: `WORK_FOLDERS.md`.
 
 ### 2. Skill registry check
-Load `.bequite/skills/SKILL_REGISTRY.md` — the token-cheap routing index — NOT the skill files. If the registry is missing or drifted from the live skill dirs, rebuild via Glob and flag for `/bq-skill-audit`.
+Load `.bequite/skills/SKILL_REGISTRY.md` — the token-cheap routing index — NOT the skill files. If the registry is missing or drifted from the live skill dirs, rebuild via Glob and flag for `/bq-pack skills`.
 
 ### 3. Task classification
 Classify the request into domains per `SKILL_ROUTER.md`, using (in priority order): user text → invoking command → files present / repo type → mode + phase → memory (PROJECT_DNA, MISTAKE_MEMORY, MODE_HISTORY) → risk tier of likely-touched paths → requested output type.
@@ -65,7 +65,7 @@ Optional accelerators: <cmd> — why it may help now
 Do not run yet:        <cmd> — missing gate / artifact / order reason
 ```
 
-Gate-aware — a command whose gates aren't met may only appear under "Do not run yet" with the missing gate named. Capability commands (C#) appear only on task signals — never pad the set. **Auto mode** doesn't invoke slash commands literally; it runs the equivalent internal workflow and reports `Internal workflow executed: <ID list>`, then emits this block for what follows. Non-trivial routing decisions append one line to `NEXT_COMMAND_LOG.md`. Trivial reads (`/bequite short`, `/bq-help`, `/bq-explain`) keep the old single-next form. Full spec: `.claude/bequite/docs/architecture/WORKFLOW_COMMAND_ROUTER.md`.
+Gate-aware — a command whose gates aren't met may only appear under "Do not run yet" with the missing gate named. Capability commands (C#) appear only on task signals — never pad the set. **Auto mode** doesn't invoke slash commands literally; it runs the equivalent internal workflow and reports `Internal workflow executed: <ID list>`, then emits this block for what follows. Non-trivial routing decisions append one line to `NEXT_COMMAND_LOG.md`. Trivial reads (`/bequite short`, `/bequite help`, `/bequite explain`) keep the old single-next form. Full spec: `.claude/bequite/docs/architecture/WORKFLOW_COMMAND_ROUTER.md`.
 
 ---
 
@@ -83,7 +83,7 @@ Gate-aware — a command whose gates aren't met may only appear under "Do not ru
 
 ## Compressions allowed
 
-- **Read-only commands** (`/bequite`, `/bequite short`, `/bq-help`, `/bq-explain`, `/bq-suggest`): steps 1–5 + 10 + 12 only (suggest still runs routing steps 2–4 to recommend skills)
+- **Read-only commands** (`/bequite`, `/bequite short`, `/bequite help`, `/bequite explain`, `/bequite suggest`): steps 1–5 + 10 + 12 only (suggest still runs routing steps 2–4 to recommend skills)
 - **Hotfixes / doc-only:** may compress 6–8 plan/research portions; never 9 or 11
 - **Token-saver mode:** compresses the SIZE of each step (registry summary instead of skill files; focused reads; compact report), never the SEQUENCE
 - **Trivial one-file tasks:** skill selection capped at 2 skills (over-triggering is a routing defect)

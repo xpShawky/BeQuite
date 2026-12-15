@@ -1,6 +1,6 @@
 # Selected Variant
 
-Records which UI variant won after `/bq-uiux-variants` + user selection. Updated each time a new winner is picked.
+Records which UI variant won after `/bq-ui variants` + user selection. Updated each time a new winner is picked.
 
 ---
 
@@ -40,4 +40,4 @@ Records which UI variant won after `/bq-uiux-variants` + user selection. Updated
 
 ## Iteration
 
-To refine within this direction, use `/bq-live-edit`. To explore a new direction, run `/bq-uiux-variants` again (this file will update with the new winner).
+To refine within this direction, use `/bq-ui edit`. To explore a new direction, run `/bq-ui variants` again (this file will update with the new winner).

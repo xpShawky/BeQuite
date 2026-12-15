@@ -18,7 +18,7 @@ One rule: **a claim needs a source or a run.** If neither exists in this session
 
 ## When to use
 
-- Any "done", "fixed", "passes", "works" (completion reports, `/bq-verify`, `/bq-implement`, `/bq-fix`).
+- Any "done", "fixed", "passes", "works" (completion reports, `/bq-check verify`, `/bq-auto implement`, `/bq-fix`).
 - Any review, audit or red-team finding.
 - Before installing or importing a package, or writing a call to an API you did not read this session.
 - Any number, price, limit, version or availability claim in a report.

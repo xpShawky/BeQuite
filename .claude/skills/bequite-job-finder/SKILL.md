@@ -1,6 +1,6 @@
 ---
 name: bequite-job-finder
-description: Use when someone is looking for a job, contract, freelance client or remote role, through /bq-job-finder or in plain words ("find me remote work as X", "jobs in Egypt for Y"). Searches local, regional, remote and freelance sources in the user's languages, checks every listing for scam signs and country fit, classifies by fit, and writes short pitches. Never applies for the user.
+description: Use when someone is looking for a job, contract, freelance client or remote role, through /bq-business jobs or in plain words ("find me remote work as X", "jobs in Egypt for Y"). Searches local, regional, remote and freelance sources in the user's languages, checks every listing for scam signs and country fit, classifies by fit, and writes short pitches. Never applies for the user.
 last_verified: 2026-11-21
 sources:
   - https://consumer.ftc.gov/articles/job-scams
@@ -18,7 +18,7 @@ Real openings the user can actually take from where they live, each checked befo
 
 ## When to use
 
-- `/bq-job-finder`, and any request to find work, clients or roles.
+- `/bq-business jobs`, and any request to find work, clients or roles.
 
 Not for: earning routes without an employer or client (`bequite-make-money`); writing a CV from nothing (the user's facts only; never invent experience).
 

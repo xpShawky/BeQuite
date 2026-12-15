@@ -1,8 +1,8 @@
 # Writing DNA
 
-> The active writing profile — built by `/bq-writing-dna` from your samples + intake. Every inference cites sample evidence or is marked `[Provisional]`. Multiple profiles: archive as `WRITING_DNA-<name>.md`; this file holds the ACTIVE one.
+> The active writing profile — built by `/bq-content voice` from your samples + intake. Every inference cites sample evidence or is marked `[Provisional]`. Multiple profiles: archive as `WRITING_DNA-<name>.md`; this file holds the ACTIVE one.
 
-**Status:** (empty — run `/bq-writing-dna` with samples to build)
+**Status:** (empty — run `/bq-content voice` with samples to build)
 **Profile name:** —
 **Built:** — · **Locked by user:** no
 

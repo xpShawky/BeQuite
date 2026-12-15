@@ -1,6 +1,6 @@
 # The conductor's procedure: one run (load on demand)
 
-The conductor is the session the owner starts ("run the team", `/bq-team beat`, or a scheduled task after the owner's yes). It checks the budget, briefs each job, starts one agent at a time and records what came back. It never does a role's work and never decides an approval. This file is the long form of the procedure in `SKILL.md`; the heartbeat prompt in `templates/team/HEARTBEAT.md` is its short, ledger-only form.
+The conductor is the session the owner starts ("run the team", `/bq-agent team beat`, or a scheduled task after the owner's yes). It checks the budget, briefs each job, starts one agent at a time and records what came back. It never does a role's work and never decides an approval. This file is the long form of the procedure in `SKILL.md`; the heartbeat prompt in `templates/team/HEARTBEAT.md` is its short, ledger-only form.
 
 ## 0. Before the first job
 

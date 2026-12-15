@@ -15,11 +15,12 @@
 # Delegate skills are installed by default: the delegate-skills of the agent command-line tools found on this
 #   machine (amElnagdy/delegate-skills by Ahmed Nagdy, MIT), through npx; a failure only warns.
 #   --no-delegate (or BEQUITE_WITH_DELEGATE=0) skips them. BEQUITE_DELEGATE_DRYRUN=1 prints the command and runs nothing.
-# Project memory in .bequite/ is NEVER overwritten (missing files are added).
+# A file you changed is NEVER overwritten: it stays, and the new version is written beside it as <file>.new.
+# The hashes that tell the two apart are in .bequite/state/INSTALL_MANIFEST.txt.
 
 set -uo pipefail
 
-BEQUITE_VERSION="v6.0.0"
+BEQUITE_VERSION="v6.1.0"
 REPO_URL="https://github.com/xpShawky/BeQuite.git"
 TARGET="$(pwd)"
 FROM_LOCAL=""
@@ -61,7 +62,8 @@ fi
 
 # --- 2. Source ----------------------------------------------------------------
 TMP=""
-cleanup() { [[ -n "$TMP" && -d "$TMP" ]] && rm -rf "$TMP"; }
+STAGE=""
+cleanup() { [[ -n "$TMP" && -d "$TMP" ]] && rm -rf "$TMP"; [[ -n "$STAGE" && -d "$STAGE" ]] && rm -rf "$STAGE"; return 0; }
 trap cleanup EXIT
 
 if [[ -n "$FROM_LOCAL" ]]; then
@@ -106,25 +108,63 @@ done
 AGENTS="$agents_ok"
 excluded() { case "$EXCLUDE" in *"|$1|"*) return 0 ;; esac; return 1; }
 
-# --- 3. Commands, skills, hooks ---------------------------------------------
+# --- 3. Commands, skills, hooks, memory scaffold ------------------------------
+# Everything is staged first, then placed by bq-place.sh, which never overwrites a file the owner changed.
 section "Installing commands and skills"
-mkdir -p ./.claude/commands ./.claude/skills
+. "$SOURCE/.claude/bequite/bin/bq-place.sh" || { echo "$(red "FATAL:") $SOURCE has no bq-place.sh." >&2; exit 1; }
+bq_sha_ok || { echo "$(red "FATAL:") sha256sum or shasum is needed to tell your edits from the pack's files. Nothing was changed." >&2; exit 1; }
+BASELINE="$SOURCE/.claude/bequite/baseline.txt"
+BACKUP="./.bequite/backups/$STAMP"
+# BQ_TRUST=0 only for a project that says it is v1 to v4 (no hash record exists for those): what differs there is
+# copied to backups, then replaced. Anything unknown counts as yours and is kept.
+export BQ_TRUST=1 BQ_VERSION="$BEQUITE_VERSION"
+was="$(sed -n 's/^\*\*Version:\*\* *//p' ./.bequite/state/BEQUITE_VERSION.md 2>/dev/null | head -n 1 | awk '{print $1}' | tr -d '\r')"
+if [[ -f "$BQ_MANIFEST" ]]; then
+  # a failed update by an older updater puts the old files back but not the record: a record of another version is no record
+  rec="$(sed -n 's/^# BeQuite \(v[0-9][^ ]*\).*/\1/p' "$BQ_MANIFEST" | head -n 1 | tr -d '\r')"
+  if [[ -n "$was" && "$was" != "$rec" ]] && grep '^# versions:' "$BASELINE" | tr -d '\r' | tr ' ' '\n' | grep -qxF "$was"; then
+    mkdir -p ./.bequite/backups && mv "$BQ_MANIFEST" "$BACKUP-stale-manifest.txt"
+  fi
+elif [[ "$was" =~ ^v?[1-4]\. ]]; then BQ_TRUST=0; fi
+STAGE="$(mktemp -d -t bequite-stage-XXXXXX)" || { echo "$(red "FATAL:") no temp folder." >&2; exit 1; }
+# everything from here on is journaled; leaving before the end (an error, Ctrl-C) puts the project back as it was
+DONE=false
+export BQ_UNDO="${BEQUITE_UNDO_DIR:-$STAGE.undo}"
+trap 'if [[ "$DONE" != true ]]; then bq_undo "$BACKUP-failed"; echo "BeQuite was not installed; your files are as they were." >&2; fi; cleanup' EXIT
+trap 'exit 130' INT TERM
+mkdir -p "$STAGE/.claude/commands" "$STAGE/.claude/skills" "$STAGE/.claude/agents" "$STAGE/.bequite"
 for cmd in "$SOURCE"/.claude/commands/*.md; do
-  excluded "commands/$(basename "$cmd")" || cp "$cmd" ./.claude/commands/
+  excluded "commands/$(basename "$cmd")" || cp -p "$cmd" "$STAGE/.claude/commands/"
 done
 for skill in "$SOURCE"/.claude/skills/bequite-*/; do
   name="$(basename "$skill")"
-  excluded "skills/$name" && continue
-  rm -rf "./.claude/skills/$name"
-  cp -r "$skill" "./.claude/skills/$name"
+  excluded "skills/$name" || cp -Rp "${skill%/}" "$STAGE/.claude/skills/$name"
 done
-find ./.claude/skills -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
-if [[ -d "$SOURCE/agents" ]]; then mkdir -p ./.claude/agents && cp "$SOURCE"/agents/bq-*.md ./.claude/agents/ 2>/dev/null || true; fi
-rm -rf ./.claude/bequite
-cp -r "$SOURCE/.claude/bequite" ./.claude/bequite
-# files a newer version removed: move them aside, never delete
+cp -p "$SOURCE"/agents/bq-*.md "$STAGE/.claude/agents/" 2>/dev/null || true
+cp -Rp "$SOURCE/.claude/bequite" "$STAGE/.claude/bequite"
+for book in "$STAGE"/.claude/bequite/playbooks/*.md; do
+  excluded "bequite/playbooks/$(basename "$book")" && rm -f "$book"
+done
+[[ -d "$SOURCE/.claude/hooks" ]] && cp -Rp "$SOURCE/.claude/hooks" "$STAGE/.claude/hooks"
+for ex in settings.json.example settings.windows.json.example; do
+  [[ -f "$SOURCE/.claude/$ex" ]] && cp -p "$SOURCE/.claude/$ex" "$STAGE/.claude/$ex"
+done
+[[ -f "$SOURCE/commands.md" ]] && cp -p "$SOURCE/commands.md" "$STAGE/commands.md"
+# the block source travels with the install, so the updater and a hand-run mirror find it
+sed "s/{{VERSION}}/$BEQUITE_VERSION/g" "$SOURCE/templates/AGENTS.bequite.md" > "$STAGE/.claude/bequite/AGENTS.bequite.md"
+cp -Rp "$SOURCE/templates/bequite/." "$STAGE/.bequite/"
+( cd "$STAGE/.bequite" && grep -rl '{{VERSION}}' . 2>/dev/null ) | while IFS= read -r f; do
+  sed "s/{{VERSION}}/$BEQUITE_VERSION/g" "$STAGE/.bequite/$f" > "$STAGE/v.tmp" && cat "$STAGE/v.tmp" > "$STAGE/.bequite/$f"
+done
+rm -f "$STAGE/v.tmp"
+find "$STAGE" -type d -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
+
+had_source_md=false; [[ -f ./.bequite/state/UPDATE_SOURCE.md ]] && had_source_md=true
+bq_place "$STAGE" main "$BASELINE" "$BACKUP" || { echo "$(red "FATAL:") could not place the pack files." >&2; exit 1; }
+
+# v3 and v4 files that later versions removed (no hash record exists for them): moved aside, never deleted
 moved=0
-if [[ -f "$SOURCE/.claude/bequite/REMOVED.txt" ]]; then
+if [[ "$BQ_TRUST" == 0 && -f "$SOURCE/.claude/bequite/REMOVED.txt" ]]; then
   while IFS= read -r p || [[ -n "$p" ]]; do
     p="$(printf '%s' "$p" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
     [[ -z "$p" || "$p" == \#* || "$p" == *..* ]] && continue
@@ -133,53 +173,31 @@ if [[ -f "$SOURCE/.claude/bequite/REMOVED.txt" ]]; then
       continue
     fi
     if [[ -e "./.claude/$p" ]]; then
-      mkdir -p "$(dirname "./.bequite/backups/$STAMP-removed/.claude/$p")"
-      mv "./.claude/$p" "./.bequite/backups/$STAMP-removed/.claude/$p" && moved=$((moved + 1))
+      [[ -f "./.claude/$p" ]] && bq_note_old "./.claude/$p"
+      mkdir -p "$(dirname "$BACKUP-removed/.claude/$p")"
+      mv "./.claude/$p" "$BACKUP-removed/.claude/$p" && moved=$((moved + 1))
     fi
   done < "$SOURCE/.claude/bequite/REMOVED.txt"
 fi
 echo "  $(green "$(ls -1 ./.claude/commands/*.md | wc -l | tr -d ' ') commands, $(ls -d ./.claude/skills/bequite-*/ | wc -l | tr -d ' ') skills, $(ls -1 ./.claude/agents/bq-*.md 2>/dev/null | wc -l | tr -d ' ') subagents (packs: $PACKS)")"
-[[ $moved -gt 0 ]] && echo "  $moved removed command or skill file(s) moved to .bequite/backups/$STAMP-removed/"
+echo "  $BQ_WROTE files added, $BQ_REPLACED refreshed (a file you changed is never overwritten)"
+[[ $moved -gt 0 ]] && echo "  $moved file(s) of an old version moved to $BACKUP-removed/"
+echo "  safety hooks are copied but NOT active"
 
-if [[ -d "$SOURCE/.claude/hooks" ]]; then
-  mkdir -p ./.claude/hooks
-  cp -r "$SOURCE/.claude/hooks/"* ./.claude/hooks/ 2>/dev/null || true
-  for ex in settings.json.example settings.windows.json.example; do
-    [[ -f "$SOURCE/.claude/$ex" ]] && cp "$SOURCE/.claude/$ex" "./.claude/$ex"
-  done
-  echo "  safety hooks copied but NOT active (opt-in: run /bq-hooks status)"
-fi
-
-# --- 4. Memory scaffold (never overwrites) ----------------------------------
+# --- 4. Choices and version ---------------------------------------------------
 section "Preparing .bequite/ memory"
-had_source_md=false; [[ -f ./.bequite/state/UPDATE_SOURCE.md ]] && had_source_md=true
-added=0
-while IFS= read -r -d '' src; do
-  rel="${src#"$SOURCE/templates/bequite/"}"
-  dst="./.bequite/$rel"
-  if [[ ! -e "$dst" ]]; then
-    mkdir -p "$(dirname "$dst")"
-    sed "s/{{VERSION}}/$BEQUITE_VERSION/g" "$src" > "$dst"
-    added=$((added + 1))
-  fi
-done < <(find "$SOURCE/templates/bequite" -type f -print0)
-echo "  $added files added (existing memory left untouched)"
 
 # the pack choice is remembered so updates install the same packs
 mkdir -p ./.bequite/state
-printf '# BeQuite packs
-
-**Packs:** %s
-
-Change with: install-bequite.sh --force --packs core,studio,business (or $env:BEQUITE_PACKS on Windows).
-' "$PACKS" > ./.bequite/state/PACKS.md
+set_line() {  # file label value: rewrite the one `**Label:**` line, keep every other line
+  BQ_L="**$2:**" BQ_V="$3" awk 'index($0, ENVIRON["BQ_L"]) == 1 { print ENVIRON["BQ_L"] " " ENVIRON["BQ_V"]; next } { print }' "$1" > "$1.bqtmp.$$" && mv "$1.bqtmp.$$" "$1"
+}
+for f in PACKS OTHER_AGENTS BEQUITE_VERSION UPDATE_SOURCE; do bq_note_old ".bequite/state/$f.md" || exit 1; done
+if grep -qs '^\*\*Packs:\*\*' ./.bequite/state/PACKS.md; then set_line ./.bequite/state/PACKS.md Packs "$PACKS"; elif [[ -s ./.bequite/state/PACKS.md ]]; then printf '\n**Packs:** %s\n' "$PACKS" >> ./.bequite/state/PACKS.md; else
+  printf '# BeQuite packs\n\n**Packs:** %s\n\nChange with: install-bequite.sh --force --packs core,studio,business (or $env:BEQUITE_PACKS on Windows).\n' "$PACKS" > ./.bequite/state/PACKS.md; fi
 # the agents choice too (the file name avoids AGENTS.md: several agents read every AGENTS.md they find)
-printf '# BeQuite agents
-
-**Agents:** %s
-
-Change with: install-bequite.sh --force --agents all (or codex,cursor,...); $env:BEQUITE_AGENTS on Windows.
-' "$AGENTS" > ./.bequite/state/OTHER_AGENTS.md
+if grep -qs '^\*\*Agents:\*\*' ./.bequite/state/OTHER_AGENTS.md; then set_line ./.bequite/state/OTHER_AGENTS.md Agents "$AGENTS"; elif [[ -s ./.bequite/state/OTHER_AGENTS.md ]]; then printf '\n**Agents:** %s\n' "$AGENTS" >> ./.bequite/state/OTHER_AGENTS.md; else
+  printf '# BeQuite agents\n\n**Agents:** %s\n\nChange with: install-bequite.sh --force --agents all (or codex,cursor,...); $env:BEQUITE_AGENTS on Windows.\n' "$AGENTS" > ./.bequite/state/OTHER_AGENTS.md; fi
 # version metadata is not memory: it always says what is installed now
 vf=./.bequite/state/BEQUITE_VERSION.md
 if [[ -f "$vf" ]]; then
@@ -216,38 +234,28 @@ if [[ -f "$sf" ]] && ! grep -q '^\*\*Auto update:\*\*' "$sf"; then
   echo "  added the Auto update switch to UPDATE_SOURCE.md (on)"
 fi
 
-if [[ -f "$SOURCE/commands.md" ]]; then cp "$SOURCE/commands.md" ./commands.md; fi
-
 # --- 5. CLAUDE.md -------------------------------------------------------------
 section "Updating CLAUDE.md"
-block="$(sed "s/{{VERSION}}/$BEQUITE_VERSION/g" "$SOURCE/templates/CLAUDE.bequite.md")"
-if [[ ! -f ./CLAUDE.md ]]; then
-  printf '# CLAUDE.md\n\n%s\n' "$block" > ./CLAUDE.md
-  echo "  created CLAUDE.md"
-elif grep -q "<!-- BEQUITE -->" ./CLAUDE.md && grep -q "<!-- /BEQUITE -->" ./CLAUDE.md; then
-  BQ_BLOCK="$block" awk '
-    /<!-- BEQUITE -->/ {print ENVIRON["BQ_BLOCK"]; skip=1; next}
-    /<!-- \/BEQUITE -->/ {skip=0; next}
-    !skip {print}
-  ' ./CLAUDE.md > ./CLAUDE.md.bqtmp && mv ./CLAUDE.md.bqtmp ./CLAUDE.md
-  echo "  refreshed the BeQuite section"
-else
-  printf '\n---\n\n%s\n' "$block" >> ./CLAUDE.md
-  echo "  appended the BeQuite section"
-fi
+sed "s/{{VERSION}}/$BEQUITE_VERSION/g" "$SOURCE/templates/CLAUDE.bequite.md" > "$STAGE/block.md"
+bq_place_block CLAUDE.md "$STAGE/block.md" "$BASELINE" "$BACKUP" || { echo "$(red "FATAL:") could not update CLAUDE.md." >&2; exit 1; }
+echo "  $BQ_STATUS"
+bq_report_kept
 
 # --- 6. Other agents (AGENTS.md + .agents/skills/) --------------------------
-# the block source travels with the install, so the updater and a hand-run mirror find it
-sed "s/{{VERSION}}/$BEQUITE_VERSION/g" "$SOURCE/templates/AGENTS.bequite.md" | tr -d '\r' > ./.claude/bequite/AGENTS.bequite.md
 if [[ "$AGENTS" != "claude" ]]; then
   section "Setting up other agents (${AGENTS#claude,})"
-  bash ./.claude/bequite/bin/bq-mirror.sh --agents "$AGENTS" || { echo "$(red "FATAL:") the mirror for other agents failed." >&2; exit 1; }
+  bash "$SOURCE/.claude/bequite/bin/bq-mirror.sh" --agents "$AGENTS" || { echo "$(red "FATAL:") the mirror for other agents failed." >&2; exit 1; }
 fi
+
+DONE=true
+[[ -z "${BEQUITE_UNDO_DIR:-}" ]] && rm -rf "$BQ_UNDO"
 
 # --- 7. Delegate skills (optional) -------------------------------------------
 # amElnagdy/delegate-skills (MIT): one skill per agent command-line tool, so this session can hand it a job.
 # BeQuite uses them when installed and never copies them into the pack. A failure here never fails the install.
 delegate_found=""
+# (an automatic update installs BeQuite only, never another author's code)
+[[ -n "${BEQUITE_INSTALLED_FROM:-}" ]] && WITH_DELEGATE=false
 for t in codex cursor-agent agy opencode copilot aider claude; do
   command -v "$t" >/dev/null 2>&1 && delegate_found="$delegate_found $t"
 done
@@ -288,7 +296,7 @@ section "BeQuite $BEQUITE_VERSION installed"
 echo
 echo "  In Claude Code, start with:"
 echo "    /bequite        menu: project state + next recommended commands"
-echo "    /bq-help        full command reference (also commands.md)"
+echo "    /bequite help   the 14 commands and their modes (also commands.md)"
 echo "    /bq-auto \"..\"   autonomous runner; stops only at hard gates"
 if [[ "$AGENTS" != "claude" ]]; then
   echo "  In other agents: \$bq-auto (Codex), /bq-auto (Cursor, Antigravity), @bq-auto (OpenCode); AGENTS.md lists them all."

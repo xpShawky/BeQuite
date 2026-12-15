@@ -22,7 +22,7 @@ No role can post, like, follow, message, upload, sign in, buy or schedule anywhe
 ## Layers
 
 1. **Design:** the table above, enforced by each role file's `tools:` list.
-2. **The harness:** deny rules in the project's settings for credential files, the user's own config folders, SSH keys, `.env` files, keys and certificates, for every session and subagent. In the study a read of a denied folder was refused by the permission system when tested. Optional hooks can block posting APIs, payments, force pushes, wipes and secret reads before any shell or fetch call (`/bq-hooks`; off by default, review before enabling).
+2. **The harness:** deny rules in the project's settings for credential files, the user's own config folders, SSH keys, `.env` files, keys and certificates, for every session and subagent. In the study a read of a denied folder was refused by the permission system when tested. Optional hooks can block posting APIs, payments, force pushes, wipes and secret reads before any shell or fetch call (`/bq-pack hooks`; off by default, review before enabling).
 3. **The rules every role carries** (below).
 4. **Checks after every web job:** the injection scan, and the checker looking for instruction-like text carried into a draft.
 

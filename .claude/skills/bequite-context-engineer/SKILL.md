@@ -19,7 +19,7 @@ Context is finite and degrades as it grows: an 18-model study found accuracy fal
 
 ## When to use
 
-- Multi-step or multi-session work (`/bq-plan`, `/bq-implement`, `/bq-auto`, `/bq-recover`).
+- Multi-step or multi-session work (`/bq-plan`, `/bq-auto implement`, `/bq-auto`, `/bequite recover`).
 - Before a manual `/compact`, after a resume or a compaction, or when the window passes about half full.
 - When about to read more than five sources or a large tree (decide: inline or subagent).
 

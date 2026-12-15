@@ -1,6 +1,6 @@
 # Money Opportunities
 
-Current ranked list. Updated on each `/bq-make-money` run with comparison markers.
+Current ranked list. Updated on each `/bq-business earn` run with comparison markers.
 
 **Markers:**
 - 🆕 New opportunity
@@ -39,7 +39,7 @@ Current ranked list. Updated on each `/bq-make-money` run with comparison marker
 
 ## 2. Highest payout
 
-(populated by first `/bq-make-money` run)
+(populated by first `/bq-business earn` run)
 
 ## 3. Easiest start
 

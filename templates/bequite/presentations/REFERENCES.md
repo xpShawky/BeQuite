@@ -1,6 +1,6 @@
 # References
 
-> Written by `/bq-presentation`. Every factual claim on a slide (strict mode) traces here. Every researched fact (creative mode with research) traces here too.
+> Written by `/bq-design deck`. Every factual claim on a slide (strict mode) traces here. Every researched fact (creative mode with research) traces here too.
 
 > Format options (pick one in `CONTENT_OUTLINE.md::references plan`):
 > - `[ref-N]` numeric, per-slide footer

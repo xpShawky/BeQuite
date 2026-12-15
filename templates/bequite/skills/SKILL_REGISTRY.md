@@ -2,7 +2,7 @@
 
 > **The compact routing index over all BeQuite skills.** The Skill Router reads this first; a full SKILL.md loads only after selection. Each skill's own file is the source of truth for when to use it, its procedure and its sources; this registry holds routing metadata only.
 >
-> **Refreshed:** 2026-12-12 (creative loop, version 2; the orchestra layer) · **41 skills** in three packs: core 29 · studio 10 · business 2. Refreshed by `/bq-skill-audit`; adding or removing a skill without updating this file in the same commit is a drift violation.
+> **Refreshed:** 2026-12-12 (creative loop, version 2; the orchestra layer) · **41 skills** in three packs: core 29 · studio 10 · business 2. Refreshed by `/bq-pack skills`; adding or removing a skill without updating this file in the same commit is a drift violation.
 
 Legend: **Cost** (weight when loaded): L under 80 lines · M 80-150 · H has `references/` or scripts. **Risk**: L docs and advice · M writes project files · H touches security, production or money.
 

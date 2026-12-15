@@ -3,7 +3,7 @@
 # Reads the last assistant message from the hook input (no jq, no transcript parsing needed).
 # exit 2 blocks the stop; stderr tells Claude what to fix. Fails soft: any doubt -> exit 0.
 # Loop guard: exits 0 when stop_hook_active is true (Claude Code also overrides after 8 blocks in a row).
-# Plugin installs run it from ${CLAUDE_PLUGIN_ROOT}; script installs enable it through /bq-hooks.
+# Plugin installs run it from ${CLAUDE_PLUGIN_ROOT}; script installs enable it through /bq-pack hooks.
 set -u
 INPUT=""; [ -t 0 ] || INPUT="$(cat 2>/dev/null || true)"   # run by hand in a terminal: no input, exit quietly
 [ -z "$INPUT" ] && exit 0

@@ -22,7 +22,7 @@ Hooks run **arbitrary code on your machine** on lifecycle events. Hooks committe
 
 - ships hooks as **`.example` config that is NOT active by default** — nothing runs until *you* merge the `hooks` block into your own `.claude/settings.json`;
 - ships the scripts so you can **read every line before enabling**;
-- never auto-enables hooks in the installer or `/bq-update`;
+- never auto-enables hooks in the installer or `/bq-pack update`;
 - keeps every hook **fail-soft**: if it can't parse the input it **allows** the action (never wedges your session).
 
 **Rule:** review → enable manually → test with a harmless trigger → only then rely on them. Treat any hook you didn't write as untrusted until reviewed.
@@ -70,9 +70,9 @@ These map 1:1 to CLAUDE.md core rules 6 (banned weasel words) + 8 (don't leak/de
 
 **Tune:** edit the regexes in the scripts (e.g. add your own protected branches, enable the optional generic-secret pattern, add `terraform apply -auto-approve`). Keep them fail-soft.
 
-**Disable:** remove the `hooks` block, or set `"disableAllHooks": true`, or just don't merge the example. `/bq-doctor` reports whether hooks are present + active.
+**Disable:** remove the `hooks` block, or set `"disableAllHooks": true`, or just don't merge the example. `/bequite doctor` reports whether hooks are present + active.
 
-**Updates:** `/bq-update` refreshes the hook *scripts* and the `.example` files but **never** edits your live `settings.json` (it can't silently change what executes on your machine).
+**Updates:** `/bq-pack update` refreshes the hook *scripts* and the `.example` files but **never** edits your live `settings.json` (it can't silently change what executes on your machine).
 
 ---
 
@@ -93,4 +93,4 @@ See also: ADR-005 (the decision), `.claude/bequite/docs/architecture/WORKFLOW_GA
 - **Matcher must cover PowerShell on Windows.** The original Windows example matched only `Bash`; commands run via the PowerShell tool slipped past the destructive-block hook. The shipped examples now use `"matcher": "Bash|PowerShell"` for the destructive hook.
 - **Whole-string scan gotcha.** The destructive/secret hooks scan the full command/content string (incl. echo/label/comment/example text). Writing `rm -rf` / `DROP TABLE` / a secret-shaped token literally - even as documentation inside a command being run - triggers a block (exit 2). Refer to patterns by description or split the literal.
 - **Load timing.** Hooks were picked up immediately on enable in current Claude Code (no restart needed in that build); still reload the window if `/hooks` does not list them.
-- **Live verification:** all 3 hooks confirmed firing (destructive block x3, secret-scan block on AWS+Anthropic keys, Stop hook fired on a weasel-word completion claim). `/bq-hooks` (M3) manages enable/disable/status/test.
+- **Live verification:** all 3 hooks confirmed firing (destructive block x3, secret-scan block on AWS+Anthropic keys, Stop hook fired on a weasel-word completion claim). `/bq-pack hooks` (M3) manages enable/disable/status/test.

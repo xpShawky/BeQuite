@@ -46,7 +46,7 @@ case "$out" in *"BeQuite session context"*) ok "prints context in a BeQuite proj
 out="$(echo '{}' | CLAUDE_PROJECT_DIR="$T/empty" bash "$H/session-start.sh")"
 [ -z "$out" ] && ok "silent in a project without BeQuite (script install)" || bad "silent without BeQuite" "$out"
 out="$(echo '{}' | CLAUDE_PROJECT_DIR="$T/empty" CLAUDE_PLUGIN_ROOT="$REPO" bash "$H/session-start.sh")"
-case "$out" in *"bq-init"*"templates/bequite"*) ok "plugin install, no memory yet: one line pointing at bq-init" ;; *) bad "plugin fresh-project line" "$out" ;; esac
+case "$out" in *"bequite init"*"templates/bequite"*) ok "plugin install, no memory yet: one line pointing at /bequite init" ;; *) bad "plugin fresh-project line" "$out" ;; esac
 
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]

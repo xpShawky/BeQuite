@@ -4,11 +4,11 @@ BeQuite makes weaker models perform better by forcing structure: memory, checkli
 
 ## The recipe (any Tier B/C model)
 
-1. **Decompose first (Tier A or you):** run `/bq-plan delegate` + `/bq-assign delegate` (or write the pack by hand) so each task has: exact file paths · files NOT to touch · steps · edge cases · test commands · acceptance criteria · common mistakes · rollback notes.
+1. **Decompose first (Tier A or you):** run `/bq-plan delegate` + `/bq-plan tasks delegate` (or write the pack by hand) so each task has: exact file paths · files NOT to touch · steps · edge cases · test commands · acceptance criteria · common mistakes · rollback notes.
 2. **Brief the model per task, not per project:** paste ONE task + the orientation block (read `CLAUDE.md` rules, `.bequite/state/CONTEXT_SUMMARY.md`, the task file) + the relevant SKILL.md sections **as text** (small models get checklists, not auto-attach) + the 10-rule frontier card (`.bequite/state/FRONTIER_REASONING_SUMMARY.md`).
 3. **Demand evidence per step:** command + exit code + output after every change; assumption ⇒ written to `ASSUMPTIONS.md`; unknown ⇒ `UNVERIFIED`, never improvised.
-4. **Gate the output:** run the Guard Pass checklists over everything produced (hallucinated APIs · hardcoded success · over-mocking · doc drift are exactly small-model failure modes); risky tasks get a stronger-model review (`/bq-review delegate`).
-5. **Verify before accepting:** `/bq-verify` (or its playbook) with the task's test commands; treat the small model's own confidence as a claim to check.
+4. **Gate the output:** run the Guard Pass checklists over everything produced (hallucinated APIs · hardcoded success · over-mocking · doc drift are exactly small-model failure modes); risky tasks get a stronger-model review (`/bq-check review delegate`).
+5. **Verify before accepting:** `/bq-check verify` (or its playbook) with the task's test commands; treat the small model's own confidence as a claim to check.
 
 ## Per-target notes
 

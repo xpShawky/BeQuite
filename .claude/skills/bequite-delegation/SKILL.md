@@ -1,6 +1,6 @@
 ---
 name: bequite-delegation
-description: Decides when a second agent, model or session is worth its cost, and runs it - the eight-field brief, lean reader and worker subagents, which model role each job gets and when it goes up or down, lead sessions for a work too wide for one context, other agents' command-line tools as lanes, and the council (several models asked blind for a second opinion). Use when the user says "delegate this", "split it into agents", "run this in parallel", "use a cheaper model for the typing", "ask Codex or another model too", "get a second opinion", "run a council", "too many tokens", "the subagents cost too much", "run lead sessions per track", "resume the leads", or for /bq-auto delegate, /bq-plan delegate, /bq-assign delegate, /bq-review delegate and /bq-multi-plan. Not for a small fix, exploratory work where the builder must make discovery calls, or taste and security trade-offs, which stay with the strong model.
+description: Decides when a second agent, model or session is worth its cost, and runs it - the eight-field brief, lean reader and worker subagents, which model role each job gets and when it goes up or down, lead sessions for a work too wide for one context, other agents' command-line tools as lanes, and the council (several models asked blind for a second opinion). Use when the user says "delegate this", "split it into agents", "run this in parallel", "use a cheaper model for the typing", "ask Codex or another model too", "get a second opinion", "run a council", "too many tokens", "the subagents cost too much", "run lead sessions per track", "resume the leads", or for /bq-auto delegate, /bq-plan delegate, /bq-plan tasks delegate, /bq-check review delegate and /bq-plan council. Not for a small fix, exploratory work where the builder must make discovery calls, or taste and security trade-offs, which stay with the strong model.
 last_verified: 2026-12-12
 sources:
   - https://code.claude.com/docs/en/sub-agents  # subagent definitions, tool lists, model field (read 2026-11-21)
@@ -26,7 +26,7 @@ Spend the strong model on judgment and cheaper ones on reading and typing; add a
 
 ## When to use
 
-- `/bq-auto delegate`, `/bq-plan delegate`, `/bq-assign delegate`, `/bq-review delegate`, `/bq-multi-plan`.
+- `/bq-auto delegate`, `/bq-plan delegate`, `/bq-plan tasks delegate`, `/bq-check review delegate`, `/bq-plan council`.
 - Reading wider than five sources, a batch of transcripts, a long document set.
 - A feature with a clear architecture and a lot of mechanical change.
 - A decision with two defensible answers (data store, auth model, a one-way door), or a finished phase the owner wants reviewed by another model.

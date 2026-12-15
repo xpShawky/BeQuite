@@ -25,7 +25,7 @@ A page can pass the build and still fail people: grey text nobody can read, a bu
 
 ## When to use
 
-- Before a frontend task is marked done (`/bq-feature`, `/bq-live-edit`, `/bq-uiux-variants`), in `/bq-review`, `/bq-audit`, `/bq-red-team` of a UI, and in `/bq-verify`; stage 5 of the `bequite-human-taste` loop for a page.
+- Before a frontend task is marked done (`/bq-auto feature`, `/bq-ui edit`, `/bq-ui variants`), in `/bq-check review`, `/bq-check audit`, `/bq-check red-team` of a UI, and in `/bq-check verify`; stage 5 of the `bequite-human-taste` loop for a page.
 - When the user says the page looks generic or AI-made.
 
 Not for: designing from scratch (`bequite-ux-ui-designer`) or the section loop (`bequite-frontend-design-system`).

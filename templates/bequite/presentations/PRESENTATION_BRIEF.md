@@ -1,6 +1,6 @@
 # Presentation brief
 
-> Written by `/bq-presentation`. Captures the WHAT / WHY / WHO / FORMAT / STRICTNESS before any slide is built.
+> Written by `/bq-design deck`. Captures the WHAT / WHY / WHO / FORMAT / STRICTNESS before any slide is built.
 
 ## Topic
 

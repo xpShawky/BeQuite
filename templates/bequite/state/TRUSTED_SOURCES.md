@@ -1,6 +1,6 @@
 # Trusted sources for outside skills
 
-Authors whose instruction-only skills may be installed without asking. Read by `/bq-skill-audit find` (procedure: `bequite-skill-auditor`, `references/outside-skills.md`).
+Authors whose instruction-only skills may be installed without asking. Read by `/bq-pack skills find` (procedure: `bequite-skill-auditor`, `references/outside-skills.md`).
 
 ## The rule
 

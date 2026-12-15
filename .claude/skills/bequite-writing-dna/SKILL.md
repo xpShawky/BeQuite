@@ -1,6 +1,6 @@
 ---
 name: bequite-writing-dna
-description: Use before writing or rewriting anything a person will read as someone's voice (posts, captions, scripts, emails, a page's copy, the owner's own posts), when the user asks to "write like me / like this page", and when output reads as machine-made. Learns a voice from 30-50 real samples, measures it, writes in it, and proves it with a tell sweep and a blind pick. Owns WRITING_DNA.md. Used by /bq-writing-dna, /bq-presentation speaker notes, the content studio's script step and the human-taste gate.
+description: Use before writing or rewriting anything a person will read as someone's voice (posts, captions, scripts, emails, a page's copy, the owner's own posts), when the user asks to "write like me / like this page", and when output reads as machine-made. Learns a voice from 30-50 real samples, measures it, writes in it, and proves it with a tell sweep and a blind pick. Owns WRITING_DNA.md. Used by /bq-content voice, /bq-design deck speaker notes, the content studio's script step and the human-taste gate.
 last_verified: 2026-11-21
 sources:
   - https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing  # tells by family; word lists drift per model generation (mid-2026: shorter sentences in an 8-20 word band); "ineffective indicators"; signs of human writing (read 2026-11-21)

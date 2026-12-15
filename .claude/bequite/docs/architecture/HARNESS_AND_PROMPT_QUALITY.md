@@ -43,10 +43,10 @@ ACI quality is the difference between a tool the model uses correctly and one it
 | Anthropic pattern | What it is | BeQuite feature(s) that already are this |
 |-------------------|-----------|------------------------------------------|
 | **Prompt chaining** | Decompose into fixed ordered steps; gate between them | Phase mode `/bq-auto phase=P0..P5`; the 6-phase P0→P5 pipeline |
-| **Routing** | Classify input, dispatch to a specialist path | `/bq-feature` 12-type router · `/bq-fix` 15-type router · `/bq-auto` 17-intent router · `/bq-suggest` situation→route |
-| **Parallelization** | Run independent variants/voices, then aggregate | `/bq-uiux-variants` (1-10 isolated directions) · `/bq-multi-plan` (parallel/specialist/debate voices) · `/bq-red-team` (10 attack angles) |
+| **Routing** | Classify input, dispatch to a specialist path | `/bq-auto feature` 12-type router · `/bq-fix` 15-type router · `/bq-auto` 17-intent router · `/bequite suggest` situation→route |
+| **Parallelization** | Run independent variants/voices, then aggregate | `/bq-ui variants` (1-10 isolated directions) · `/bq-plan council` (parallel/specialist/debate voices) · `/bq-check red-team` (10 attack angles) |
 | **Orchestrator-workers** | A lead plans + farms subtasks to workers | `/bq-auto` (walks phases, dispatches scope) · Delegate Mode (strong model writes task pack, cheap model implements) |
-| **Evaluator-optimizer** | Generate → evaluate → refine in a loop | `/bq-verify` → `/bq-fix` → re-verify loop · `/bq-review` findings → patch |
+| **Evaluator-optimizer** | Generate → evaluate → refine in a loop | `/bq-check verify` → `/bq-fix` → re-verify loop · `/bq-check review` findings → patch |
 | **Autonomous agent** | Open-ended, model directs its own path | Used sparingly; only `/bq-auto` is near-autonomous, and it is **scoped** + pauses at the 17 hard human gates |
 
 **Authoring consequence:** before proposing a new "smart" command, name which of the five patterns it is. If it's a fixed sequence, write it as a chained/routed workflow with explicit steps — not as an open-ended agent prompt. (*building-effective-agents*)
@@ -57,16 +57,16 @@ ACI quality is the difference between a tool the model uses correctly and one it
 
 *effective-harnesses*: the single biggest reliability gain comes from giving the agent a way to **check its own work and act on the result**. BeQuite encodes this as a hard convention.
 
-**Rule:** every action-taking command ENDS by running a check and SHOWING the evidence (command output, file diff, test result, screenshot). This is also Iron Law X (ship operationally complete) and rule #2 ("never claim done unless `/bq-verify` passes").
+**Rule:** every action-taking command ENDS by running a check and SHOWING the evidence (command output, file diff, test result, screenshot). This is also Iron Law X (ship operationally complete) and rule #2 ("never claim done unless `/bq-check verify` passes").
 
 ### Escalation ladder (cheapest first)
 
 | Tier | Mechanism | When to use | BeQuite location |
 |------|-----------|-------------|------------------|
 | 1 | **In-prompt self-check** — the command re-reads the goal and confirms output matches before claiming done | Every action command | command body, final step |
-| 2 | **Re-checked goal** — restate acceptance criteria, diff actual vs expected, list any gap | Multi-step or risky changes | `/bq-implement`, `/bq-feature` |
+| 2 | **Re-checked goal** — restate acceptance criteria, diff actual vs expected, list any gap | Multi-step or risky changes | `/bq-auto implement`, `/bq-auto feature` |
 | 3 | **Stop hook** — deterministic gate the runtime enforces regardless of model judgment | Rules that must never be skipped (weasel-word ban, evidence-before-done) | `.claude/settings.json` hooks (*hooks docs*) |
-| 4 | **Fresh-context verifier sub-agent** — a clean agent re-verifies with no memory of how the work was done | Release, audits, "is this really fixed?" | `/bq-verify`, `/bq-red-team` run as isolated context |
+| 4 | **Fresh-context verifier sub-agent** — a clean agent re-verifies with no memory of how the work was done | Release, audits, "is this really fixed?" | `/bq-check verify`, `/bq-check red-team` run as isolated context |
 
 > A fresh-context verifier avoids the failure mode where the same context that wrote the bug also "confirms" the fix. (*effective-harnesses*, *reduce-hallucinations*) Isolating context for the check is what makes the evidence trustworthy.
 
@@ -142,7 +142,7 @@ Run this before shipping any new command or skill. Pair with the rules for addin
 - [ ] No banned weasel words anywhere in the body or its report template.
 - [ ] Declares which gates it requires + which gate(s) it satisfies (refuses if prerequisites unmet — rule #11).
 - [ ] Reads core memory first (state/mode/phase/gates/last-run); writes back with freshness stamp — §6.
-- [ ] Registered in `/bequite` menu, `/bq-help`, `commands.md`, `COMMAND_ID_MAP.md`.
+- [ ] Registered in `/bequite` menu, `/bequite help`, `commands.md`, `COMMAND_ID_MAP.md`.
 
 ### For a new SKILL (`.claude/skills/bequite-*/SKILL.md`)
 
@@ -181,7 +181,7 @@ User intent
           ├─ Plan / task split ....... FEATURE_AND_FIX_WORKFLOWS.md + FILE_RESPONSIBILITY_MAP
           ├─ Implementation .......... PROJECT_DNA conformance + smallest-safe-change (CLAUDE.md rule 16)
           ├─ File-edit safety ........ FILE_RISK_CLASSIFICATION.md
-          ├─ Verification gate ....... bequite-anti-hallucination + EVIDENCE_LOG + /bq-verify
+          ├─ Verification gate ....... bequite-anti-hallucination + EVIDENCE_LOG + /bq-check verify
           ├─ Report .................. this doc, section 1 (output discipline)
           ├─ Memory writeback ........ MEMORY_FIRST_BEHAVIOR.md §writeback
           └─ Next command ............ gate-aware recommendation (/bequite logic)
@@ -211,7 +211,7 @@ Subagents get **isolated context** and return results only. Use for: parallel fa
 | Repeated researched-before work | no-research-repeat rule (contract step 5) |
 | Risky file edits sailing through | FILE_RISK_CLASSIFICATION tiers |
 | Skipped writeback (esp. CHANGELOG) | contract step 10 explicit list |
-| Skill stagnation | /bq-skill-audit loop |
+| Skill stagnation | /bq-pack skills loop |
 
 ## Sources cited
 

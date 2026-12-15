@@ -4,20 +4,21 @@ Operating instructions for working **on the BeQuite repository** (the source of 
 
 ## What this repo is
 
-BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v6.0.0** (the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
+BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v6.1.0** (the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
 
 ## Layout
 
 | Path | What it is | Ships to user projects |
 |---|---|---|
-| `.claude/commands/` | 56 commands in three packs, core, studio and business (catalog IDs in `templates/bequite/commands/COMMAND_ID_MAP.md`) | yes |
+| `.claude/commands/` | 14 commands in three packs, core, studio and business | yes |
+| `.claude/bequite/playbooks/` | one playbook per mode of a command (`/bq-check verify` opens `verify.md`); a new procedure is a mode here, not a new command (catalog IDs in `templates/bequite/commands/COMMAND_ID_MAP.md`) | yes |
 | `.claude/skills/bequite-*/` | 41 skills in the same packs (registry: `templates/bequite/skills/SKILL_REGISTRY.md`) | yes |
 | `.claude/bequite/docs/` | reference docs commands cite: `architecture/`, `specs/`, `decisions/` (ADRs), `runbooks/` | yes |
 | `.claude/hooks/`, `.claude/settings*.json.example` | opt-in safety hooks (never active by default in a script install) | yes |
 | `agents/` | 7 subagents (`bq-researcher`, `bq-verifier`, `bq-judge`, `bq-red-team`, `bq-scout`, `bq-reader`, `bq-worker`); a script install copies them into `.claude/agents/` | yes |
-| `.claude/bequite/bin/` | `bq-update.sh`, `bq-migrate.sh` (runs after each update), `bq-mirror.sh` (other agents); `.claude/bequite/WHATS_NEW.md` is the note shown once after an update | yes |
+| `.claude/bequite/bin/` | `bq-update.sh`, `bq-migrate.sh` (runs after each update), `bq-mirror.sh` (other agents), `bq-place.sh` (places files without overwriting what the owner changed; `install-bequite.ps1` carries the same rules); `.claude/bequite/WHATS_NEW.md` is the note shown once after an update | yes |
 | `.claude-plugin/`, `hooks/hooks.json` | the plugin manifest and the hooks a plugin install turns on | plugin only |
-| `evals/` | eval scenarios for `/bq-eval` | no |
+| `evals/` | eval scenarios for `/bq-pack eval` | no |
 | `templates/bequite/` | the clean `.bequite/` scaffold (incl. `work/_template/`) | yes, never overwriting |
 | `templates/CLAUDE.bequite.md`, `templates/AGENTS.bequite.md` | the BeQuite blocks the installers write into a project's CLAUDE.md and AGENTS.md | yes |
 | `scripts/install-bequite.{ps1,sh}` | installers | entry point |
@@ -29,11 +30,11 @@ BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash
 ## Rules for changing the pack
 
 1. **Run `python3 scripts/bq_check.py` before every commit** and keep it green. It checks installer safety, frontmatter, references, counts, the contract block and gate names.
-2. **Installers:** `install-bequite.ps1` must stay pure ASCII, no BOM, no `param()` / `CmdletBinding`, no `exit` (it runs through `irm | iex`). Never write it with `utf-8-sig` or PowerShell's default encoding. Test both installers end to end (bash, and PowerShell via `[Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes(...)) | iex`) when they change.
+2. **Installers:** `install-bequite.ps1` must stay pure ASCII, no BOM, no `param()` / `CmdletBinding`, no `exit` (it runs through `irm | iex`). Never write it with `utf-8-sig` or PowerShell's default encoding. A change to how files are placed goes into both `bq-place.sh` and the PowerShell functions, and `bash scripts/test_keep.sh` (one matrix, both installers) passes. Test both installers end to end (bash, and PowerShell via `[Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes(...)) | iex`) when they change.
 3. **Every action command carries the standard contract block.** Don't hand-edit it; change it in `bq_check.py` and run `python3 scripts/bq_check.py --fix contract`.
 4. **Memory paths:** per-work artifacts live in `.bequite/work/<id>/` (spec: `.claude/bequite/docs/architecture/WORK_FOLDERS.md`). Never point a command at the old flat files (`SCOPE.md`, `IMPLEMENTATION_PLAN.md`, `TASK_LIST.md`, `VERIFY_REPORT.md`).
 5. **New gate?** Add it to `templates/bequite/state/WORKFLOW_GATES.md` (project) or `templates/bequite/work/_template/gates.md` (work) first.
-6. **New command or skill:** justify the shape (command vs argument vs skill, `FEATURE_TYPE_TAXONOMY.md`), then update in the same commit: `COMMAND_ID_MAP.md` / `SKILL_REGISTRY.md` / `SKILL_ROUTER.md`, `ORCHESTRATION_MAP.md`, `commands.md`, `README.md`, `/bq-help`, the `/bequite` menu, and `CHANGELOG.md`.
+6. **New command or skill:** a new procedure is a mode with a playbook; `bq_check` refuses a sixteenth command. For either: justify the shape (command vs argument vs skill, `FEATURE_TYPE_TAXONOMY.md`), then update in the same commit: `COMMAND_ID_MAP.md` / `SKILL_REGISTRY.md` / `SKILL_ROUTER.md`, `ORCHESTRATION_MAP.md`, `commands.md`, `README.md`, `/bequite help`, the `/bequite` menu, and `CHANGELOG.md`.
 7. **Never commit third-party media** (reference films, frames, audio). `.gitignore` covers `motion-library/`.
 8. **Releases:** a `v*.*.*` tag runs `bq_check` and creates a GitHub Release from `CHANGELOG.md`. Tags and pushes to a release are the owner's decision; ask first.
 

@@ -52,7 +52,7 @@ Every phase writes into the active work folder (`.bequite/ACTIVE.md`; type `moti
 7. **M6 Build, look, judge, stages 4 to 6.** Each round: contact sheet and a 720p preview on a phone. Look: `references/motion-checks.md` on a frame strip, the graph editor of three layers, the cut list; tells counted by cluster. Judge before picture lock: `bq-judge` gets the frame strip with cut times and move durations, the five references, `directions.md`, the Motion DNA and `references/motion-ladder.md`. Tick `JUDGE_DONE`. ✋ `PICTURE_LOCKED`.
 8. **M7 Voice and sound.** `bequite-sound-voice`; paid voice or music only after picture lock. ✋ before any paid credit, ✋ `AUDIO_APPROVED`.
 9. **M8 Render, QC, the owner, stages 5 and 7.** ✋ before the master render; QC with commands; the owner watches at full speed with sound on a phone. `FINAL_QC_PASS`; ✋ `HUMAN_TEST_PASSED` on the owner's words.
-10. **M9 Delivery and learn, stage 8.** Real recuts per platform (`references/delivery-and-social.md`); posting is always user-run. ✋ `DELIVERY_APPROVED`. `/bq-taste review` turns corrections into rules; the judge's level and the owner's go to `.bequite/state/MODEL_NOTES.md`.
+10. **M9 Delivery and learn, stage 8.** Real recuts per platform (`references/delivery-and-social.md`); posting is always user-run. ✋ `DELIVERY_APPROVED`. `/bq-pack taste review` turns corrections into rules; the judge's level and the owner's go to `.bequite/state/MODEL_NOTES.md`.
 
 Auto mode may run M0, M1 and the M5 and M6 build rounds unattended; it always stops at M2, M3, M4 and every ✋.
 

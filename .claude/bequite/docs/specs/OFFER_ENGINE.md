@@ -1,12 +1,12 @@
-# Offer Engine — `/bq-offer` (C11)
+# Offer Engine — `/bq-business offer` (C11)
 
-Turn a skill, service, automation, product idea, course idea, niche, or pain point into a **sellable productized offer** — the standing package a buyer can say yes to, distinct from C8 `/bq-offer proposal` (the per-client pitch of that package).
+Turn a skill, service, automation, product idea, course idea, niche, or pain point into a **sellable productized offer** — the standing package a buyer can say yes to, distinct from C8 `/bq-business offer proposal` (the per-client pitch of that package).
 
 ## Position in the monetization chain
 
 ```
 C6 pain-radar (find verified pains) → C10 make-money (match to earning tracks)
-→ C11 /bq-offer (package the standing product)
+→ C11 /bq-business offer (package the standing product)
 → C8 proposal (pitch it per-client) → W4.2 release proof (turn delivery into evidence)
 ```
 
@@ -14,7 +14,7 @@ The offer answers, in artifacts: who is this for · what painful problem · what
 
 ## Outputs — `.bequite/offers/` (12 files per offer)
 
-OFFER (assembled 5-element message: promise + price + bonus + guarantee + differentiator) · TARGET_CLIENT (specific segment with buying power, never "everyone") · PAIN_AND_OUTCOME (painful specific problem + measurable outcome + cost of inaction) · DELIVERABLES (included + explicit exclusions) · PRICING_TIERS (2–3 tiers, anchoring, fixed-vs-retainer, MENA purchasing-power awareness) · GUARANTEE_AND_RISK_REVERSAL (seller-honorable terms, separated from the promise) · ONBOARDING_QUESTIONS (feeds `/bq-scope intake`) · OUTREACH_MESSAGE (hook→pain→offer→CTA in the user's voice) · DEMO_IDEA (5-minute capability proof) · PROOF_CHECKLIST (evidence have-vs-need; feeds `/bq-release proof`) · PROPOSAL_ANGLE (feeds C8) · NEXT_STEPS.
+OFFER (assembled 5-element message: promise + price + bonus + guarantee + differentiator) · TARGET_CLIENT (specific segment with buying power, never "everyone") · PAIN_AND_OUTCOME (painful specific problem + measurable outcome + cost of inaction) · DELIVERABLES (included + explicit exclusions) · PRICING_TIERS (2–3 tiers, anchoring, fixed-vs-retainer, MENA purchasing-power awareness) · GUARANTEE_AND_RISK_REVERSAL (seller-honorable terms, separated from the promise) · ONBOARDING_QUESTIONS (feeds `/bq-plan scope intake`) · OUTREACH_MESSAGE (hook→pain→offer→CTA in the user's voice) · DEMO_IDEA (5-minute capability proof) · PROOF_CHECKLIST (evidence have-vs-need; feeds `/bq-ship release proof`) · PROPOSAL_ANGLE (feeds C8) · NEXT_STEPS.
 
 ## Hard rules (refusal-grade)
 

@@ -1,6 +1,6 @@
 # BeQuite Update Log
 
-Append-only chronicle of every `/bq-update` run. Newest at top.
+Append-only chronicle of every `/bq-pack update` run. Newest at top.
 
 ---
 
@@ -20,7 +20,7 @@ Append-only chronicle of every `/bq-update` run. Newest at top.
     - <list with line-change summaries>
 
   **Files skipped (conflict):** <count>
-    - <file> — review .bequite-update.md sibling
+    - <file> — merge the .new file beside it
 
   **Files NOT changed (in never-overwrite list):** <count>
 
@@ -32,4 +32,4 @@ Append-only chronicle of every `/bq-update` run. Newest at top.
   ---
 -->
 
-(no updates yet — first `/bq-update` run populates this file)
+(no updates yet — first `/bq-pack update` run populates this file)

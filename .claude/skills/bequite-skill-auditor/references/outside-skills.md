@@ -1,6 +1,6 @@
 # Outside skills: find, review, then install (2026-12-12)
 
-Used by `/bq-skill-audit find "<need>"`. The pack improves itself: when a job has no skill here and someone has already written good knowledge for it, the agent finds it, checks it and brings it in. A skill is instructions an agent will follow, sometimes with code attached, and unsafe learned skills have been found in agents that were tested for them. So the default is: the agent does everything up to the install, shows a one-screen review, and the install waits for one yes.
+Used by `/bq-pack skills find "<need>"`. The pack improves itself: when a job has no skill here and someone has already written good knowledge for it, the agent finds it, checks it and brings it in. A skill is instructions an agent will follow, sometimes with code attached, and unsafe learned skills have been found in agents that were tested for them. So the default is: the agent does everything up to the install, shows a one-screen review, and the install waits for one yes.
 
 ## 1. Search
 
@@ -47,6 +47,6 @@ The trusted list starts empty. Only the user adds or removes an author; the agen
 ## 5. After the install
 
 - The router lists shelf skills after the pack's own skills.
-- `/bq-skill-audit` counts their use with the reach-in-practice check: never opened is flagged, then stale, then archived. Never deleted.
-- After three evidenced uses, `/bq-forge` may propose a lesson in the pack's own words, with credit, where the licence allows.
+- `/bq-pack skills` counts their use with the reach-in-practice check: never opened is flagged, then stale, then archived. Never deleted.
+- After three evidenced uses, `/bq-pack forge` may propose a lesson in the pack's own words, with credit, where the licence allows.
 - An update to a shelf skill is a new review and a new provenance entry; the old version stays in `.bequite/backups/`.

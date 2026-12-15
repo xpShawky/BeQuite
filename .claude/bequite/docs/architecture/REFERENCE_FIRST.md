@@ -31,7 +31,7 @@ The procedure, with the file each stage writes, is in `.claude/skills/bequite-hu
 | 5 Look | rendered, real size, phone width, in use; checks; tell sweep | no |
 | 6 Judge | a fresh context compares the piece with the five references | no |
 | 7 Owner | side-by-side board; the owner's verdict is final and logged | yes |
-| 8 Learn | each correction becomes a rule with its example (`/bq-taste`); the judge is calibrated against the owner | no |
+| 8 Learn | each correction becomes a rule with its example (`/bq-pack taste`); the judge is calibrated against the owner | no |
 
 "Measure, never describe" means numbers and facts: font family and sizes, column grid, palette as hex, cut rate, hook length in seconds, sentence lengths, punctuation habits. "Clean and modern" is not a measurement. Deviations from the references are allowed when they are chosen and written down before the judge sees the piece.
 
@@ -101,7 +101,7 @@ A tell is fixed best by a decision made before the work (the job, the idea, the 
 
 ## 8. The options board and the route (what "orchestra" means for any task)
 
-Before a plan is approved, the plan lists every route this machine offers for the job and picks one with a reason. The routes come from `.bequite/state/CAPABILITIES.md`, which `/bq-init` builds and `/bq-doctor` refreshes:
+Before a plan is approved, the plan lists every route this machine offers for the job and picks one with a reason. The routes come from `.bequite/state/CAPABILITIES.md`, which `/bequite init` builds and `/bequite doctor` refreshes:
 
 - detected: programs on the machine (After Effects, Premiere, Photoshop, Blender, DaVinci Resolve, ffmpeg, yt-dlp, Whisper, Node, Python), connected MCP servers, browsers;
 - asked once: which paid tools and accounts the user has, and which browser and profile the agent may use for research (the agent asks, it does not assume; credentials are never stored);

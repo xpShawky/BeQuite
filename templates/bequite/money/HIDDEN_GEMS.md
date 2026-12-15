@@ -1,6 +1,6 @@
 # Money Hidden Gems
 
-Lesser-known but legitimate **earning opportunities** surfaced by `/bq-make-money` in `worldwide_hidden=true` or `community_discovered` mode. Not in typical "make money online" content — found via non-English platforms, regional boards, trending campaigns, community-verified posts, and niche AI-task platforms.
+Lesser-known but legitimate **earning opportunities** surfaced by `/bq-business earn` in `worldwide_hidden=true` or `community_discovered` mode. Not in typical "make money online" content — found via non-English platforms, regional boards, trending campaigns, community-verified posts, and niche AI-task platforms.
 
 ---
 
@@ -26,7 +26,7 @@ Lesser-known but legitimate **earning opportunities** surfaced by `/bq-make-mone
   - **Why it fits the user:** <profile + AI tools + payout + skills match>
 -->
 
-(no hidden gems yet — populated by `/bq-make-money worldwide_hidden=true` or `community_discovered` runs)
+(no hidden gems yet — populated by `/bq-business earn worldwide_hidden=true` or `community_discovered` runs)
 
 ---
 

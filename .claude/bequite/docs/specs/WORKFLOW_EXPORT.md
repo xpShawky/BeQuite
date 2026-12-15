@@ -1,10 +1,10 @@
-# Workflow Export — `/bq-handoff workflow-export`
+# Workflow Export — `/bq-ship handoff workflow-export`
 
-Export a BeQuite workflow into reusable, **secret-safe** instructions/playbooks. Shape: **argument under `/bq-handoff`** (it is a handoff variant — no standalone command needed). Skill: context-engineer + security-reviewer (secret scan).
+Export a BeQuite workflow into reusable, **secret-safe** instructions/playbooks. Shape: **argument under `/bq-ship handoff`** (it is a handoff variant — no standalone command needed). Skill: context-engineer + security-reviewer (secret scan).
 
 ## Why an argument (not a command)
 
-Export is "hand this workflow to someone/something else" — that is `/bq-handoff`'s job. A standalone `/bq-export` would duplicate handoff's purpose. The Workflow-Export V2 promotion condition ("secret-scan design first") is satisfied by the mandatory scan below.
+Export is "hand this workflow to someone/something else" — that is `/bq-ship handoff`'s job. A standalone `/bq-export` would duplicate handoff's purpose. The Workflow-Export V2 promotion condition ("secret-scan design first") is satisfied by the mandatory scan below.
 
 ## Outputs — `.bequite/exports/`
 

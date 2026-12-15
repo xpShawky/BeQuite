@@ -87,7 +87,7 @@ Dependency rule (1 line): `<e.g. dependencies point inward; domain has zero fram
 
 ## 9 · Build / run / verify commands (the proof commands)
 
-> Exact, copy-pasteable. These are what `/bq-verify` runs to prove "done" (Claude Code best-practices: scripted, repeatable proof).
+> Exact, copy-pasteable. These are what `/bq-check verify` runs to prove "done" (Claude Code best-practices: scripted, repeatable proof).
 
 | Action | Command |
 |---|---|
@@ -139,5 +139,5 @@ Dependency rule (1 line): `<e.g. dependencies point inward; domain has zero fram
 ## How this is used
 
 - **Read before implementing.** New code must match this contract or update it first.
-- The **Consistency check** and **`/bq-review` spec-pass** judge new code against §1–§13 — off-DNA code is a review finding, not a style nit.
+- The **Consistency check** and **`/bq-check review` spec-pass** judge new code against §1–§13 — off-DNA code is a review finding, not a style nit.
 - For UI specifics (tokens, type scale, components, motion), defer to [`.bequite/design/DESIGN_DNA.md`](../design/DESIGN_DNA.md); this file owns everything else.

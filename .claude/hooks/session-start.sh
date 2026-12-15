@@ -2,14 +2,14 @@
 # BeQuite hook - SessionStart - inject what the agent must know before the first prompt.
 # Plain stdout on exit 0 becomes context (Claude Code caps it at 10,000 characters; we stay under 9,000).
 # Prints nothing outside a BeQuite project (no .bequite/ folder). Never blocks, never fails the session.
-# Plugin installs run it from ${CLAUDE_PLUGIN_ROOT}; script installs enable it through /bq-hooks.
+# Plugin installs run it from ${CLAUDE_PLUGIN_ROOT}; script installs enable it through /bq-pack hooks.
 set -u
 INPUT=""; [ -t 0 ] || INPUT="$(cat 2>/dev/null || true)"   # run by hand in a terminal: no input
 PROJECT="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 cd "$PROJECT" 2>/dev/null || exit 0
 if [ ! -d .bequite ]; then
-  # a plugin install in a project with no memory yet: one line, so /bequite:bq-init knows where the scaffold is
-  [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && echo "BeQuite plugin: this project has no .bequite/ memory yet. /bequite:bq-init creates it from $CLAUDE_PLUGIN_ROOT/templates/bequite (nothing is written until you run it)."
+  # a plugin install in a project with no memory yet: one line, so /bequite:bequite init knows where the scaffold is
+  [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && echo "BeQuite plugin: this project has no .bequite/ memory yet. /bequite:bequite init creates it from $CLAUDE_PLUGIN_ROOT/templates/bequite (nothing is written until you run it)."
   exit 0
 fi
 
@@ -54,7 +54,7 @@ field() { [ -f "$1" ] && sed -n "s/^\*\*$2:\*\* *//p" "$1" | head -n 1 | tr -d '
       [ -n "$open" ] && { echo "Open gates:"; echo "$open"; }
     fi
   else
-    echo "### Active work: none (new work starts with /bq-work new)"
+    echo "### Active work: none (new work starts with /bequite work new)"
   fi
   echo
   if [ -f .bequite/state/LAST_RUN.md ]; then echo "### Last run"; first .bequite/state/LAST_RUN.md 6; echo; fi
@@ -70,12 +70,12 @@ field() { [ -f "$1" ] && sed -n "s/^\*\*$2:\*\* *//p" "$1" | head -n 1 | tr -d '
   fi
   n="$(grep -c '| new |' .bequite/state/TASTE_INBOX.md 2>/dev/null)"
   case "$n" in ''|*[!0-9]*) n=0 ;; esac
-  [ "$n" -gt 0 ] && { echo "Taste inbox: $n new correction(s); /bq-taste review turns them into rules."; echo; }
+  [ "$n" -gt 0 ] && { echo "Taste inbox: $n new correction(s); /bq-pack taste review turns them into rules."; echo; }
   if [ -f .bequite/state/CAPABILITIES.md ] && ! grep -q 'Last updated:\*\* never' .bequite/state/CAPABILITIES.md; then
     echo "### Capabilities (CAPABILITIES.md)"
     grep '^| ' .bequite/state/CAPABILITIES.md | grep -v '^| *|\|---\|^| Program\|^| Browser\|^| Server\|^| Tool' | cut -d'|' -f2 | tr -s ' ' | paste -sd ',' - | cut -c1-600
   else
-    echo "Capabilities: not recorded yet (/bq-doctor writes .bequite/state/CAPABILITIES.md)."
+    echo "Capabilities: not recorded yet (/bequite doctor writes .bequite/state/CAPABILITIES.md)."
   fi
 } 2>/dev/null | head -c 9000
 exit 0

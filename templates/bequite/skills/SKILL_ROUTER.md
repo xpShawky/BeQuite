@@ -17,10 +17,10 @@
 | visual reference / competitor style / screenshot-to-design | **frontend-design-system** + **ux-ui-designer** (via C3 /bq-knowledge reference) | frontend-quality · researcher (url mode) · localization-rtl (Arabic UI) |
 | knowledge pack / FAQ / RAG / chatbot KB | **researcher** + **anti-hallucination** (via C4 /bq-knowledge) | context-engineer · writing-dna (strict prose) |
 | course / teaching / curriculum | **researcher** + **writing-dna** (via C5 /bq-content course) | presentation-builder · product-strategist (paid) · localization-rtl (Arabic) · anti-hallucination (academic) |
-| niche pain / market mining | **researcher** + **make-money** (via C6 /bq-offer pain-radar) | automation (public, polite) · anti-hallucination |
+| niche pain / market mining | **researcher** + **make-money** (via C6 /bq-business offer pain-radar) | automation (public, polite) · anti-hallucination |
 | API integration | **backend-architect** (via C7 /bq-knowledge integrate) | security-reviewer · testing-gate · anti-hallucination |
-| proposal / RFP / client pitch | **writing-dna** + **product-strategist** (via C8 /bq-offer proposal) | job-finder/make-money safety intake · anti-hallucination |
-| productized offer / "package my skill into a product" | **product-strategist** + **make-money** (via C11 /bq-offer) | writing-dna (outreach voice) · anti-hallucination (no invented demand) · researcher (market claims) · localization-rtl (Arabic/MENA) |
+| proposal / RFP / client pitch | **writing-dna** + **product-strategist** (via C8 /bq-business offer proposal) | job-finder/make-money safety intake · anti-hallucination |
+| productized offer / "package my skill into a product" | **product-strategist** + **make-money** (via C11 /bq-business offer) | writing-dna (outreach voice) · anti-hallucination (no invented demand) · researcher (market claims) · localization-rtl (Arabic/MENA) |
 | post-work quality gate / AI-diff review | **guard-pass** (auto-attach after implement/test, before verify/release) | anti-hallucination · testing-gate |
 | security / auth review | **security-reviewer** | anti-hallucination · testing-gate · FILE_RISK rules · devops-cloud (if infra) |
 | prompt injection / agent safety | **security-reviewer** (LLM Top-10 + red-team angle 10) | anti-hallucination · context-engineer (memory-poisoning review) |
@@ -36,26 +36,26 @@
 | documentation | context-engineer + writing-dna (long-form) | — |
 | product strategy | **product-strategist** | project-architect · researcher |
 | debugging / fix | **problem-solver** + per-bug-type specialist | testing-gate |
-| new feature | per 12-type router in `/bq-feature` | testing-gate · context-engineer |
+| new feature | per 12-type router in `/bq-auto feature` | testing-gate · context-engineer |
 | existing project audit | researcher + security-reviewer + frontend-quality (if UI) | anti-hallucination |
 | new project build | **project-architect** + product-strategist | per-discovery specialists |
-| delegation / cost control / second independent plan / a second opinion from another model (the council) / lead sessions | **delegation** (via W1.6 /bq-multi-plan and `delegate` arguments; doctrine in `ORCHESTRA.md`) | researcher (phase 1) · orchestrator (subagent cost rule) |
+| delegation / cost control / second independent plan / a second opinion from another model (the council) / lead sessions | **delegation** (via W1.6 /bq-plan council and `delegate` arguments; doctrine in `ORCHESTRA.md`) | researcher (phase 1) · orchestrator (subagent cost rule) |
 | any creative output that must not look machine-made | **human-taste** (the creative loop: references, directions, the ladder, the judge) | the craft's skill · image-direction · writing-dna |
 | poster / cover / social graphic / ad / key visual / logo or mark / illustration set | **graphic-design** (via C25 /bq-design; with human-taste for the loop) | image-direction (generated plates) · localization-rtl (Arabic) · hooks-and-copy (words on the piece, light path) |
 | generating an image for designed work / writing the prompt / a generated image that looks like stock or AI | **image-direction** | human-taste · graphic-design · frontend-design-system (page heroes) · motion-director (in-between shots) |
-| understand a video (YouTube, Shorts, TikTok, Reels, a file) | **video-intel** (via C20 /bq-watch) | format-dna · sound-voice (audio) · localization-rtl (Arabic captions) |
+| understand a video (YouTube, Shorts, TikTok, Reels, a file) | **video-intel** (via C20 /bq-knowledge watch) | format-dna · sound-voice (audio) · localization-rtl (Arabic captions) |
 | what is trending in a niche / what to post | **trend-radar** (via C19 /bq-content radar) | video-intel · anti-hallucination (every item sourced) |
-| the format of a niche's winning videos | **format-dna** (via C21 /bq-dna, /bq-content study) | video-intel · trend-radar |
+| the format of a niche's winning videos | **format-dna** (via C21 /bq-content dna, /bq-content study) | video-intel · trend-radar |
 | hooks, titles, captions, script beats | **hooks-and-copy** (via /bq-content script) | writing-dna · human-taste |
 | page and product copy: hero, subhead, section headings, item descriptions, buttons, words on an image | **hooks-and-copy** (the copy concept stage; with human-taste for the loop) | localization-rtl (Arabic register) · writing-dna (a voice) · frontend-design-system (the page) |
 | package, schedule, publish a piece | **publish-prep** (via /bq-content package, queue) | agent-team (approved outbox) · anti-hallucination |
-| a standing agent team / phone control / drill / retro | **agent-team** (via C23 /bq-team, C24 /bq-operator) | publish-prep · writing-dna · security-reviewer (operator) |
+| a standing agent team / phone control / drill / retro | **agent-team** (via C23 /bq-agent team, C24 /bq-agent operator) | publish-prep · writing-dna · security-reviewer (operator) |
 | design an agent / a multi-agent system / an expert agent / "one agent or several" / agents that cost too much | **agent-builder** (via C26 /bq-agent) | researcher (how experts do the job) · delegation · agent-team (hand-off) · security-reviewer (capability table) |
-| a remote server: status, logs, diff, deploy over ssh | **devops-cloud** (via C27 /bq-remote; `references/remote-targets.md`) | release-gate · security-reviewer |
+| a remote server: status, logs, diff, deploy over ssh | **devops-cloud** (via C27 /bq-ship remote; `references/remote-targets.md`) | release-gate · security-reviewer |
 | text that moves / "the text animation feels cheap" / Arabic kinetic type | **kinetic-type** | motion-director · frontend-design-system (animated web sections) · localization-rtl |
-| a skill the pack lacks / find or install an outside skill | **skill-auditor** (via M2 /bq-skill-audit find; `references/outside-skills.md`) | security-reviewer · researcher |
+| a skill the pack lacks / find or install an outside skill | **skill-auditor** (via M2 /bq-pack skills find; `references/outside-skills.md`) | security-reviewer · researcher |
 | kinetic type directed by a chat model, no Claude credits | **kinetic-type** (`kinetic-engine/`: BQ Kinetic panel + director pack) | motion-director · render-pipeline |
-| turning finished work into a product | **product-strategist** + **make-money** (via C22 /bq-productize) | human-taste (landing, demo) · writing-dna |
+| turning finished work into a product | **product-strategist** + **make-money** (via C22 /bq-business productize) | human-taste (landing, demo) · writing-dna |
 | BeQuite self-maintenance | **updater** / **skill-auditor** | anti-hallucination |
 
 Outside skills installed on the project's shelf (`.bequite/skills/vendor/`) are listed after the pack's own skills and never outrank them.
@@ -110,9 +110,9 @@ Skill Selection:
 
 | Domain | Primary skill(s) | Usual companions |
 |---|---|---|
-| pricing / "how much to charge" | **product-strategist** (pricing extension, V3 #11) | make-money (market rates) · writing-dna (negotiation script) — surfaces via `/bq-offer proposal price` |
-| persona usability simulation | **ux-ui-designer** (persona-walkthrough checklist) | frontend-quality · localization-rtl (Arabic persona) — surfaces via `/bq-review persona` |
-| demo data / "app looks empty" | **frontend-design-system** + **database-architect** (realistic shapes) | testing-gate (fixtures profile) — surfaces via `/bq-feature demo-data` |
+| pricing / "how much to charge" | **product-strategist** (pricing extension, V3 #11) | make-money (market rates) · writing-dna (negotiation script) — surfaces via `/bq-business offer proposal price` |
+| persona usability simulation | **ux-ui-designer** (persona-walkthrough checklist) | frontend-quality · localization-rtl (Arabic persona) — surfaces via `/bq-check review persona` |
+| demo data / "app looks empty" | **frontend-design-system** + **database-architect** (realistic shapes) | testing-gate (fixtures profile) — surfaces via `/bq-auto feature demo-data` |
 
 ## Conflict rule
 

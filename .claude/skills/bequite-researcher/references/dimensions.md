@@ -1,6 +1,6 @@
 # The eleven research dimensions (load on demand)
 
-Used by `/bq-research` for a product or stack decision. Each dimension ends in a finding with a source, or an `UNVERIFIED:` line. Depth follows the effort: low covers the three dimensions that decide the task; high covers all eleven.
+Used by `/bq-plan research` for a product or stack decision. Each dimension ends in a finding with a source, or an `UNVERIFIED:` line. Depth follows the effort: low covers the three dimensions that decide the task; high covers all eleven.
 
 | # | Dimension | Question | First sources |
 |---|---|---|---|

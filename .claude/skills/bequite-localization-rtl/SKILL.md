@@ -46,7 +46,7 @@ Not for: projects with no Arabic or RTL requirement. Markets outside the Arab re
 7. **Stage 4, build by route.** Arabic is set live in a real layout tool or browser with a real shaping engine. An image model never writes Arabic: generate the picture without text and set the type after (`bequite-image-direction`).
 8. **Stage 5, look.** Render at real size and phone width in the target app. Run `references/checks.md` and the pre-ship review in `references/failure-modes.md` section 5. Screenshots go in `evidence.md`.
 9. **Native read-aloud.** A native reader of that market reads every Arabic line aloud at 100% and 200% zoom; any hesitation is a defect. Recorded in `evidence.md` before `HUMAN_TEST_PASSED`.
-10. **Stages 6 to 8.** Hand the judge `references/failure-modes.md`, `references/checks.md` and `references/ladder.md`. The owner's "no" becomes a rule through `/bq-taste review`.
+10. **Stages 6 to 8.** Hand the judge `references/failure-modes.md`, `references/checks.md` and `references/ladder.md`. The owner's "no" becomes a rule through `/bq-pack taste review`.
 
 ## Route by job
 

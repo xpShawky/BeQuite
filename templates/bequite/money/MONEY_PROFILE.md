@@ -1,6 +1,6 @@
 # Money Profile
 
-Populated by `/bq-make-money` intake. Re-used on repeat runs.
+Populated by `/bq-business earn` intake. Re-used on repeat runs.
 
 ---
 
@@ -31,7 +31,7 @@ Populated by `/bq-make-money` intake. Re-used on repeat runs.
 ## Risk + style
 
 - **Risk tolerance:** low / medium / high
-- **Preferred track:** <A-J — see /bq-make-money for codes>
+- **Preferred track:** <A-J — see /bq-business earn for codes>
 
 ## Mode + filters
 
@@ -40,4 +40,4 @@ Populated by `/bq-make-money` intake. Re-used on repeat runs.
 
 ---
 
-(filled by `/bq-make-money` intake)
+(filled by `/bq-business earn` intake)

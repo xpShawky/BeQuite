@@ -18,9 +18,9 @@ A green suite proves nothing if the new test would also pass on the broken code.
 
 ## When to use
 
-- `/bq-test`, `/bq-feature`, `/bq-fix`, `/bq-verify`, `/bq-implement` when a task adds behaviour.
+- `/bq-check test`, `/bq-auto feature`, `/bq-fix`, `/bq-check verify`, `/bq-auto implement` when a task adds behaviour.
 - A review finds a test that mocks the thing it claims to test, or a suite that only passes with retries.
-- UI work: after `/bq-live-edit` or `/bq-uiux-variants`, the build and the page tests.
+- UI work: after `/bq-ui edit` or `/bq-ui variants`, the build and the page tests.
 
 Not for: choosing what to build, load or penetration testing (name the specialist tool and stop).
 

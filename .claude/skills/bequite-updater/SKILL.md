@@ -1,6 +1,6 @@
 ---
 name: bequite-updater
-description: Use for /bq-update, when the automatic update check reports a new version it will not install by itself (Auto update off, a fork, a branch, a local clone), when an update or its migration failed, or when the user asks how BeQuite updates itself or what a new version changed. Fetches one commit, backs up, merges around local edits, migrates the project's memory to the new concept without overwriting it, shows what is new once, and rolls back on failure.
+description: Use for /bq-pack update, when the automatic update check reports a new version it will not install by itself (Auto update off, a fork, a branch, a local clone), when an update or its migration failed, or when the user asks how BeQuite updates itself or what a new version changed. Fetches one commit, backs up, merges around local edits, migrates the project's memory to the new concept without overwriting it, shows what is new once, and rolls back on failure.
 last_verified: 2026-12-12
 sources:
   - https://docs.github.com/en/rest/releases/releases  # "latest release" = most recent non-prerelease, non-draft release
@@ -19,7 +19,7 @@ Two paths update BeQuite. The **automatic** one is a script and needs no judgeme
 
 ## When to use
 
-- `/bq-update`, in any mode.
+- `/bq-pack update`, in any mode.
 - The update line says "available" (Auto update is off, the source is a fork, a branch or a path the script will not run).
 - The update line says "failed", or files look half-updated.
 - The user edited BeQuite's own commands or skills and wants to keep those edits through an update.
@@ -56,11 +56,11 @@ Every file it changes is copied into the update's backup folder first. If any st
 1. **Read** `.bequite/state/BEQUITE_VERSION.md`, `UPDATE_SOURCE.md`, `PACKS.md`, and the last entries of `UPDATE_LOG.md`.
 2. **Name the source and get a yes when it is not an official release.** A fork, a branch or a local clone means running code nobody released: say which repo and which commit, and wait.
 3. **Fetch one commit into a temp folder:** `git clone --depth 1 --branch <tag or branch> <url>` or, for a local clone, `git -C <path> archive HEAD | tar -x -C <tmp>` (committed files only). Read its `VERSION`.
-4. **`check` mode:** list files that would be added, changed and removed (the source's `.claude/bequite/REMOVED.txt`), and which changed files the user edited (compare with the backup of the last update, or ask). Stop there.
+4. **`check` mode:** list files that would be added, changed and removed and which files the user edited (their hash differs from `INSTALL_MANIFEST.txt`). Stop there.
 5. **Back up** to `.bequite/backups/<time>-v<old>/`: `.claude/commands`, the `bequite-*` skills, `.claude/bequite`, `.claude/hooks`, `.claude/agents`, `CLAUDE.md`, `commands.md`, `BEQUITE_VERSION.md`. No backup, no update.
 6. **Merge:**
    - not edited locally: replace;
-   - edited locally: keep the user's file and write the new one beside it as `<file>.bequite-update.md`; list these for the user (`force` replaces, the backup keeps their copy);
+   - edited locally: keep the user's file and write the new one beside it as `<file>.new`; the installer does this by itself from the hashes in `.bequite/state/INSTALL_MANIFEST.txt` (`bq-place.sh`). List these for the user and offer to merge them;
    - removed upstream: move to `.bequite/backups/<time>-removed/`; a hook the user's settings still run stays where it is;
    - missing `.bequite/` templates: add; packs: follow `PACKS.md`.
 7. **Never touch:** anything the user or the agent wrote in `.bequite/` (state, logs, work folders, audits, plans, research, DNA files), `CHANGELOG.md`, and `CLAUDE.md` outside the `<!-- BEQUITE -->` block. The block is replaced only when both markers exist.
@@ -77,7 +77,7 @@ Every file it changes is copied into the update's backup folder first. If any st
 ## Quality gate
 
 - A backup existed before the first changed file.
-- No memory file changed; every local edit survived as the file or in the backup.
+- No memory file changed; every edited file is still the user's version, with the new one beside it as `.new`.
 - The installed version equals the fetched commit's `VERSION`, and that commit is named in the log.
 - A failed update or migration was rolled back and reported as failed, never as done.
 - The migration ran once for the new version, changed no memory file beyond the gates and log lines it lists, and the notice was shown once.

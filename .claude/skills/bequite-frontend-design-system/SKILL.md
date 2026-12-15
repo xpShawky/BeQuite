@@ -30,7 +30,7 @@ The craft skill for pages, app screens and web motion. `bequite-human-taste` run
 
 ## When to use
 
-- New pages, redesigns, landing pages, heroes and headers, dashboards, multi-section edits, scroll and reveal motion; `/bq-uiux-variants`, `/bq-feature` with a visible page, `/bq-live-edit` beyond one section, `/bq-audit` of a frontend.
+- New pages, redesigns, landing pages, heroes and headers, dashboards, multi-section edits, scroll and reveal motion; `/bq-ui variants`, `/bq-auto feature` with a visible page, `/bq-ui edit` beyond one section, `/bq-check audit` of a frontend.
 
 Not for: a one-line tweak in one section (`bequite-live-edit` directly), backend work, projects with no UI.
 

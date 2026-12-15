@@ -1,6 +1,6 @@
 ---
 name: bequite-orchestrator
-description: Use at the start of any BeQuite command that has to choose a route (/bequite, /bq-suggest, /bq-auto, /bq-plan, /bq-discover, /bq-implement, /bq-review, /bq-verify, /bq-skill-audit), whenever two commands or skills both seem right, when the next step is unclear, when the user asks "which command" or "where do I start", or when nothing in the pack fits the task. Holds the map, the routing rules, the operating card every model follows, and the rule for when a subagent is worth its cost. Replaces the former workflow-advisor and frontier-reasoning-coach skills.
+description: Use at the start of any BeQuite command that has to choose a route (/bequite, /bequite suggest, /bq-auto, /bq-plan, /bequite discover, /bq-auto implement, /bq-check review, /bq-check verify, /bq-pack skills), whenever two commands or skills both seem right, when the next step is unclear, when the user asks "which command" or "where do I start", or when nothing in the pack fits the task. Holds the map, the routing rules, the operating card every model follows, and the rule for when a subagent is worth its cost. Replaces the former workflow-advisor and frontier-reasoning-coach skills.
 last_verified: 2026-11-21
 sources:
   - https://www.anthropic.com/engineering/building-effective-agents
@@ -17,7 +17,7 @@ One skill that knows what BeQuite can do, so every route is chosen from the map 
 ## When to use / when not
 
 Use: at a decision point (which command, which skill, which mode, does a subagent pay, is this new work), on any conflict between commands, skills or routers, and when the request matches nothing.
-Not: inside a step whose route is already fixed, or for read-only commands with fixed behaviour (`/bq-help`, `/bq-explain`). Do not re-derive the map on every message.
+Not: inside a step whose route is already fixed, or for read-only commands with fixed behaviour (`/bequite help`, `/bequite explain`). Do not re-derive the map on every message.
 
 ## The operating card (every model, strong or cheap)
 
@@ -31,32 +31,32 @@ Not: inside a step whose route is already fixed, or for read-only commands with 
 
 ## Procedure
 
-1. **Resolve the work.** `.bequite/ACTIVE.md`: does the request belong to the active work, or is it new work (`/bq-work new`)? Say which in one line.
+1. **Resolve the work.** `.bequite/ACTIVE.md`: does the request belong to the active work, or is it new work (`/bequite work new`)? Say which in one line.
 2. **Route the situation** (one to five commands, never the full lifecycle for a small job):
 
 | Situation | Route |
 |---|---|
-| a new idea or empty folder | `/bq-mode new` or `/bq-auto new` |
-| an existing project | `/bq-discover`, then `/bq-doctor`, then `/bq-audit` |
+| a new idea or empty folder | `/bequite mode new` or `/bq-auto new` |
+| an existing project | `/bequite discover`, then `/bequite doctor`, then `/bq-check audit` |
 | something is broken | `/bq-fix` |
-| a feature | `/bq-feature` |
-| a redesign / one section looks wrong | `/bq-uiux-variants` then `/bq-live-edit` / `/bq-live-edit` |
-| back after a break | `/bq-recover` |
-| ready to ship | `/bq-verify` then `/bq-release` |
-| slides | `/bq-presentation` |
+| a feature | `/bq-auto feature` |
+| a redesign / one section looks wrong | `/bq-ui variants` then `/bq-ui edit` / `/bq-ui edit` |
+| back after a break | `/bequite recover` |
+| ready to ship | `/bq-check verify` then `/bq-ship release` |
+| slides | `/bq-design deck` |
 | a film, ad or reel | `/bq-motion`; website motion goes to `bequite-frontend-design-system` |
-| content to post | `/bq-content`; a standing team: `/bq-team` |
+| content to post | `/bq-content`; a standing team: `/bq-agent team` |
 | a poster, a cover, a logo, a social graphic, an ad, a key visual, an illustration set | `/bq-design` (the `bequite-human-taste` loop with `bequite-graphic-design`; `bequite-image-direction` for a generated plate) |
 | page and product copy (hero, headings, items, buttons, words on an image) | `/bq-auto copy` (`bequite-hooks-and-copy` through the loop) |
-| build an agent, a multi-agent system or an expert agent | `/bq-agent design`; a standing team after the spec: `/bq-team` |
-| a remote server (status, logs, deploy) | `/bq-remote`; reading needs no yes, every change does |
-| a video to understand | `/bq-watch`; a niche's winning format: `/bq-dna` |
-| income / jobs / turning work into a product | `/bq-make-money` / `/bq-job-finder` / `/bq-productize` |
+| build an agent, a multi-agent system or an expert agent | `/bq-agent design`; a standing team after the spec: `/bq-agent team` |
+| a remote server (status, logs, deploy) | `/bq-ship remote`; reading needs no yes, every change does |
+| a video to understand | `/bq-knowledge watch`; a niche's winning format: `/bq-content dna` |
+| income / jobs / turning work into a product | `/bq-business earn` / `/bq-business jobs` / `/bq-business productize` |
 
 3. **Pick the mode.** Trivial or a spike: fast. Production, regulated, security or a new build: deep. Long or cost-sensitive: token-saver. A large feature with a clear shape: delegate (`bequite-delegation`). Conflicts: fast with deep asks one question and defaults to deep for new, security, release and deploy work; delegate on a tiny task is refused in favour of fast; delegate with no research composes with deep.
-4. **Respect the gates.** Never recommend a command whose gate is open; name the prerequisite (`/bq-implement` needs `PLAN_APPROVED`, `/bq-release` needs `VERIFY_PASSED`). If the user insists, state the consequence.
+4. **Respect the gates.** Never recommend a command whose gate is open; name the prerequisite (`/bq-auto implement` needs `PLAN_APPROVED`, `/bq-ship release` needs `VERIFY_PASSED`). If the user insists, state the consequence.
 5. **Prefer the lighter route.** Avoid the full lifecycle for a small fix, multi-plan for low stakes, red-team for a trivial change, deep mode for a prototype. Offer the heavier route as "if this is higher stakes than I assume".
-6. **Resolve conflicts by boundary, not preference**: audit is not review; scope is not spec is not plan; verify is not release readiness; `/bq-content` makes a piece, `/bq-team` runs a standing team. Still ambiguous: one question.
+6. **Resolve conflicts by boundary, not preference**: audit is not review; scope is not spec is not plan; verify is not release readiness; `/bq-content` makes a piece, `/bq-agent team` runs a standing team. Still ambiguous: one question.
 7. **Admit a missing capability.** When nothing fits, write:
 
 ```
@@ -80,7 +80,7 @@ The route (commands in order), the skills each loads, the mode, the gates it nee
 
 ## Worked example (2026-11-21, this repo)
 
-Request: "check that BeQuite is the latest before every task, and set up my agent folder." Routed as two works: a pack change (installers + command contract, deep mode because it runs code from GitHub on users' machines; plan stated, then built and tested in a sandbox) and a workspace setup outside the repo (no command fits "set up a folder for my team" end to end: `/bq-team init` covers the team, the rest was done inline and logged). The team's first heartbeat was not run: the owner's gate.
+Request: "check that BeQuite is the latest before every task, and set up my agent folder." Routed as two works: a pack change (installers + command contract, deep mode because it runs code from GitHub on users' machines; plan stated, then built and tested in a sandbox) and a workspace setup outside the repo (no command fits "set up a folder for my team" end to end: `/bq-agent team init` covers the team, the rest was done inline and logged). The team's first heartbeat was not run: the owner's gate.
 
 ## Quality gate
 

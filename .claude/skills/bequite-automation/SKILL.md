@@ -1,6 +1,6 @@
 ---
 name: bequite-automation
-description: Use when a project needs data from websites, a watch-and-trigger job, a scheduled workflow, a webhook handler or a bot (Telegram, Discord, WhatsApp, web chat), through /bq-knowledge automation, /bq-offer local-business, /bq-knowledge integrate or a plan that includes scraping. Official API first; where there is none, Scrapling is the default engine with polite settings; every automation ships with idempotency, bounded retries, signature checks, logs and a kill switch. Replaces the former scraping-automation and automation-engineer skills.
+description: Use when a project needs data from websites, a watch-and-trigger job, a scheduled workflow, a webhook handler or a bot (Telegram, Discord, WhatsApp, web chat), through /bq-knowledge automation, /bq-business offer local-business, /bq-knowledge integrate or a plan that includes scraping. Official API first; where there is none, Scrapling is the default engine with polite settings; every automation ships with idempotency, bounded retries, signature checks, logs and a kill switch. Replaces the former scraping-automation and automation-engineer skills.
 last_verified: 2026-11-21
 sources:
   - https://pypi.org/project/scrapling/
@@ -22,7 +22,7 @@ Get the data the cleanest legal way, and make every automated action safe to run
 ## When to use
 
 - A plan or feature needs website data, monitoring, a scheduled job, a webhook, or a bot.
-- `/bq-knowledge automation`, `/bq-offer local-business`, `/bq-knowledge integrate`.
+- `/bq-knowledge automation`, `/bq-business offer local-business`, `/bq-knowledge integrate`.
 
 Not for: one API call inside app code (`bequite-backend-architect`); research reading for a decision (`bequite-researcher` and the browser).
 

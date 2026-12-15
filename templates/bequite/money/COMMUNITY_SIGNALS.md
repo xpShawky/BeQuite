@@ -1,6 +1,6 @@
 # Money Community Signals
 
-Real conversations where people discuss earning opportunities. Captured by `/bq-make-money` when scanning Reddit (r/WorkOnline, r/beermoney, r/freelance, r/digitalnomad, country-specific subs), Indie Hackers, X/Twitter, Hacker News, Product Hunt, public Facebook groups, public LinkedIn posts, Discord/Slack public channels, app reviews discussing payout.
+Real conversations where people discuss earning opportunities. Captured by `/bq-business earn` when scanning Reddit (r/WorkOnline, r/beermoney, r/freelance, r/digitalnomad, country-specific subs), Indie Hackers, X/Twitter, Hacker News, Product Hunt, public Facebook groups, public LinkedIn posts, Discord/Slack public channels, app reviews discussing payout.
 
 ---
 
@@ -31,7 +31,7 @@ Real conversations where people discuss earning opportunities. Captured by `/bq-
   - **Linked opportunity in `OPPORTUNITIES.md`:** <yes — name / no — needs more verification>
 -->
 
-(no signals captured yet — populated by `/bq-make-money community_discovered=true` runs)
+(no signals captured yet — populated by `/bq-business earn community_discovered=true` runs)
 
 ---
 

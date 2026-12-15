@@ -1,6 +1,6 @@
 ---
 name: bequite-agent-team
-description: Runs a standing team of role agents that works a ticket board over days and weeks - a small core that runs every time and specialists on call, a solo lane by default (one desk agent plus an independent checker), two ways to work (one agent now, or a batch on heartbeats through the ledger), a governor that checks the limit before every run, learning stages, a retro at the close, a security drill, and approvals before anything is published or spent, plus an optional Telegram bridge. Ships starting casts for a content desk, a research desk, a study desk, a build squad and a design studio. Use when the user says "run the team", "start my content desk", "agents that work while I'm away", "heartbeat", "the team costs too much", "why did the team take so long", "drill the team", "turn this course into lessons with the team", or for /bq-team and /bq-operator. Not for designing a new agent or team for a purpose not run before (bequite-agent-builder) or one delegated job (bequite-delegation).
+description: Runs a standing team of role agents that works a ticket board over days and weeks - a small core that runs every time and specialists on call, a solo lane by default (one desk agent plus an independent checker), two ways to work (one agent now, or a batch on heartbeats through the ledger), a governor that checks the limit before every run, learning stages, a retro at the close, a security drill, and approvals before anything is published or spent, plus an optional Telegram bridge. Ships starting casts for a content desk, a research desk, a study desk, a build squad and a design studio. Use when the user says "run the team", "start my content desk", "agents that work while I'm away", "heartbeat", "the team costs too much", "why did the team take so long", "drill the team", "turn this course into lessons with the team", or for /bq-agent team and /bq-agent operator. Not for designing a new agent or team for a purpose not run before (bequite-agent-builder) or one delegated job (bequite-delegation).
 last_verified: 2026-12-12
 sources:
   - https://code.claude.com/docs/en/sub-agents  # subagent files, tool lists, model field (read 2026-11-21)
@@ -28,8 +28,8 @@ A team that lives in a folder: role files in subagent format, a ticket board, a 
 
 ## When to use
 
-- `/bq-team` (any mode); "agents that work while I'm away"; a board with sign-off before posting or spending; a team for research, study, code or visuals.
-- `/bq-operator`: reaching this computer from a phone (`references/operator.md`).
+- `/bq-agent team` (any mode); "agents that work while I'm away"; a board with sign-off before posting or spending; a team for research, study, code or visuals.
+- `/bq-agent operator`: reaching this computer from a phone (`references/operator.md`).
 
 Not for: designing an agent or a team for a purpose not run before (`bequite-agent-builder` writes the spec, then hands it here); one task now with no standing board (the pipeline plus `bequite-delegation`); a work too wide for one context over a few days (scale 2, leads protocol in `bequite-delegation`); anything that must run with the computer off.
 

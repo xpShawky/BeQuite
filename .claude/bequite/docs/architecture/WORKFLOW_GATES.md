@@ -19,12 +19,12 @@ A named condition that says whether a command may run. Each gate has one state:
 - A command whose needed gate is not done **refuses** and names the gate and the command that closes it:
 
   ```
-  /bq-implement
+  /bq-auto implement
   Blocked: PLAN_APPROVED is pending for work 0007. Run /bq-plan first.
   ```
 
 - A command sets its gate only when it finished and its evidence exists. A failed command sets nothing.
-- Gates are read at the start of every command (the Orient step of the pipeline). `/bq-recover` uses the ledger to find the last good checkpoint.
+- Gates are read at the start of every command (the Orient step of the pipeline). `/bequite recover` uses the ledger to find the last good checkpoint.
 
 ## One name per gate
 
@@ -45,7 +45,7 @@ Creative work adds its own, set to pending as soon as the output is visible to a
 
 ## Commands outside the lifecycle
 
-These need only `BEQUITE_INITIALIZED`, set no phase and do not change the mode: `/bequite`, `/bq-help`, `/bq-explain`, `/bq-suggest` (read-only); `/bq-presentation`, `/bq-content`, `/bq-watch`, `/bq-dna`, `/bq-job-finder`, `/bq-make-money`, `/bq-offer`, `/bq-start` (their own memory folders); `/bq-update`, `/bq-hooks`, `/bq-budget`, `/bq-taste`, `/bq-forge`, `/bq-eval`, `/bq-skill-audit` (maintenance); `/bq-team`, `/bq-operator`, `/bq-remote` (they keep their own stops: approvals for the team, an explicit yes for anything that changes a server). Running one in the middle of a feature leaves the feature's mode and gates as they are.
+These need only `BEQUITE_INITIALIZED`, set no phase and do not change the mode: `/bequite`, `/bequite help`, `/bequite explain`, `/bequite suggest` (read-only); `/bq-design deck`, `/bq-content`, `/bq-knowledge watch`, `/bq-content dna`, `/bq-business jobs`, `/bq-business earn`, `/bq-business offer`, `/bq-business start` (their own memory folders); `/bq-pack update`, `/bq-pack hooks`, `/bq-pack budget`, `/bq-pack taste`, `/bq-pack forge`, `/bq-pack eval`, `/bq-pack skills` (maintenance); `/bq-agent team`, `/bq-agent operator`, `/bq-ship remote` (they keep their own stops: approvals for the team, an explicit yes for anything that changes a server). Running one in the middle of a feature leaves the feature's mode and gates as they are.
 
 ## Hard human gates
 

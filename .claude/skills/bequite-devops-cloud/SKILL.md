@@ -1,6 +1,6 @@
 ---
 name: bequite-devops-cloud
-description: Use when a task touches CI workflows, deploys, environments, env vars and secrets, containers, infrastructure code, monitoring, cost limits, a VPS or server, a remote target reached over ssh (/bq-remote), or a production migration, or when a build or deploy fails. Hardens CI (SHA pins, least-privilege tokens, OIDC), reads servers freely and changes them only after a yes that showed the exact commands and the diff, and keeps every change reversible.
+description: Use when a task touches CI workflows, deploys, environments, env vars and secrets, containers, infrastructure code, monitoring, cost limits, a VPS or server, a remote target reached over ssh (/bq-ship remote), or a production migration, or when a build or deploy fails. Hardens CI (SHA pins, least-privilege tokens, OIDC), reads servers freely and changes them only after a yes that showed the exact commands and the diff, and keeps every change reversible.
 last_verified: 2026-11-21
 sources:
   - https://docs.github.com/en/actions/reference/security/secure-use (read 2026-11-21) SHA pins, token scope, script injection, OIDC
@@ -20,10 +20,10 @@ Most outages trace back to five things: a missing env var, a migration that outr
 ## When to use
 
 - `/bq-plan`: environments, CI gates, deploy trigger, rollback, monitoring, cost ceilings.
-- `/bq-feature`: a new env var, service, job, container or workflow file.
-- `/bq-verify`: deploy readiness. `/bq-release`: with `bequite-release-gate`.
+- `/bq-auto feature`: a new env var, service, job, container or workflow file.
+- `/bq-check verify`: deploy readiness. `/bq-ship release`: with `bequite-release-gate`.
 - `/bq-fix`: CI failures, config bugs, server issues (diagnose only on servers).
-- `/bq-remote`: status, logs, diff and apply on a remote target (`references/remote-targets.md`).
+- `/bq-ship remote`: status, logs, diff and apply on a remote target (`references/remote-targets.md`).
 
 Not for: schema design (`bequite-database-architect`), app-level security review (`bequite-security-reviewer`), version and changelog (`bequite-release-gate`).
 

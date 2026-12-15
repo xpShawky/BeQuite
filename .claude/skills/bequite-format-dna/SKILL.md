@@ -1,6 +1,6 @@
 ---
 name: bequite-format-dna
-description: Use before producing short video for a niche (Shorts, Reels, TikTok), when the user asks "how do the winners in my niche make their videos", for /bq-dna and /bq-content study. Picks the niche's outliers by momentum, measures their form (first 3 seconds, speaking rate, cut rate, shot length, captions, sound, ending) and writes a one-page format sheet a producer can follow.
+description: Use before producing short video for a niche (Shorts, Reels, TikTok), when the user asks "how do the winners in my niche make their videos", for /bq-content dna and /bq-content study. Picks the niche's outliers by momentum, measures their form (first 3 seconds, speaking rate, cut rate, shot length, captions, sound, ending) and writes a one-page format sheet a producer can follow.
 last_verified: 2026-11-21
 sources:
   - https://support.google.com/youtube/answer/15424877  # Shorts up to 3 minutes; most songs up to 90 s inside a 3-min Short; longer Shorts may get less Shorts-feed traffic at first (read 2026-11-21)
@@ -18,7 +18,7 @@ Topics are cheap; form is what competitors copy last. This skill measures the fo
 ## When to use
 
 - Before the first video in a niche or platform, and again monthly.
-- `/bq-dna <niche>`, `/bq-content study`, or "make it look like the ones that work".
+- `/bq-content dna <niche>`, `/bq-content study`, or "make it look like the ones that work".
 
 Not for: one video's content (`bequite-video-intel`), topic ideas (`bequite-trend-radar`), the edit itself (`bequite-motion-director`).
 

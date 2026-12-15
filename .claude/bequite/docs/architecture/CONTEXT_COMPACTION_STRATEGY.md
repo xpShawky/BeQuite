@@ -36,4 +36,4 @@ Context Compact:
 - Evidence logged:
 ```
 
-Written to `CONTEXT_SUMMARY.md` at every threshold crossing and before any planned `/compact` or session end. `/bq-recover` reads it first when resuming.
+Written to `CONTEXT_SUMMARY.md` at every threshold crossing and before any planned `/compact` or session end. `/bequite recover` reads it first when resuming.

@@ -1,157 +1,168 @@
-# BeQuite commands (v5.5)
+# BeQuite commands
 
-56 commands in three packs (core, studio, business). Each command is a markdown playbook in `.claude/commands/`; run it in Claude Code as `/<name>`. Catalog IDs: `.bequite/commands/COMMAND_ID_MAP.md` (in the BeQuite repo: `templates/bequite/commands/COMMAND_ID_MAP.md`).
+You can just say what you want in plain words; BeQuite picks the route. The commands are for when you want a specific one. There are 14 commands, and some take a first word that picks a mode (`/bq-check review`).
 
-## How every command behaves
+Every request is sized first: **quick** (done and checked at once), **standard** (a short plan, the whole build, a check) or **deep** (research, a plan you approve, an independent check). Say "quick" or "deep" to choose. BeQuite stops for your yes only before deleting, paying, publishing in your name, touching a secret, a live server or a release.
 
-Every action command follows the same contract (`.claude/bequite/docs/architecture/COMMAND_EXECUTION_CONTRACT.md`):
+## Do it
 
-1. **Up to date:** it first runs the update check (`.claude/bequite/bin/bq-update.sh`, at most once an hour) and updates BeQuite when a newer version is published.
-2. **Skills first:** it announces the skills it selected and why, before doing anything.
-3. **Resolve the work:** it uses the active work folder (`.bequite/ACTIVE.md` → `.bequite/work/<id>/`) or creates a new one for new work.
-4. **Gates:** project gates (`.bequite/state/WORKFLOW_GATES.md`) and work gates (`work/<id>/gates.md`); a missing gate stops the command and names the prerequisite.
-5. **Plan first:** non-trivial work gets a plan you approve before output. Hard human gates (destructive ops, production, secrets, paid services, releases, and for films the script / style / render plan) always wait for your yes.
-6. **Evidence:** every check is recorded with command + exit code + output, or marked `UNVERIFIED:`.
-7. **Write back** to the work log and project memory, then **recommend the next commands**.
+| Command | What it does |
+|---|---|
+| `/bq-auto "<task>"` | run one job from start to finish; add `fast`, `deep` or `delegate` to change how |
+| `/bq-fix "<symptom>"` | find the cause of a bug, fix it, and prove it |
+| `/bq-auto feature` | add one feature, end to end |
+| `/bq-auto implement` | build the approved tasks of a planned work, one at a time |
+| `/bq-ui edit` | change one section in a real browser, measured before and after |
+| `/bq-ui variants` | several built designs, you pick one |
 
-## Operating modes (any command)
+The word after `/bq-auto` may name the kind of job: `new` `existing` `feature` `fix` `uiux` `frontend` `backend` `database` `security` `testing` `devops` `scraping` `automation` `deploy` `live-edit` `variants` `release` `motion` `content` `design` `copy` `agent` `remote`. Leave it out and it is inferred. `/bq-auto phase=P0` to `phase=P5` walks one phase of a planned work.
 
-| Mode | Use when | Research | Testing | Output |
-|---|---|---|---|---|
-| `deep` | quality matters most (new products, regulated, production-bound) | full 11 dimensions + red-team | full | full reports |
-| `fast` | small, well-understood changes | 3 dimensions, reuse memory | still runs existing tests and verify | short |
-| `token-saver` (alias `lean`) | long sessions, context cost matters | reuse cached research | targeted | compact |
-| `delegate` | a strong model plans and reviews, a cheaper model implements | per task pack | strong-model review of the diff | task pack + review report |
+## Think first
 
-`delegate teach` (train a cheaper model on a recipe from a run that passed) and `study` (a course, a long document or a batch of sources into lessons) are described in `PIPELINE.md` and are not built yet as modes.
+| Command | What it does |
+|---|---|
+| `/bq-plan` | the options, then one plan you approve; also `from-issues "<source>"` and `migration "<from -> to>"` |
+| `/bq-plan clarify` | the few questions whose answers change the plan |
+| `/bq-plan research` | facts that change, from dated sources |
+| `/bq-plan scope` | lock what is in and what is out |
+| `/bq-plan spec` | one page that says what done means |
+| `/bq-plan tasks` | break an approved plan into tasks |
+| `/bq-plan council` | independent plans from other models, merged |
 
-Combine them (`/bq-auto deep delegate "..."`). If two conflict (deep + fast), BeQuite explains and picks deep for quality-critical work, fast for small scoped work. Modes never skip hard gates.
+## Check
 
----
+| Command | What it does |
+|---|---|
+| `/bq-check verify` | prove it works the way a user would use it |
+| `/bq-check test` | run and write tests |
+| `/bq-check review` | review a change: the spec first, then quality |
+| `/bq-check audit` | the whole project, findings only |
+| `/bq-check red-team` | attack it and report what breaks |
 
-## W0 Setup
+## Ship
 
-| ID | Command | What it does |
-|---|---|---|
-| W0.1 | `/bequite` · `/bequite short` | menu: state, active work, gates, next recommended commands · `short` = one line |
-| W0.2 | `/bq-init` | create the `.bequite/` memory in this project |
-| W0.3 | `/bq-discover` | inspect the repo → `DISCOVERY_REPORT.md` |
-| W0.4 | `/bq-doctor` | environment health check; records other agents' command-line tools (lanes), image tools and installed delegate skills in `CAPABILITIES.md`; suggests a connector, never connects one |
-| W0.5 | `/bq-mode` | pick a workflow mode (New Project, Existing Audit, Add Feature, Fix, Research Only, Release Readiness) |
-| W0.8 | `/bq-work new "<title>" [type=…]` · `list` · `switch <id>` · `status` · `close` | work folders (types include `design` and `agent`); `close` = converge → retro → merge spec deltas → archive |
+| Command | What it does |
+|---|---|
+| `/bq-ship release` | prepare a release (the push and the tag stay yours) |
+| `/bq-ship changelog` | write the changelog entry |
+| `/bq-ship handoff` | a package someone else can continue from |
+| `/bq-ship remote` | a server: status, logs, diff, apply |
 
-## W1 Framing
+## Create
 
-| ID | Command | What it does |
-|---|---|---|
-| W1.1 | `/bq-clarify` | 3–5 high-value questions → the work's `brief.md` |
-| W1.2 | `/bq-research [deep\|fast]` | verified research with sources → `research.md` |
-| W1.3 | `/bq-scope` (`from-interview`, `intake`) | lock in / out / non-goals → `spec.md` |
-| W1.4 | `/bq-plan` (`from-issues`, `migration`, `delegate`) | the plan + file-responsibility map + per-phase profile → `plan.md` |
-| W1.5 | `/bq-spec "<idea>" [export=speckit]` | one-page spec in the work (optional Spec Kit export) |
-| W1.6 | `/bq-multi-plan` | independent plans from other models: the council through another agent's CLI when one is installed, manual paste otherwise; merged with each point ruled |
+| Command | What it does |
+|---|---|
+| `/bq-design "<brief>"` | posters, covers, social posts, ads, logos, illustrations; also `sketch`, `finish <file>`, `judge <file>` |
+| `/bq-design deck` | slides, PowerPoint or HTML |
+| `/bq-motion "<idea>"` | a film, an ad, a reel; also `M<n>`, `study`, `lab`, `recut <platform>`, `post`, `status` |
+| `/bq-content` | a post from idea to package: `radar`, `study`, `script`, `produce`, `package`, `queue`, `from-work`; also `brand-kit`, `course`, `community` |
+| `/bq-content dna` | measure how the winners of a niche make their videos |
+| `/bq-content voice` | learn a voice from real samples and write in it |
 
-## W2 Build
+## Learn from material
 
-| ID | Command | What it does |
-|---|---|---|
-| W2.1 | `/bq-assign` (`delegate`) | atomic tasks with waves, skills, model / effort / confidence → `tasks.md` |
-| W2.2 | `/bq-implement` | one task at a time, verified before the next |
-| W2.3 | `/bq-feature "<title>"` (`demo-data`, `landing`) | add-feature mini-cycle in its own work folder |
-| W2.4 | `/bq-fix "<symptom>"` | reproduce → root cause → smallest patch → regression test |
-| W2.5 | `/bq-uiux-variants [N] "<task>"` | isolated design directions, as many as are truly different and good (N is a ceiling, at most 10); each carries the direction fields; the judge runs, then you pick the winner |
-| W2.6 | `/bq-live-edit "<task>"` | section-by-section UI edits with browser checks (built-in browser pane → your browser → scripted → computer use) |
+| Command | What it does |
+|---|---|
+| `/bq-knowledge` | documents into knowledge: `build`, `ask`, `rag-plan`, `export`; also `recording`, `reference`, `integrate`, `automation` |
+| `/bq-knowledge watch` | understand what is in a video |
 
-## W3 Quality
+## Agents
 
-| ID | Command | What it does |
-|---|---|---|
-| W3.1 | `/bq-test` (`from-spec`, `fixtures`) | run and write tests |
-| W3.2 | `/bq-audit` (`client`, `a11y`) | full project audit |
-| W3.3 | `/bq-review` (`delegate`, `persona`, `council=on`) | spec compliance first, then quality, plus Guard Pass |
-| W3.4 | `/bq-red-team` | adversarial review |
+| Command | What it does |
+|---|---|
+| `/bq-agent design "<purpose>"` | design an agent or a team on paper, then one pilot |
+| `/bq-agent review <folder>` | check an existing agent or team |
+| `/bq-agent team` | run a standing team: `init`, `now`, `ask`, `beat`, `board`, `approve`, `schedule`, `status` ... |
+| `/bq-agent operator` | text your own computer from Telegram |
 
-## W4 Release
+## Business
 
-| ID | Command | What it does |
-|---|---|---|
-| W4.1 | `/bq-verify` (`regressions`, `drift`, `council=on`) | full verification + converge check (incl. design continuity and web performance when relevant) |
-| W4.2 | `/bq-release` (`readiness`, `announce`, `proof`, `demo-video`, `template`) | release prep; prints git commands, never pushes |
-| W4.3 | `/bq-changelog` | changelog entry from recent work |
+| Command | What it does |
+|---|---|
+| `/bq-business offer` | an honest, sellable offer; also `proposal`, `pain-radar`, `local-business` |
+| `/bq-business start` | choose what to start and how |
+| `/bq-business earn` | earning routes that pay out in your country |
+| `/bq-business jobs` | real openings, checked for scams |
+| `/bq-business productize` | finished work into something you can sell |
 
-## W5 Memory
+## The project and its memory
 
-| ID | Command | What it does |
-|---|---|---|
-| W5.1 | `/bq-memory` | inspect or snapshot memory |
-| W5.2 | `/bq-recover` | resume after a break |
-| W5.3 | `/bq-handoff` (`client`, `workflow-export`) | handoff package |
+| Command | What it does |
+|---|---|
+| `/bequite` | where the project stands and the next three steps; `/bequite short` is one line |
+| `/bequite init` | create the `.bequite/` memory in this project |
+| `/bequite discover` | look through the repo before planning |
+| `/bequite doctor` | can this machine build and run it, and which tools it has |
+| `/bequite mode` | say what kind of work this is (new project, audit, feature, fix, research, release) |
+| `/bequite work` | work folders: `new`, `list`, `switch`, `status`, `close` |
+| `/bequite memory` | inspect or snapshot the memory |
+| `/bequite recover` | pick the work up after a break |
+| `/bequite suggest` | which route fits a goal |
+| `/bequite help` | the full reference, or one command explained |
+| `/bequite explain` | a file, a decision or a term in plain words |
 
-## N Navigation · O Orchestrator
+## The pack itself
 
-| ID | Command | What it does |
-|---|---|---|
-| N2 | `/bq-help` | full reference |
-| N3 | `/bq-explain "<target>"` | plain-English explanation of a file, decision or artifact |
-| N4 | `/bq-suggest "<situation>"` | the navigation assistant: which commands, skills and mode fit your goal |
-| O7 | `/bq-auto [intent] [mode] "<task>"` · `/bq-auto phase=P0..P5` | autonomous runner (23 intents incl. `motion`, `design`, `copy`, `agent`, `remote`); stops only at hard gates; creative work stops at `DIRECTION_SELECTED` |
+| Command | What it does |
+|---|---|
+| `/bq-pack update` | update BeQuite by hand, or merge the `.new` files an update left beside yours |
+| `/bq-pack hooks` | turn the optional safety hooks on or off |
+| `/bq-pack taste` | your corrections into rules |
+| `/bq-pack skills` | check the skills; find and review an outside one |
+| `/bq-pack eval` | test the skills against scenarios |
+| `/bq-pack budget` | a spending ceiling for a work |
+| `/bq-pack forge` | a proven procedure into a skill |
 
-`/bq-auto` intents: `new` `existing` `feature` `fix` `uiux` `frontend` `backend` `database` `security` `testing` `devops` `scraping` `automation` `deploy` `live-edit` `variants` `release` `motion` `content` `design` `copy` `agent` `remote`. Before a job of a kind not done before, it learns how people who do it well work, then plans.
+## Names that changed in 6.1
 
-## C Capabilities
+The old single commands became modes. Nothing they did was removed: each is a playbook in `.claude/bequite/playbooks/`, and saying an old name in plain words still works.
 
-Folded in v5: the ten small capability commands are now modes of `/bq-knowledge`, `/bq-content` and `/bq-offer` (the old names move to `.bequite/backups/` on update).
-
-### core
-
-| ID | Command | What it does |
-|---|---|---|
-| C2 | `/bq-writing-dna <request>` | a voice learned from real samples; write in it, checked by a blind pick |
-| C4 | `/bq-knowledge build\|ask\|rag-plan\|export "<docs>"` | knowledge pack, FAQ, grounded Q&A, retrieval blueprint |
-| C3 | `/bq-knowledge reference screenshot\|url\|flow "<goal>"` | design extraction + an original, clone-safe rebuild blueprint |
-| C7 | `/bq-knowledge integrate "<API docs>"` | integration blueprint (auth, endpoints, errors, retries, tests) |
-| C12 | `/bq-knowledge automation "<workflow>"` · `bot` · `workflow` | tool-neutral automation blueprint (official API first) |
-| C16 | `/bq-knowledge recording "<video \| transcript>"` | a long video or meeting into structured knowledge |
-| C23 | `/bq-team init\|now\|ask\|beat\|board\|approve\|decline\|schedule\|status\|drill\|retro\|status-page` | command center in a folder: a small core with specialists on call, heartbeats or one ask now, a budget check before every run, a check that can reject, approvals before any post or spend. `init --template content\|research\|study\|build\|design` picks a starting cast and `lane=solo\|full` the default lane (the solo lane is not built yet in the shipped ledger script); `status-page` only explains the optional page, which is not built yet |
-| C26 | `/bq-agent design "<purpose>"\|review <folder>\|team` | design an agent, a multi-agent system or an expert agent: study the domain, the spec, checks first, a pilot with a cost reading |
-| C27 | `/bq-remote targets\|status\|logs\|diff\|apply` | work on a remote server from the local session: reading is free, every change waits for a yes that showed the commands and the diff |
-| C24 | `/bq-operator options\|setup\|check\|start\|audit` | text your own computer from Telegram: allow-listed bot, read-only runs, Approve/Decline for changes, audit log |
-
-### studio
-
-| ID | Command | What it does |
-|---|---|---|
-| C1 | `/bq-presentation <request>` (`format=pptx\|html\|both`, `variants=N`, `strict=true`) | decks from studied references |
-| C18 | `/bq-motion "<idea>"` · `M<n>` · `study <path>` · `lab <technique>` · `recut <platform>` · `post` · `status` | direct a film: references, directions you pick (`DIRECTION_SELECTED`), script, style, render plan, one approved gold shot before any batch, build, the judge on a frame strip before picture lock (`JUDGE_DONE`), sound, QC, recuts, posts |
-| C19 | `/bq-content radar\|study\|script\|produce\|package\|queue\|from-work` | the content studio: from what is moving to a packaged draft that waits for your yes |
-| C5 | `/bq-content course "<idea>"` (`validate`, `curriculum`, `launch`) | a course from validation to launch |
-| C14 | `/bq-content brand-kit "<niche + audience>"` | a non-generic brand identity |
-| C15 | `/bq-content community "<who + purpose>"` | a community plan |
-| C20 | `/bq-watch "<video>"` (`breakdown`, `steps`, `claims`, `measure`, `test`) | watch a video at the lowest cost that answers the question |
-| C21 | `/bq-dna "<niche>"` (`shorts`, `reels`, `tiktok`, `long`) | the format sheet of a niche's top five outliers |
-| C25 | `/bq-design "<brief>"` · `sketch` · `finish <file>` · `judge <file>` | the stills studio: posters, covers, social graphics, ads, key visuals, marks, illustration sets through the creative loop; stops for your pick, before any paid credit and for the verdict |
-
-### business
-
-| ID | Command | What it does |
-|---|---|---|
-| C11 | `/bq-offer "<idea>"` (`refine`, `business-system`, `agency`, `service-business`) | an honest, sellable offer pack |
-| C6 | `/bq-offer pain-radar "<niche>" [country=…]` | public pain into ranked opportunities |
-| C8 | `/bq-offer proposal "<job post>"` | a tailored, honest proposal |
-| C13 | `/bq-offer local-business "<business>"` | a minimum digital system for an offline business |
-| C9 | `/bq-job-finder [worldwide_hidden=true]` | real work opportunities, scam-checked |
-| C10 | `/bq-make-money [track=…]` | legitimate earning routes checked for your country |
-| C17 | `/bq-start "<what you want to start>"` | choose how to start |
-| C22 | `/bq-productize <work-id>` | finished work into a sellable asset, built from its own evidence |
-
-## M Maintenance
-
-| ID | Command | What it does |
-|---|---|---|
-| M1 | `/bq-update` (`check`, `source=local path=…`) | update BeQuite by hand; every command already checks automatically; never touches project memory |
-| M2 | `/bq-skill-audit` (`find "<need>"`) | skill-pack quality audit, reach in practice; `find` reviews outside skills before any install |
-| M3 | `/bq-hooks status\|enable\|disable\|test` | opt-in safety hooks (off by default) |
-| M4 | `/bq-budget set\|status\|log\|report\|plan` | a credit budget per work; stops at the ceiling; `plan` budgets in limit points for subscription users |
-| M5 | `/bq-taste review\|add\|list\|judge` | your corrections become DNA rules (saved only on your yes); `judge` runs the independent judge on any piece |
-| M6 | `/bq-forge propose\|use\|status\|promote` | a proven procedure becomes a skill after three evidenced uses |
-| M7 | `/bq-eval run\|add\|list\|compare` | scenarios per skill; a regression blocks the release |
+| Before | Now |
+|---|---|
+| bq-assign | `/bq-plan tasks` |
+| bq-audit | `/bq-check audit` |
+| bq-budget | `/bq-pack budget` |
+| bq-changelog | `/bq-ship changelog` |
+| bq-clarify | `/bq-plan clarify` |
+| bq-discover | `/bequite discover` |
+| bq-dna | `/bq-content dna` |
+| bq-doctor | `/bequite doctor` |
+| bq-eval | `/bq-pack eval` |
+| bq-explain | `/bequite explain` |
+| bq-feature | `/bq-auto feature` |
+| bq-forge | `/bq-pack forge` |
+| bq-handoff | `/bq-ship handoff` |
+| bq-help | `/bequite help` |
+| bq-hooks | `/bq-pack hooks` |
+| bq-implement | `/bq-auto implement` |
+| bq-init | `/bequite init` |
+| bq-job-finder | `/bq-business jobs` |
+| bq-live-edit | `/bq-ui edit` |
+| bq-make-money | `/bq-business earn` |
+| bq-memory | `/bequite memory` |
+| bq-mode | `/bequite mode` |
+| bq-multi-plan | `/bq-plan council` |
+| bq-offer | `/bq-business offer` |
+| bq-operator | `/bq-agent operator` |
+| bq-presentation | `/bq-design deck` |
+| bq-productize | `/bq-business productize` |
+| bq-recover | `/bequite recover` |
+| bq-red-team | `/bq-check red-team` |
+| bq-release | `/bq-ship release` |
+| bq-remote | `/bq-ship remote` |
+| bq-research | `/bq-plan research` |
+| bq-review | `/bq-check review` |
+| bq-scope | `/bq-plan scope` |
+| bq-skill-audit | `/bq-pack skills` |
+| bq-spec | `/bq-plan spec` |
+| bq-start | `/bq-business start` |
+| bq-suggest | `/bequite suggest` |
+| bq-taste | `/bq-pack taste` |
+| bq-team | `/bq-agent team` |
+| bq-test | `/bq-check test` |
+| bq-uiux-variants | `/bq-ui variants` |
+| bq-update | `/bq-pack update` |
+| bq-verify | `/bq-check verify` |
+| bq-watch | `/bq-knowledge watch` |
+| bq-work | `/bequite work` |
+| bq-writing-dna | `/bq-content voice` |

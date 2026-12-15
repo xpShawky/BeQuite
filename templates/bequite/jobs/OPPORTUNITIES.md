@@ -1,6 +1,6 @@
 # Job Opportunities
 
-Current ranked list. Updated on each `/bq-job-finder` run with comparison markers.
+Current ranked list. Updated on each `/bq-business jobs` run with comparison markers.
 
 **Markers:**
 - 🆕 New (wasn't in last search)
@@ -33,7 +33,7 @@ Current ranked list. Updated on each `/bq-job-finder` run with comparison marker
 
 ## Best fit
 
-(no opportunities yet — first `/bq-job-finder` run populates this section)
+(no opportunities yet — first `/bq-business jobs` run populates this section)
 
 ## Easy start
 

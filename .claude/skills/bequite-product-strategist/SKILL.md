@@ -1,6 +1,6 @@
 ---
 name: bequite-product-strategist
-description: Use before planning or scoping a product or feature (/bq-clarify, /bq-scope, /bq-plan, /bq-audit of an existing product), and whenever the user says "build a platform", "everyone needs this", "users will love it", or asks what to charge. Forces the job, the user, the alternative, the differentiation, the success number and the price to be stated before code, and names the cheapest test for the biggest risk.
+description: Use before planning or scoping a product or feature (/bq-plan clarify, /bq-plan scope, /bq-plan, /bq-check audit of an existing product), and whenever the user says "build a platform", "everyone needs this", "users will love it", or asks what to charge. Forces the job, the user, the alternative, the differentiation, the success number and the price to be stated before code, and names the cheapest test for the biggest risk.
 last_verified: 2026-11-21
 sources:
   - https://www.svpg.com/four-big-risks/
@@ -17,7 +17,7 @@ The most expensive bug is building the wrong thing. This skill makes the product
 
 ## When to use
 
-- `/bq-clarify` (generate the questions), `/bq-scope` (cut), `/bq-plan` (confirm the case), `/bq-audit` (product signals), `/bq-handoff` ("what this product is").
+- `/bq-plan clarify` (generate the questions), `/bq-plan scope` (cut), `/bq-plan` (confirm the case), `/bq-check audit` (product signals), `/bq-ship handoff` ("what this product is").
 - Any pricing question.
 
 Not for: marketing copy (`bequite-human-taste` and `bequite-writing-dna`); financial models or legal opinions (say so).

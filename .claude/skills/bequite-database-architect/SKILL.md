@@ -19,7 +19,7 @@ A bad schema costs years, a missing index costs uptime, and a locking migration 
 ## When to use
 
 - `/bq-plan`: the data model, index list, migration strategy, pooling and backup lines of the plan.
-- `/bq-feature`: any migration, new query path or ORM model change.
+- `/bq-auto feature`: any migration, new query path or ORM model change.
 - `/bq-fix`: slow queries, deadlocks, serialization errors, wrong or duplicated data.
 
 Not for: API shape (`bequite-backend-architect`), DB hosting and credentials (`bequite-devops-cloud`), running migrations on shared or production databases (hard human gate: the agent prepares, the user runs).

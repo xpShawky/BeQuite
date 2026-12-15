@@ -13,8 +13,8 @@
 #   2. every open work folder whose gates.md has a "Creative" section without DIRECTION_SELECTED and
 #      JUDGE_DONE gets them: pending when REFERENCES_STUDIED is anything but n/a (the output is
 #      visible), n/a otherwise; one line in that work's log.md says what and why;
-#   3. the BeQuite block in CLAUDE.md is refreshed (with --source; only between both markers);
-#   4. .claude/bequite/bin/bq-mirror.sh runs when .bequite/state/OTHER_AGENTS.md names other agents;
+#   3. (the BeQuite block in CLAUDE.md is the installer's job; an edited block is kept);
+#   4. (the copies for other agents are the installer's job too);
 #   5. the record: a section on stdout for .bequite/logs/UPDATE_LOG.md, and "Migrated" in
 #      .bequite/state/UPDATE_NOTICE.md.
 # Every existing file is copied into the backup folder before it changes (--backup, or a new
@@ -31,11 +31,12 @@ main() {
       --source) src="${2:-}"; shift 2 ;;
       --backup) backup="${2:-}"; shift 2 ;;
       --before) before="${2:-}"; shift 2 ;;
+      --root) BQ_ROOT="${2:-}"; shift 2 ;;
       *) shift ;;
     esac
   done
   here="$(cd "$(dirname "$0")" && pwd)"
-  root="$(cd "$here/../../.." && pwd)"
+  root="${BQ_ROOT:-$(cd "$here/../../.." && pwd)}"   # the updater runs the new version's copy from its download
   cd "$root" || return 0
   [ -d .bequite/state ] || return 0
   if [ -d templates/bequite ] && [ -f scripts/install-bequite.sh ]; then return 0; fi   # the BeQuite source repo
@@ -215,27 +216,9 @@ EOF
     echo "- $id:$relax back to n/a (an update never blocks work that was already open)"
   done
 
-  # 3. the BeQuite block in CLAUDE.md (only between both markers; text outside is never touched)
-  tpl="$src/templates/CLAUDE.bequite.md"
-  if [ -n "$src" ] && [ -f "$tpl" ] && [ -f CLAUDE.md ] && grep -q '<!-- BEQUITE -->' CLAUDE.md && grep -q '<!-- /BEQUITE -->' CLAUDE.md; then
-    block="$(sed "s/{{VERSION}}/$to/g" "$tpl" | tr -d '\r')"
-    BQ_BLOCK="$block" awk '/<!-- BEQUITE -->/{print ENVIRON["BQ_BLOCK"]; skip=1; next} /<!-- \/BEQUITE -->/{skip=0; next} !skip{print}' CLAUDE.md > CLAUDE.md.bqmig \
-      || { rm -f CLAUDE.md.bqmig; undo "refreshing CLAUDE.md"; return 1; }
-    if cmp -s CLAUDE.md CLAUDE.md.bqmig; then rm -f CLAUDE.md.bqmig; echo "- CLAUDE.md: the BeQuite block is current"
-    else save CLAUDE.md && mv CLAUDE.md.bqmig CLAUDE.md || { undo "refreshing CLAUDE.md"; return 1; }; echo "- CLAUDE.md: refreshed the BeQuite block"; fi
-  else
-    echo "- CLAUDE.md: the block is refreshed by the installer (or has no closing marker; text outside it is never touched)"
-  fi
+  # 3. the BeQuite block in CLAUDE.md belongs to the installer (bq-place.sh keeps an edited one)
 
-  # 4. other agents: mirror the pack when the project chose them
-  agents="$(field .bequite/state/OTHER_AGENTS.md "Agents" | tr -d ' ')"
-  if [ -n "$agents" ] && [ "$agents" != "claude" ] && [ -f .claude/bequite/bin/bq-mirror.sh ]; then
-    save AGENTS.md || { undo "backing up AGENTS.md"; return 1; }
-    bash .claude/bequite/bin/bq-mirror.sh --agents "$agents" >/dev/null 2>&1 || { undo "bq-mirror.sh"; return 1; }
-    echo "- Other agents ($(clean "$agents")): mirrored with bq-mirror.sh"
-  else
-    echo "- Other agents: none chosen (Claude Code only)"
-  fi
+  # 4. the copies for other agents belong to the installer too
 
   # 5. the record
   set_mark "Migrated" "$to" || { undo "writing $mark"; return 1; }

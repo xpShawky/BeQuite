@@ -1,6 +1,6 @@
 ---
 name: bequite-guard-pass
-description: Use after code, tests, docs or a creative deliverable are produced and before /bq-verify, /bq-release or any claim that the work is right. A second, independent pass that hunts the failure modes generated work shows (invented APIs, faked success, tests that test nothing, docs that drift). This is the procedure the bq-verifier subagent runs.
+description: Use after code, tests, docs or a creative deliverable are produced and before /bq-check verify, /bq-ship release or any claim that the work is right. A second, independent pass that hunts the failure modes generated work shows (invented APIs, faked success, tests that test nothing, docs that drift). This is the procedure the bq-verifier subagent runs.
 last_verified: 2026-11-21
 sources:
   - https://github.com/amElnagdy/guard-skills
@@ -17,10 +17,10 @@ The builder is the worst judge of its own work: long-running agents are known to
 
 ## When to use
 
-- After `/bq-implement`, `/bq-feature`, `/bq-fix`, `/bq-test`; before `/bq-verify` and `/bq-release`; on `/bq-review` of generated diffs.
+- After `/bq-auto implement`, `/bq-auto feature`, `/bq-fix`, `/bq-check test`; before `/bq-check verify` and `/bq-ship release`; on `/bq-check review` of generated diffs.
 - Before any "the docs are accurate" claim.
 
-Not for: style while writing (it is reactive); unchanged code; replacing `/bq-review` (review checks the spec, guard hunts failure modes).
+Not for: style while writing (it is reactive); unchanged code; replacing `/bq-check review` (review checks the spec, guard hunts failure modes).
 
 ## How it runs
 

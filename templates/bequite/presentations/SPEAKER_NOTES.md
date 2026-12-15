@@ -1,6 +1,6 @@
 # Speaker notes
 
-> Written by `/bq-presentation` when `notes=true` (default). Per-slide talking points the presenter reads or paraphrases.
+> Written by `/bq-design deck` when `notes=true` (default). Per-slide talking points the presenter reads or paraphrases.
 
 > Rules:
 > - Notes align with slide purpose; no contradictions with the visible slide content.

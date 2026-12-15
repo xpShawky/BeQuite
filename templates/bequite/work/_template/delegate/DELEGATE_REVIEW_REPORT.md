@@ -43,10 +43,10 @@ Strong-model review of the cheaper model's implementation work. Written in Phase
   **Fix instructions:**
   <how to fix; either revert + re-instruct, or specific corrections>
 
-  **Re-run:** `/bq-implement delegate T-D-<n>` after fix
+  **Re-run:** `/bq-auto implement delegate T-D-<n>` after fix
 -->
 
-(populated by `/bq-review delegate` Phase 3)
+(populated by `/bq-check review delegate` Phase 3)
 
 ---
 
@@ -67,5 +67,5 @@ Strong-model review of the cheaper model's implementation work. Written in Phase
 ## Final verify
 
 After action items above are complete:
-- Run `/bq-verify` for full gate matrix
-- If PASS → `/bq-changelog` then `/bq-release`
+- Run `/bq-check verify` for full gate matrix
+- If PASS → `/bq-ship changelog` then `/bq-ship release`

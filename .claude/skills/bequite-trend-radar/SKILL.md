@@ -18,9 +18,9 @@ Topics are everywhere; the radar's job is proof. Every item it reports carries a
 ## When to use
 
 - `/bq-content radar <niche>`, a daily or weekly brief, "what's working right now", competitor watch.
-- Before `/bq-dna` (it picks which videos to measure) and before `bequite-hooks-and-copy` (it gives the topics).
+- Before `/bq-content dna` (it picks which videos to measure) and before `bequite-hooks-and-copy` (it gives the topics).
 
-Not for: measuring a video's form (`bequite-video-intel`, `/bq-dna`), or for any action on an account.
+Not for: measuring a video's form (`bequite-video-intel`, `/bq-content dna`), or for any action on an account.
 
 ## Sources, cheapest and most official first
 

@@ -84,6 +84,11 @@ def installer():
             errors.append("%s: has CR line endings" % rel(sh_path))
         if not data.startswith(b"#!/usr/bin/env bash"):
             errors.append("%s: must start with #!/usr/bin/env bash" % rel(sh_path))
+    # an installer that deletes a pack folder deletes the owner's files in it
+    for f in ("install-bequite.sh", "install-bequite.ps1"):
+        for n, line in enumerate(read(os.path.join(ROOT, "scripts", f)).splitlines(), 1):
+            if re.search(r"rm -rf [\"']?\./|Remove-Item [\"']?\.[\\/]", line):
+                errors.append("scripts/%s:%d: deletes a folder of the project (place files with bq-place rules instead)" % (f, n))
     # the plugin: valid JSON, the version equals VERSION, hooks point at shipped scripts
     import json as _json
     pj = os.path.join(ROOT, ".claude-plugin", "plugin.json")
@@ -341,9 +346,9 @@ def packs_consistent():
         listed[parts[1]] = parts[0]
     want = {}
     for row in read(os.path.join(ROOT, "templates", "bequite", "commands", "COMMAND_ID_MAP.md")).splitlines():
-        m = re.match(r"\|\s*[A-Z][0-9.]+\s*\|\s*`/(bq-[a-z0-9-]+|bequite)`\s*\|\s*(core|studio|business)\s*\|", row)
-        if m and m.group(2) != "core":
-            want["commands/%s.md" % m.group(1)] = m.group(2)
+        m = re.match(r"\|\s*[A-Z][0-9.]+\s*\|\s*`/(bq-[a-z0-9-]+|bequite)(?: ([a-z-]+))?`\s*\|\s*(core|studio|business)\s*\|", row)
+        if m and m.group(3) != "core":
+            want["bequite/playbooks/%s.md" % m.group(2) if m.group(2) else "commands/%s.md" % m.group(1)] = m.group(3)
     for row in read(os.path.join(ROOT, "templates", "bequite", "skills", "SKILL_REGISTRY.md")).splitlines():
         m = re.match(r"\|\s*`([a-z0-9-]+)`\s*\|\s*(core|studio|business)\s*\|", row)
         if m and m.group(2) != "core":
@@ -355,7 +360,7 @@ def packs_consistent():
 
 
 # ---------------------------------------------------------------- contract block
-READ_ONLY = {"bequite", "bq-help", "bq-explain"}
+READ_ONLY = {"bequite"}
 CONTRACT_OPEN = "<!-- bq:contract -->"
 CONTRACT_CLOSE = "<!-- /bq:contract -->"
 CONTRACT_BODY = (
@@ -405,6 +410,44 @@ def fix_contract():
     print("contract block written to %d command(s)" % changed)
 
 
+# ---------------------------------------------------------------- modes and playbooks
+PLAYBOOK_DIR = os.path.join(ROOT, ".claude", "bequite", "playbooks")
+
+
+def door_modes():
+    """{mode: command} from the `| `mode` | for | `playbook` |` rows of the command files."""
+    out = {}
+    for path in commands():
+        for m in re.finditer(r"^\| `([a-z-]+)` \|.*\| `\.claude/bequite/playbooks/([a-z-]+)\.md` \|$", read(path), re.M):
+            out.setdefault(m.group(1), []).append((os.path.basename(path)[:-3], m.group(2)))
+    return out
+
+
+@check
+def modes_have_playbooks():
+    """At most 15 commands; every playbook is the mode of exactly one command, listed in commands.md; no mention of a mode that does not exist."""
+    errors = []
+    if len(commands()) > 15:
+        errors.append("%d commands (limit 15): add a mode with a playbook instead" % len(commands()))
+    modes = door_modes()
+    books = {os.path.basename(p)[:-3] for p in glob.glob(os.path.join(PLAYBOOK_DIR, "*.md"))}
+    listing = read(os.path.join(ROOT, "commands.md"))
+    for mode, owners in sorted(modes.items()):
+        if len(owners) != 1 or owners[0][1] != mode:
+            errors.append("mode `%s`: listed by %s" % (mode, owners))
+        if mode not in books:
+            errors.append("mode `%s` has no playbook" % mode)
+        if "`/%s %s" % (owners[0][0], mode) not in listing:
+            errors.append("commands.md does not list `/%s %s`" % (owners[0][0], mode))
+    errors += ["playbook %s.md is not a mode of any command" % b for b in sorted(books - set(modes))]
+    for path in glob.glob(os.path.join(PLAYBOOK_DIR, "*.md")):
+        mode = os.path.basename(path)[:-3]
+        owner = modes.get(mode, [("?", "")])[0][0]
+        if not read(path).startswith("# /%s %s" % (owner, mode)):
+            errors.append("%s: the title must start with `# /%s %s`" % (rel(path), owner, mode))
+    return errors
+
+
 # ---------------------------------------------------------------- gates
 GATE_RE = re.compile(r"`([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*_(?:DONE|COMPLETE|LOCKED|APPROVED|PASS|PASSED|ASSIGNED|STARTED|ANSWERED|"
                      r"RESOLVED|SELECTED|INITIALIZED|IDENTIFIED|APPLIED|VERIFIED|IMPLEMENTED|TESTED|PREPPED|UPDATED|"
@@ -419,7 +462,7 @@ def gates_defined():
                 os.path.join(ROOT, "templates", "bequite", "work", "_template", "gates.md")):
         defined |= set(GATE_RE.findall(read(src)))
     errors = []
-    files = commands() + glob.glob(os.path.join(SKILL_DIR, "bequite-*", "**", "*.md"), recursive=True)
+    files = commands() + glob.glob(os.path.join(PLAYBOOK_DIR, "*.md")) + glob.glob(os.path.join(SKILL_DIR, "bequite-*", "**", "*.md"), recursive=True)
     files += [p for p in glob.glob(os.path.join(ROOT, ".claude", "bequite", "docs", "**", "*.md"), recursive=True)
               if "decisions" not in rel(p)]  # ADRs are history
     files += glob.glob(os.path.join(ROOT, "templates", "**", "*.md"), recursive=True)
@@ -452,7 +495,7 @@ def no_stale_models():
 
 
 # ---------------------------------------------------------------- size budgets (strict mode fails on them)
-BUDGETS = (("command", ".claude/commands/*.md", 200), ("skill", ".claude/skills/bequite-*/SKILL.md", 150),
+BUDGETS = (("command", ".claude/commands/*.md", 200), ("playbook", ".claude/bequite/playbooks/*.md", 200), ("skill", ".claude/skills/bequite-*/SKILL.md", 150),
            ("doc", ".claude/bequite/docs/**/*.md", 250))
 
 

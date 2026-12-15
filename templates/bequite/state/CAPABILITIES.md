@@ -1,8 +1,8 @@
 # Capabilities (what this machine and this user have)
 
-Written by `/bq-doctor` (step 7c). Read by every plan's options board (`PIPELINE.md` stage 4) so the options offered can really run here. Names and versions only: never a password, key or token.
+Written by `/bequite doctor` (step 7c). Read by every plan's options board (`PIPELINE.md` stage 4) so the options offered can really run here. Names and versions only: never a password, key or token.
 
-**Last updated:** never (run `/bq-doctor`)
+**Last updated:** never (run `/bequite doctor`)
 
 ## Programs (detected)
 

@@ -59,4 +59,4 @@ Corrections to the earlier reader's pass: Gemini CLI has no documented explicit 
 
 ## Tested
 
-2026-12-12, Codex CLI, `codex exec -s read-only` in a project installed with `--agents all`: Codex loaded `.agents/skills/` at session start, listed the menu, the command skills and the expert skills, and described `bq-help` as "open `.claude/commands/bq-help.md` and follow it step by step". Not yet run in Cursor, Antigravity, Gemini CLI, OpenCode or Copilot CLI.
+2026-12-12, Codex CLI, `codex exec -s read-only` in a project installed with `--agents all`: Codex loaded `.agents/skills/` at session start, listed the menu, the command skills and the expert skills, and described `bq-help` as "open `.claude/bequite/playbooks/help.md` and follow it step by step". Not yet run in Cursor, Antigravity, Gemini CLI, OpenCode or Copilot CLI.

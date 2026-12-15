@@ -49,7 +49,7 @@ install-bequite.sh --no-delegate
 $env:BEQUITE_WITH_DELEGATE = '0'
 ```
 
-After the normal install it looks for `codex`, `cursor-agent`, `agy`, `opencode`, `copilot`, `aider` and `claude` on the PATH. For the ones it finds, it runs one `npx --yes skills add amElnagdy/delegate-skills --skill <tool>-delegate ... --skill delegate-setup --global --agent claude-code --copy --yes`. If `npx` is missing, it prints the command and goes on. If the step fails, it warns and the BeQuite install still succeeds. These skills run with your agent's permissions, so review them before use. To see the command without running it, set `BEQUITE_DELEGATE_DRYRUN=1`. `/bq-doctor` shows which delegate skills are installed.
+After the normal install it looks for `codex`, `cursor-agent`, `agy`, `opencode`, `copilot`, `aider` and `claude` on the PATH. For the ones it finds, it runs one `npx --yes skills add amElnagdy/delegate-skills --skill <tool>-delegate ... --skill delegate-setup --global --agent claude-code --copy --yes`. If `npx` is missing, it prints the command and goes on. If the step fails, it warns and the BeQuite install still succeeds. These skills run with your agent's permissions, so review them before use. To see the command without running it, set `BEQUITE_DELEGATE_DRYRUN=1`. `/bequite doctor` shows which delegate skills are installed.
 
 ## 3. Per agent
 

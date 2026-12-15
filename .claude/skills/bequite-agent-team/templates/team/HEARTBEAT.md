@@ -1,6 +1,6 @@
 # Heartbeat procedure (the prompt of the scheduled task)
 
-`/bq-team schedule` stores this procedure, with the two paths filled in, as the prompt of a desktop scheduled task. The session it starts is the dispatcher: it runs the ledger script and hands each job to a fresh subagent. It never does a role's work itself, and it never decides an approval.
+`/bq-agent team schedule` stores this procedure, with the two paths filled in, as the prompt of a desktop scheduled task. The session it starts is the dispatcher: it runs the ledger script and hands each job to a fresh subagent. It never does a role's work itself, and it never decides an approval.
 
 ```
 TEAM   = <absolute path of the team folder>

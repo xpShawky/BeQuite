@@ -26,7 +26,7 @@ An agent is a job, a set of tools, a brief and a check. Most failed agents in th
 
 - A new agent, subagent, team or "expert" for any job: research, writing, review, support triage, data extraction, monitoring.
 - An existing agent that costs too much, forgets its rules, loops, or passes its checks and is still useless.
-- `/bq-agent`, and before `/bq-team` builds a standing team for a purpose it has not run before.
+- `/bq-agent`, and before `/bq-agent team` builds a standing team for a purpose it has not run before.
 
 Not for: running a team that exists (`bequite-agent-team`), briefing one delegated job (`bequite-delegation`), or a one-off task the session can just do.
 
@@ -38,7 +38,7 @@ Not for: running a team that exists (`bequite-agent-team`), briefing one delegat
 4. **Write the spec.** Every field in `references/design-method.md`: job, inputs and outputs, tools and the capability table, the brief, the independent check, the regression set, memory, budget and stop conditions, known failure modes. The non-negotiable lines go at the top of every role (`references/memory-and-context.md`).
 5. **Set the checks before the builder.** Write the pass bar before any result exists. Build the regression set from real failures (5 to start, 20 to 50 over time), plant errors to test the checker, plant one attack and one harmless look-alike for the injection drill (`references/evals-and-reliability.md`, `references/safety.md`).
 6. **Pilot with a cost reading.** Write the estimate in the user's limiting unit, run one job, read the actual cost and the output, compare. The owner reads the first real output before a second one is made. Then run the regression set once.
-7. **Hand it off.** A standing team: give the spec to `bequite-agent-team` (`/bq-team`). One reusable role: write it as a subagent file in the shape of `agents/bq-worker.md` (name, a description that says when to use it, the short tool list, a model role, the non-negotiable lines first, the reply shape). A one-time job: brief it through `bequite-delegation`.
+7. **Hand it off.** A standing team: give the spec to `bequite-agent-team` (`/bq-agent team`). One reusable role: write it as a subagent file in the shape of `agents/bq-worker.md` (name, a description that says when to use it, the short tool list, a model role, the non-negotiable lines first, the reply shape). A one-time job: brief it through `bequite-delegation`.
 8. **Watch and keep the lesson.** Pass rate per task type, the regression set rerun after every prompt or recipe change, a retro after the first runs (`ORCHESTRA.md` section 10). Nothing counts as learned until a file the agent loads changed, or the idea was rejected with a reason.
 
 ## Decision index

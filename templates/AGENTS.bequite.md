@@ -4,7 +4,7 @@
 
 This project uses **BeQuite**: skills that hold craft knowledge, command playbooks, and a small memory in `.bequite/`, all plain markdown. It applies to every request, with or without a command, in any agent that reads files; the same work can be continued in another agent.
 
-- Skills: `.agents/skills/bequite-*/`. Command playbooks: `.claude/commands/<name>.md`, each also reachable as a skill of the same name. Full list: `commands.md`.
+- Skills: `.agents/skills/bequite-*/`. Command playbooks: `.claude/commands/<name>.md`, each also reachable as a skill of the same name. The modes of a command are playbooks in `.claude/bequite/playbooks/<mode>.md`. Full list, with the old names: `commands.md`.
 - To call one: `$bq-auto` (Codex), `/bq-auto` (Cursor, Antigravity), `@bq-auto` (OpenCode, ChatGPT app), or say "follow `.claude/commands/bq-auto.md`; my task is ...".
 - Starting a session where another agent stopped: read `.bequite/ACTIVE.md` (its **Next step** line) and continue from there.
 

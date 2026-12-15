@@ -1,6 +1,6 @@
 # Remote targets: working on a server from the local session (2026-12-12)
 
-Used by `/bq-remote`. The aim: one session that edits locally and deploys to a server with the same discipline as a local change. A search on 2026-12-12 found no mature tool that does "verify locally, then apply on the server with a diff preview" as a skill, so this is BeQuite's own procedure, built from `ssh`, `scp` and `git`.
+Used by `/bq-ship remote`. The aim: one session that edits locally and deploys to a server with the same discipline as a local change. A search on 2026-12-12 found no mature tool that does "verify locally, then apply on the server with a diff preview" as a skill, so this is BeQuite's own procedure, built from `ssh`, `scp` and `git`.
 
 ## The three layers
 

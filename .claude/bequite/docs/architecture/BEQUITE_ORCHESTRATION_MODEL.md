@@ -50,9 +50,9 @@ Missing Capability Detected:
 - Confidence:
 ```
 
-…then log it to `OPEN_QUESTIONS.md` and continue with the workaround only if safe. Wired into: `/bq-suggest`, `/bq-plan`, `/bq-auto`, `/bq-skill-audit`, both routers.
+…then log it to `OPEN_QUESTIONS.md` and continue with the workaround only if safe. Wired into: `/bequite suggest`, `/bq-plan`, `/bq-auto`, `/bq-pack skills`, both routers.
 
 ## 4. Who must consult the orchestrator
 
-`/bequite` · `/bq-suggest` · `/bq-discover` · `/bq-plan` · `/bq-auto` · `/bq-implement` · `/bq-review` · `/bq-verify` · `/bq-skill-audit` — before choosing commands or skills, these check the Orchestration Map (cheap: it's a compact index, not the full corpus). All other commands inherit orchestration through contract step 12 + the routers. This is markdown-based — a skill plus a source-of-truth map, **not** a runtime.
+`/bequite` · `/bequite suggest` · `/bequite discover` · `/bq-plan` · `/bq-auto` · `/bq-auto implement` · `/bq-check review` · `/bq-check verify` · `/bq-pack skills` — before choosing commands or skills, these check the Orchestration Map (cheap: it's a compact index, not the full corpus). All other commands inherit orchestration through contract step 12 + the routers. This is markdown-based — a skill plus a source-of-truth map, **not** a runtime.
 

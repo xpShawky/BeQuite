@@ -168,7 +168,7 @@ def file_approval(team: Path, kind: str, ticket: str, summary: str, payload: str
             "created": now(), "decided_by": "", "decided_at": ""}
     body = (f"## What waits for the owner\n\n{summary}\n\n## Payload\n\n{payload}\n\n"
             "## How to decide\n\n`python heartbeat.py decide --team <team> --approval "
-            f"{aid} --yes` (or `--no --note \"why\"`), `/bq-team approve {aid}`, or the Telegram buttons.\n"
+            f"{aid} --yes` (or `--no --note \"why\"`), `/bq-agent team approve {aid}`, or the Telegram buttons.\n"
             "Nothing is published or spent until `status: approved`; even then the script only "
             "copies the package to `outbox/` for the publish step, which asks again per post.\n")
     write(team / "approvals" / f"{aid}.md", dump_frontmatter(meta, body))

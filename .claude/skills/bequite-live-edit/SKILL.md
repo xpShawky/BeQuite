@@ -19,10 +19,10 @@ The user points at something on the screen; the code lives somewhere else. This 
 
 ## When to use
 
-- `/bq-live-edit`, `/bq-auto live-edit`, and the section loop of `bequite-frontend-design-system`.
+- `/bq-ui edit`, `/bq-auto live-edit`, and the section loop of `bequite-frontend-design-system`.
 - Text, spacing, type, colour, layout, responsive, state and accessibility fixes in an existing frontend; fix-shaped requests also follow `bequite-problem-solver` (reproduce first).
 
-Not for: new pages or features (`/bq-feature`), new design directions (`/bq-uiux-variants`), backend changes.
+Not for: new pages or features (`/bq-auto feature`), new design directions (`/bq-ui variants`), backend changes.
 
 ## Pick the eyes (highest available tier, nothing installed)
 

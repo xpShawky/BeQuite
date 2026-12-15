@@ -67,7 +67,7 @@ Guards on both: a random key made when the server starts and written into the pa
 - Loopback only; never started by an agent; never started by a schedule.
 - Read the team folder, never the user's secrets; the deny rules still apply to the headless runs it starts.
 - Every line the page shows comes from a file or an event; the page invents nothing.
-- Add a mode to `/bq-team` that prints the command to start it and says how to stop it, rather than starting it itself.
+- Add a mode to `/bq-agent team` that prints the command to start it and says how to stop it, rather than starting it itself.
 
 ## What it is not
 

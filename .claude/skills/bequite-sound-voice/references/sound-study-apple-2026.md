@@ -47,7 +47,7 @@ UNVERIFIED nuance: tempo comes from an onset autocorrelation (octave errors poss
 | 6–9 | 10–18 s | full kit | flood → crew → plan (one task change every 2 beats) |
 | 10–12 | 18–24 s | full kit + rising hats | swarm builds, evidence, make money (lid-light window turns 45° each 2 beats) |
 | 13 | 24–26 s | **cut to silence** + buzz | 9:56 the screen dies |
-| 14 | 26–28 s | kit slams back | /bq-recover |
+| 14 | 26–28 s | kit slams back | /bequite recover |
 | 15–16 | 28–32 s | the noise: busier, distorted | other tools' claims pile up |
 | 17 | 32–34 s | **2 beats of silence** | "Be quiet." |
 | 18–21 | 34–42 s | final section, biggest, one boom per slide | 10:00 projector, slides on the beats |

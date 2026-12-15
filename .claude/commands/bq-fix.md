@@ -26,7 +26,7 @@ A route into `PIPELINE.md` stages 0, 1, reproduce, 5 (root cause and patch plan)
 
 ## Steps
 
-1. **Get the bug:** the symptom, where, since when, what changed. Small fix inside the active work, or a new work (`/bq-work new "<symptom>" type=fix`).
+1. **Get the bug:** the symptom, where, since when, what changed. Small fix inside the active work, or a new work (`/bequite work new "<symptom>" type=fix`).
 2. **Classify** with the 15-type router (frontend, backend, database, auth, build, test failure, deployment/CI, performance, security, dependency, configuration, network/integration, memory/resource, race/async, cross-platform); load its skills plus `bequite-testing-gate`.
 3. **Reproduce** before touching code: the exact steps or a failing test. No reproduction: say so, collect more (logs, versions, inputs) and stop rather than guess.
 4. **Capture the exact error** (message, stack, request, environment) in `.bequite/logs/ERROR_LOG.md` with a UTC time and the one-line symptom.
@@ -44,7 +44,7 @@ A route into `PIPELINE.md` stages 0, 1, reproduce, 5 (root cause and patch plan)
 Cause: <one sentence>   Patch: <files, lines>
 Regression test: <name> failed before, passes after
 Verified: <how>   Suite: <pass>/<total>
-Next: /bq-review or /bq-verify
+Next: /bq-check review or /bq-check verify
 ```
 
 ## Quality gate
@@ -52,4 +52,4 @@ Next: /bq-review or /bq-verify
 Reproduced before fixing; a named root cause; a regression test proven to fail first; the symptom checked the way the user saw it; three failed attempts in a row stop and ask.
 
 ## What usually comes next
-`/bq-review` · `/bq-verify` · `/bq-test` if the area had no tests.
+`/bq-check review` · `/bq-check verify` · `/bq-check test` if the area had no tests.

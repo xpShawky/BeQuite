@@ -48,7 +48,7 @@ Before adopting any major tool, library, framework, or method, BeQuite must answ
 9. What tools are overkill?
 10. What tool gives the best output with the least complexity?
 
-If you cannot answer all 10, you are not ready to pick. Go back to `/bq-research`.
+If you cannot answer all 10, you are not ready to pick. Go back to `/bq-plan research`.
 
 ---
 
@@ -125,7 +125,7 @@ Equally important dimensions of research:
 
 **Tool choice comes AFTER project understanding, not before.**
 
-This is why `/bq-research` covers 11 dimensions, not 1. Stack is dimension 1 of 11.
+This is why `/bq-plan research` covers 11 dimensions, not 1. Stack is dimension 1 of 11.
 
 ---
 
@@ -199,9 +199,9 @@ This rule is enforced by:
 3. **CLAUDE.md** — surfaces the principle at session start
 4. **ADR-003** — formalizes the decision
 5. **`/bq-plan`** — refuses to lock a plan that names tools without a decision section
-6. **`/bq-implement`** — refuses to install a new dependency without an inline decision or ADR
-7. **`/bq-research`** — covers 11 dimensions of research (not just stack)
-8. **`/bq-review` + `/bq-red-team`** — flag any "use X" claim without justification
+6. **`/bq-auto implement`** — refuses to install a new dependency without an inline decision or ADR
+7. **`/bq-plan research`** — covers 11 dimensions of research (not just stack)
+8. **`/bq-check review` + `/bq-check red-team`** — flag any "use X" claim without justification
 
 ---
 

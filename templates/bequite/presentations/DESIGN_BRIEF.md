@@ -1,6 +1,6 @@
 # Design brief
 
-> Written by `/bq-presentation`. Visual decisions BEFORE any slide is built. Named, deliberate choices — no defaulting to "Inter" without reason.
+> Written by `/bq-design deck`. Visual decisions BEFORE any slide is built. Named, deliberate choices — no defaulting to "Inter" without reason.
 
 ## Audience-driven design context
 

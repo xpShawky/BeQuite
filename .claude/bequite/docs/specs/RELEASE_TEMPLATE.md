@@ -1,6 +1,6 @@
-# Release Template — `/bq-release template`
+# Release Template — `/bq-ship release template`
 
-Turn a finished project into a reusable starter/template/product. Shape: **argument under `/bq-release`**. Skills: release-gate + security-reviewer + database-architect (tenancy).
+Turn a finished project into a reusable starter/template/product. Shape: **argument under `/bq-ship release`**. Skills: release-gate + security-reviewer + database-architect (tenancy).
 
 ## Outputs — `.bequite/templates/`
 

@@ -1,6 +1,6 @@
 # 7-day Action Plan
 
-Refreshed by every `/bq-make-money` run. Concrete daily actions; first payout target by end of week if possible.
+Refreshed by every `/bq-business earn` run. Concrete daily actions; first payout target by end of week if possible.
 
 ---
 
@@ -27,7 +27,7 @@ Refreshed by every `/bq-make-money` run. Concrete daily actions; first payout ta
 
 - [ ] Continue tasks
 - [ ] Apply to 3-5 more opportunities
-- [ ] Track applications in `APPLICATION_TRACKER.md` (jobs side, if also using `/bq-job-finder`)
+- [ ] Track applications in `APPLICATION_TRACKER.md` (jobs side, if also using `/bq-business jobs`)
 
 ## Day 4 — Verify trajectory
 
@@ -66,6 +66,6 @@ Refreshed by every `/bq-make-money` run. Concrete daily actions; first payout ta
 
 ## Notes
 
-- Plan refreshes on each `/bq-make-money` run
+- Plan refreshes on each `/bq-business earn` run
 - If a platform underperforms vs. criterion → drop it, replace
 - Update profile in `MONEY_PROFILE.md` when goals shift

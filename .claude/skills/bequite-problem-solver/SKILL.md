@@ -18,9 +18,9 @@ Guessing at fixes creates new bugs. This skill turns a symptom into a reproducti
 
 ## When to use
 
-- `/bq-fix` when the cause is not visible in the first read; `/bq-implement` when a task hits an unexpected failure.
+- `/bq-fix` when the cause is not visible in the first read; `/bq-auto implement` when a task hits an unexpected failure.
 - A test that used to pass now fails; CI and local disagree; a bug comes back.
-- `/bq-live-edit` when the request is a fix ("cards overflow on mobile"): reproduce before editing.
+- `/bq-ui edit` when the request is a fix ("cards overflow on mobile"): reproduce before editing.
 
 Not for: new features, refactors, or performance tuning without a symptom.
 

@@ -2,7 +2,7 @@
 
 Reusable application / outreach templates per opportunity type. User fills in name + portfolio links + role-specific details.
 
-Each template ≤ 200 words. Saved by `/bq-job-finder` after every search.
+Each template ≤ 200 words. Saved by `/bq-business jobs` after every search.
 
 ---
 

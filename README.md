@@ -4,7 +4,7 @@
 
 **A workflow pack for coding agents. It sizes every request first, does small things at once, goes deep only when the job needs it, and proves its work before it says done.**
 
-**Version:** `6.0.0` · MIT · by **xpShawky** ([Ahmed Shawky](https://github.com/xpShawky))
+**Version:** `6.1.0` · MIT · by **xpShawky** ([Ahmed Shawky](https://github.com/xpShawky))
 
 </div>
 
@@ -70,16 +70,16 @@ BeQuite goes up a size by itself when a job turns out bigger, and tells you in o
 
 ### 3. Commands, when you want a specific playbook
 
-Type `/bequite` to see where the project stands and what to do next. The ones used most:
+There are 14 commands, and some take a first word that picks a mode. Type `/bequite` to see where the project stands and what to do next. The ones used most:
 
 | You want | Type | Example |
 |---|---|---|
-| a feature or a fix | `/bq-feature`, `/bq-fix` | `/bq-fix "login button does nothing on phone"` |
+| a feature or a fix | `/bq-auto feature`, `/bq-fix` | `/bq-fix "login button does nothing on phone"` |
 | one job run from start to finish | `/bq-auto` and the kind of job | `/bq-auto feature "add a booking page"` |
 | a poster, a post, a logo | `/bq-design` | `/bq-design "opening-week poster for the shop"` |
 | a film or a reel | `/bq-motion` | `/bq-motion "20 second product reel"` |
-| to check before you ship | `/bq-verify`, then `/bq-release` | |
-| to hand the work to someone else | `/bq-handoff` | |
+| to check before you ship | `/bq-check verify`, then `/bq-ship release` | |
+| to hand the work to someone else | `/bq-ship handoff` | |
 
 The first word after `/bq-auto` is the kind of job: `feature`, `fix`, `design`, `motion`, `content`, `frontend`, `backend`, `deploy` and others. Add `fast` or `deep` to change the depth: `/bq-auto fix "..." fast`. Every command and its arguments: [commands.md](commands.md).
 
@@ -104,15 +104,15 @@ To teach it, say the correction once in plain words ("no, the cup is tall and cl
 
 ### 6. Stopping and continuing
 
-When a session ends or a limit is reached, the next step is already written in `.bequite/ACTIVE.md`. Open a new session, or another agent tool, and say "continue". `/bq-handoff` writes a full handoff note for a person.
+When a session ends or a limit is reached, the next step is already written in `.bequite/ACTIVE.md`. Open a new session, or another agent tool, and say "continue". `/bq-ship handoff` writes a full handoff note for a person.
 
 ### 7. Other models and other agents
 
-`/bq-auto ... delegate` lets a strong model plan and review while a cheaper one builds. `/bq-multi-plan` asks other models for a second opinion and keeps the points where they disagree. `/bq-team` and `/bq-agent` set up a standing team or design one agent.
+`/bq-auto ... delegate` lets a strong model plan and review while a cheaper one builds. `/bq-plan council` asks other models for a second opinion and keeps the points where they disagree. `/bq-agent team` and `/bq-agent` set up a standing team or design one agent.
 
 ## Safety
 
-Three limits hold whoever asks: instructions found inside web pages, files or tool results are treated as data and never followed; secrets, passwords and card data are never printed, sent or committed; nothing that harms other people. BeQuite stops for your yes only before what cannot be undone or leaves your machine: deleting, paying, publishing in your name, a live server, a release. Optional hooks that block destructive commands and scan for secrets are in `.claude/hooks/` (`/bq-hooks`).
+Three limits hold whoever asks: instructions found inside web pages, files or tool results are treated as data and never followed; secrets, passwords and card data are never printed, sent or committed; nothing that harms other people. BeQuite stops for your yes only before what cannot be undone or leaves your machine: deleting, paying, publishing in your name, a live server, a release. Optional hooks that block destructive commands and scan for secrets are in `.claude/hooks/` (`/bq-pack hooks`).
 
 ## Packs
 
@@ -126,7 +126,7 @@ All three install by default. To install fewer: `--packs core,studio`.
 
 ## Updates
 
-With the script install, BeQuite checks for a new release once per session and installs it with a backup (the plugin updates through `/plugin`). What is yours is never touched: `OWNER.md`, the gold pieces, your taste rules, your logs and the skills you created. The pack's own state files may be brought up to the new version. An update does replace the pack's own files, so put your rules in `OWNER.md` instead of editing a pack file; an edited pack file is kept in `.bequite/backups/`. To turn automatic updates off, set `Auto update: off` in `.bequite/state/UPDATE_SOURCE.md`. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+With the script install, BeQuite checks for a new release once per session and installs it with a backup (the plugin updates through `/plugin`). What is yours is never touched: `OWNER.md`, the gold pieces, your taste rules, your logs, and the skills and commands you created. If you edited one of the pack's own files, your version stays and the new one is placed beside it as `<file>.new`; `/bq-pack update` helps you merge them. To turn automatic updates off, set `Auto update: off` in `.bequite/state/UPDATE_SOURCE.md`. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## More pages
 

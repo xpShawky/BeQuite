@@ -15,8 +15,8 @@
 |---|---|---|
 | **Complete** | Deep Mode, new builds, regulated | Full role/goal/constraints/sources/format · all relevant DNA + research cited · acceptance criteria embedded |
 | **Compact** | Token Saver Mode, follow-ups | Same 5 parts, minimum words · references cached artifacts by path instead of inlining · no restating known context |
-| **Neutral** | `/bq-multi-plan` external packets · Delegate task packs | **Zero bias from Claude's prior conclusions.** External models get the same raw briefing Claude got — never Claude's plan to critique. Delegate INSTRUCTIONS state verified constraints as constraints and opinions as `[Architect's preference]`, so the cheap model doesn't inherit unverified assumptions as facts |
-| **Strict** | source-fidelity work — `/bq-presentation strict=true`, Writing DNA academic mode, `/bq-spec` from user docs | Every claim traces to a source line · no additions beyond source · `UNVERIFIED:` forced-fork for anything unconfirmed · no invented citations, ever |
+| **Neutral** | `/bq-plan council` external packets · Delegate task packs | **Zero bias from Claude's prior conclusions.** External models get the same raw briefing Claude got — never Claude's plan to critique. Delegate INSTRUCTIONS state verified constraints as constraints and opinions as `[Architect's preference]`, so the cheap model doesn't inherit unverified assumptions as facts |
+| **Strict** | source-fidelity work — `/bq-design deck strict=true`, Writing DNA academic mode, `/bq-plan spec` from user docs | Every claim traces to a source line · no additions beyond source · `UNVERIFIED:` forced-fork for anything unconfirmed · no invented citations, ever |
 
 ## Mode → class mapping
 

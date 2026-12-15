@@ -33,21 +33,21 @@ Borrowed on purpose: Spec Kit's per-feature folder (`specs/NNN-feature/`), OpenS
 
 Work types: `feature` · `fix` · `motion` · `web` · `design` · `agent` · `research` · `course` · `presentation` · `release` · `other`. The type decides which extra gates apply (see `gates.md` in the template). Any work whose output a person will look at, read or watch (a `design`, `motion`, `web` or `presentation` work, and visible `feature` work) also gets the four creative gates set to pending.
 
-Creative work adds these files as its stages run: `references.md` (stage 1), `directions.md` (stage 2), `prompts.md` (generated images), `verdict.md` (the judge). `/bq-work close` writes `retro.md`.
+Creative work adds these files as its stages run: `references.md` (stage 1), `directions.md` (stage 2), `prompts.md` (generated images), `verdict.md` (the judge). `/bequite work close` writes `retro.md`.
 
 ## Rules
 
 1. **Resolve the work first.** Every action command reads `.bequite/ACTIVE.md` right after memory preflight (contract step 1).
    - The request belongs to the active work → write into that folder.
-   - No active work, or the request is clearly a different piece of work → create the next folder (`/bq-work new "<title>"` semantics), switch `ACTIVE.md`, and say so in one line.
+   - No active work, or the request is clearly a different piece of work → create the next folder (`/bequite work new "<title>"` semantics), switch `ACTIVE.md`, and say so in one line.
    - Unclear → ask one question, or in auto mode pick the likelier option and log the assumption in `brief.md`.
 2. **Ids are 4 digits, never reused:** next id = highest existing id across `work/` and `archive/` + 1. Slug = short kebab-case of the title.
 3. **Gates are per work.** Project gates (initialized, mode, discovery, doctor, design DNA, project audit, release) stay in `.bequite/state/WORKFLOW_GATES.md`. Everything from clarify to verify is in `work/<id>/gates.md`, so a second feature never inherits the first one's approvals.
 4. **Write back to the work.** Each command appends one entry to `work/<id>/log.md` (plus the project-wide `LAST_RUN.md` / `AGENT_LOG.md`). Evidence goes to `evidence.md`, never only to chat.
 5. **Shared research is reused, not copied.** Domain research that other work can reuse lives in `.bequite/research/<DOMAIN>_RESEARCH_REPORT.md`; `research.md` links to it and holds only the delta.
-6. **Converge before closing.** `/bq-verify` (and `/bq-work close`) compare `spec.md` acceptance criteria and `tasks.md` against `evidence.md`. Every criterion without evidence becomes a new task; the work cannot close until converge is clean.
+6. **Converge before closing.** `/bq-check verify` (and `/bequite work close`) compare `spec.md` acceptance criteria and `tasks.md` against `evidence.md`. Every criterion without evidence becomes a new task; the work cannot close until converge is clean.
 7. **Close = merge + archive.** On close, the spec deltas in `spec.md` merge into `.bequite/specs/<area>.md`, `README.md` gets the outcome, and the folder moves to `archive/<date>-<id>-<slug>/`. Archived work is read-only history.
-8. **Several open items are fine.** `ACTIVE.md` points at one; `/bq-work list` shows all open ones; `/bq-work switch <id>` changes focus.
+8. **Several open items are fine.** `ACTIVE.md` points at one; `/bequite work list` shows all open ones; `/bequite work switch <id>` changes focus.
 
 ## Old flat files (older projects)
 
@@ -66,6 +66,6 @@ Migration: when a command finds old flat files and no `work/` folder, it creates
 
 ## Spec Kit interop
 
-`/bq-spec export=speckit` writes the active work's spec to `specs/NNN-<slug>/spec.md` (Spec Kit layout) for teams that also use Spec Kit. BeQuite itself always reads `work/<id>/`.
+`/bq-plan spec export=speckit` writes the active work's spec to `specs/NNN-<slug>/spec.md` (Spec Kit layout) for teams that also use Spec Kit. BeQuite itself always reads `work/<id>/`.
 
 Who writes and reads each memory file, and when: `.claude/bequite/docs/architecture/MEMORY_MAP.md`.

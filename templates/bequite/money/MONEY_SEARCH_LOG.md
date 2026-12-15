@@ -1,6 +1,6 @@
 # Money Search Log
 
-Append-only chronicle of every `/bq-make-money` run. Newest at top.
+Append-only chronicle of every `/bq-business earn` run. Newest at top.
 
 ---
 

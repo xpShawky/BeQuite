@@ -102,15 +102,15 @@ The gate is a shared check referenced by — not duplicated into — these comma
 
 | Command | How the gate applies |
 |---|---|
-| `/bq-feature` | UI-typed features run the gate on every section of the new surface before "done" |
+| `/bq-auto feature` | UI-typed features run the gate on every section of the new surface before "done" |
 | `/bq-fix` | visual/cross-browser fixes re-run the gate on the touched page (a fix must not create new drift) |
 | `/bq-auto` | `uiux`/`frontend`/`live-edit`/`variants` intents: completion REQUIRES a passing Design Continuity Report + Visual QA report |
-| `/bq-uiux-variants` | each variant is continuity-checked; the winner gets a full-page pass after merge |
-| `/bq-live-edit` | after each section edit, re-check that section + its neighbors against the DNA |
-| `/bq-audit` | replaces "sample 3 screens" with a full section-by-section continuity sweep when a frontend exists |
-| `/bq-review` | adds a "design continuity" dimension to per-file review of UI diffs |
-| `/bq-red-team` | adds the attack angle "which section looks worse than the hero, and why?" |
-| `/bq-verify` | when a frontend exists, a passing Design Continuity Report + Visual QA report is part of the gate matrix |
+| `/bq-ui variants` | each variant is continuity-checked; the winner gets a full-page pass after merge |
+| `/bq-ui edit` | after each section edit, re-check that section + its neighbors against the DNA |
+| `/bq-check audit` | replaces "sample 3 screens" with a full section-by-section continuity sweep when a frontend exists |
+| `/bq-check review` | adds a "design continuity" dimension to per-file review of UI diffs |
+| `/bq-check red-team` | adds the attack angle "which section looks worse than the hero, and why?" |
+| `/bq-check verify` | when a frontend exists, a passing Design Continuity Report + Visual QA report is part of the gate matrix |
 
 ## 7. Effort awareness
 

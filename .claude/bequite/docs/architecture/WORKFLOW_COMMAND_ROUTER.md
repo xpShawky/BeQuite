@@ -20,7 +20,7 @@ Works in **all** contexts: manual + auto mode; deep / fast / token-saver / deleg
 
 ## 3. Output contract — Next Command Recommendations
 
-Every **non-trivial** command (trivial = `/bequite short`, `/bq-explain`, `/bq-help` reads) ends with this block (contract step 12):
+Every **non-trivial** command (trivial = `/bequite short`, `/bequite explain`, `/bequite help` reads) ends with this block (contract step 12):
 
 ```
 Next Command Recommendations:
@@ -48,22 +48,22 @@ Auto mode does **not** literally invoke slash commands — it runs the equivalen
 
 ```
 Internal workflow executed:
-- W0.3 /bq-discover
-- W1.2 /bq-research (3 dims, fast mode)
+- W0.3 /bequite discover
+- W1.2 /bq-plan research (3 dims, fast mode)
 - W1.4 /bq-plan
-- W2.2 /bq-implement (4 tasks)
-- W4.1 /bq-verify — PASS
+- W2.2 /bq-auto implement (4 tasks)
+- W4.1 /bq-check verify — PASS
 ```
 
 At the end, auto mode emits the same Next Command Recommendations block for whatever follows the run. Hard human gates (all 17) interrupt routing exactly as before — the router never bypasses a gate, it routes *around* nothing.
 
-## 5. `/bq-suggest` = the main navigation assistant
+## 5. `/bequite suggest` = the main navigation assistant
 
-`/bq-suggest "<situation>"` is the router's interactive front-end. It must output: next workflow command + relevant capability commands + selected skills (Skill Router) + confidence forecast + manual-vs-auto advice + any blocking gate. Worked journey routes (monetize-a-niche, create-a-course, website-style, API-integration) live in `COMMAND_ROUTER.md` §3.
+`/bequite suggest "<situation>"` is the router's interactive front-end. It must output: next workflow command + relevant capability commands + selected skills (Skill Router) + confidence forecast + manual-vs-auto advice + any blocking gate. Worked journey routes (monetize-a-niche, create-a-course, website-style, API-integration) live in `COMMAND_ROUTER.md` §3.
 
 ## 6. Logging + learning
 
-Non-trivial routing decisions append one line to `NEXT_COMMAND_LOG.md` (date · finished command · required-next · set · accepted?). `/bq-skill-audit` and `/bq-verify drift` read it to detect dead recommendations (always ignored → demote) and missing ones (users keep running X after Y → add to map).
+Non-trivial routing decisions append one line to `NEXT_COMMAND_LOG.md` (date · finished command · required-next · set · accepted?). `/bq-pack skills` and `/bq-check verify drift` read it to detect dead recommendations (always ignored → demote) and missing ones (users keep running X after Y → add to map).
 
 ## 7. Maintainer rule
 

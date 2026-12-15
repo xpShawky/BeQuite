@@ -19,7 +19,7 @@ A release is the moment a mistake stops being private. Pushed tags get pulled, p
 
 ## When to use
 
-- `/bq-release`, `/bq-changelog`, and `/bq-verify` when the next step is a release.
+- `/bq-ship release`, `/bq-ship changelog`, and `/bq-check verify` when the next step is a release.
 - Any "is this ready to ship?" question.
 
 Not for: deploy mechanics and production config (`bequite-devops-cloud`), the security sweep itself (`bequite-security-reviewer`; this skill reads its findings).

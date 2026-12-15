@@ -1,6 +1,6 @@
 # Trust Checks
 
-Per-platform trust verification. Updated by `/bq-make-money` and `/bq-job-finder`. Read on repeat runs to track changes.
+Per-platform trust verification. Updated by `/bq-business earn` and `/bq-business jobs`. Read on repeat runs to track changes.
 
 ---
 
@@ -41,4 +41,4 @@ Per-platform trust verification. Updated by `/bq-make-money` and `/bq-job-finder
   - <date> — <change in trust status with reason>
 -->
 
-(no platforms checked yet — populated by first `/bq-make-money` or `/bq-job-finder` run)
+(no platforms checked yet — populated by first `/bq-business earn` or `/bq-business jobs` run)

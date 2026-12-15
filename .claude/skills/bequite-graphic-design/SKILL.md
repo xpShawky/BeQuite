@@ -39,7 +39,7 @@ Each step names the engine stage and the file to open.
 5. **Stage 4, build by route.** Generated plates follow the image-direction skill (`bequite-image-direction`); this skill never generates a mark, exact text or facts. Finish every plate or photo with `references/production.md`: the ordered integration steps, layers, grain, export.
 6. **Stage 5, look.** Render at real size, at feed size and on a phone. Run the floors in `references/checks.md` and the tell sweep in `references/failure-modes.md`, counted per piece. A mark runs the four tests in `references/marks.md`, section 4.
 7. **Stage 6, judge.** Hand the judge `references/failure-modes.md`, `references/checks.md` and `references/ladder.md` with the piece and the five references.
-8. **Stages 7 and 8.** Show the owner the raw board early and the finished piece beside its references in context (wall, feed grid, phone, app icon). The owner's corrections become rules through `/bq-taste review`.
+8. **Stages 7 and 8.** Show the owner the raw board early and the finished piece beside its references in context (wall, feed grid, phone, app icon). The owner's corrections become rules through `/bq-pack taste review`.
 
 ## Route by job family
 

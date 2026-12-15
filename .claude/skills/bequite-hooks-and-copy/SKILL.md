@@ -63,7 +63,7 @@ Each step names the engine stage and the file to open.
 6. **Stage 4, lines.** For the hero and every turn line, write at least five options and drop the first two. Shape them with `references/copy-by-product-type.md`. Write each language from the concept, never one from the other.
 7. **Stage 5, look.** Put the words on the real page or piece at desktop and phone width. Run `references/checks.md` and the tell sweep in `references/failure-modes.md`, counted per page. Arabic gets the back-translation and a native read-aloud.
 8. **Stage 6, judge.** Hand the `bq-judge` subagent the page, the five references, `references/failure-modes.md`, `references/checks.md` and `references/ladder.md`; add a side-by-side table (ours beside the references, line by line) and a blind pick (`bequite-writing-dna/references/blind-pick.md`). Tick `JUDGE_DONE`.
-9. **Stages 7 and 8.** The owner's verdict ticks `HUMAN_TEST_PASSED`; a "no" becomes a rule through `/bq-taste review`, with the job type it holds for.
+9. **Stages 7 and 8.** The owner's verdict ticks `HUMAN_TEST_PASSED`; a "no" becomes a rule through `/bq-pack taste review`, with the job type it holds for.
 
 ## Procedure: social hook, title, caption
 

@@ -20,8 +20,8 @@ Architecture mistakes are the expensive kind: they are made early, from memory, 
 ## When to use
 
 - `/bq-plan`: stack, scale tier, architecture sketch, file plan, phase plan with acceptance evidence.
-- `/bq-research` and `/bq-scope`: what fits this scale; what is out.
-- `/bq-uiux-variants` or a feature that needs a structural change (a router, a queue, a new service): write a decision, do not install.
+- `/bq-plan research` and `/bq-plan scope`: what fits this scale; what is out.
+- `/bq-ui variants` or a feature that needs a structural change (a router, a queue, a new service): write a decision, do not install.
 
 Not for: the inside of one layer (`bequite-backend-architect`, `bequite-database-architect`, `bequite-devops-cloud`), UI design.
 
@@ -51,7 +51,7 @@ vite          8.3.8    2026-11-11
 astro 7.4.13 · @sveltejs/kit 3.4.0 · hono 4.13.19 · drizzle-orm 0.45.4 · PostgreSQL 19 (docs, released 2026-11-19)
 ```
 
-Two of the table's version claims were wrong within months. Decision recorded for this skill: **no defaults table**; every plan runs step 5 on the day and writes the versions it saw into the plan. Confirmation (proposed to the skill-auditor owner, not built yet): `/bq-skill-audit` flags any version number in a skill older than its `last_verified` window.
+Two of the table's version claims were wrong within months. Decision recorded for this skill: **no defaults table**; every plan runs step 5 on the day and writes the versions it saw into the plan. Confirmation (proposed to the skill-auditor owner, not built yet): `/bq-pack skills` flags any version number in a skill older than its `last_verified` window.
 
 ## Quality gate
 

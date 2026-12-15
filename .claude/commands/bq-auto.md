@@ -12,6 +12,15 @@ description: Scoped autonomous runner. Parses the intent (new, existing, feature
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
+## Modes with their own playbook
+
+When the first word he typed after the command is in this table, open that playbook (in a plugin install the path starts at `${CLAUDE_PLUGIN_ROOT}/`) and follow it in place of the steps below; the words after it are its arguments (`$ARGUMENTS` in the playbook). Read the modes and options first (`fast`, `deep`, `token-saver`, `delegate`, `key=value`, as in Syntax): they apply to the playbook too.
+
+| First word | For | Playbook |
+|---|---|---|
+| `feature` | add one feature, end to end | `.claude/bequite/playbooks/feature.md` |
+| `implement` | build the approved tasks of a planned work, one at a time | `.claude/bequite/playbooks/implement.md` |
+
 `/bq-auto` runs the stages of `.claude/bequite/docs/architecture/PIPELINE.md` (up to date, orient, references, research, options board, plan, approval, build, guard, verify, write back) for one intent, with minimum interruption and maximum discipline. It does not stop to ask "should I continue?", "do you approve?" or "want tests?": if the work is safe and scoped, it goes on until verified, tested and logged. Strategy and the full rules: `.claude/bequite/docs/architecture/AUTO_MODE_STRATEGY.md`, `.bequite/state/AUTO_MODE_RULES.md`.
 
 ## Syntax
@@ -29,20 +38,20 @@ Intent: one keyword below, or inferred from the task (ambiguous: one question, t
 |---|---|---|
 | `new` | the full lifecycle P0-P5 | project-architect + discovery's specialists |
 | `existing` | P0 audit: init, discover, doctor, audit, report | researcher, security-reviewer, frontend-quality |
-| `feature` | add-feature cycle | `/bq-feature` (feature-type router) |
+| `feature` | add-feature cycle | `/bq-auto feature` (feature-type router) |
 | `fix` | fix cycle | `/bq-fix` (fix-type router) + problem-solver |
-| `uiux` / `frontend` | UI work only (`variants=N` routes to `/bq-uiux-variants`) | frontend-design-system and its members |
+| `uiux` / `frontend` | UI work only (`variants=N` routes to `/bq-ui variants`) | frontend-design-system and its members |
 | `backend` / `database` / `security` / `testing` / `devops` | that domain only, scoped audit + fix + verify | the domain's specialist |
 | `scraping` / `automation` | blueprint first (`/bq-knowledge automation`), then build | automation (+ backend-architect) |
 | `deploy` | verify, plan the deploy, stop at every production touch | devops-cloud, release-gate |
-| `live-edit` / `variants` | `/bq-live-edit` / `/bq-uiux-variants` | live-edit / ux-ui-designer |
+| `live-edit` / `variants` | `/bq-ui edit` / `/bq-ui variants` | live-edit / ux-ui-designer |
 | `release` | verify, changelog, print the release commands, stop for the user's push and tag | release-gate |
 | `motion` | `/bq-motion`: M0 brief and M1 references, then stops at the plan (script, style, render plan) unless the owner gave them or said to go straight through | motion-director, kinetic-type, sound-voice, render-pipeline |
 | `content` | `/bq-content`: radar to a packaged draft; stops at the approval per post | trend-radar, format-dna, hooks-and-copy, publish-prep |
 | `design` | `/bq-design`: a poster, cover, social graphic, ad, key visual, mark or illustration set; sized by `bequite-human-taste`; only the deep loop stops at `DIRECTION_SELECTED` | human-taste, graphic-design, image-direction, localization-rtl |
 | `copy` | page and product copy (hero, headings, items, buttons, words on an image) sized by `bequite-human-taste`; only the deep loop stops at `DIRECTION_SELECTED` | hooks-and-copy, human-taste, localization-rtl |
 | `agent` | `/bq-agent design`: study the domain, the spec, a pilot; stops at the spec's approval | agent-builder, researcher, delegation |
-| `remote` | `/bq-remote`: status, logs and diff run; every change on a server stops for a yes | devops-cloud |
+| `remote` | `/bq-ship remote`: status, logs and diff run; every change on a server stops for a yes | devops-cloud |
 
 Creative work (motion, content, design, copy, variants, presentations, brand work) is sized like any other work (`bequite-human-taste`): quick when the owner gave the idea, the words or a reference (follow it and build); standard for a new piece (build the whole piece in the strongest direction and show it; built variants when he asks for options); deep on his word (the full loop, which stops at `DIRECTION_SELECTED`). Paid credit, a final render and anything published wait for a yes at every size.
 
@@ -54,7 +63,7 @@ Destructive deletion · migrations on shared or production databases · producti
 
 ## Steps
 
-1. **Parse** the intent, modes, options and task. Size the task. Deep work names the work: the active work or a new one (`/bq-work new`); quick and standard work need no work folder.
+1. **Parse** the intent, modes, options and task. Size the task. Deep work names the work: the active work or a new one (`/bequite work new`); quick and standard work need no work folder.
 2. **Run the pipeline stages for the scope** (`PIPELINE.md`, "How the entry points preset the stages"). Set `.bequite/state/CURRENT_MODE.md` and `CURRENT_PHASE.md` as phases complete.
 3. **Between stages:** success and no gate: continue. A hard gate: pause with the resume hint below. A recoverable failure (a red test): one `/bq-fix` attempt, then retry. Three failures in a row: pause.
 4. **Verify before claiming done:** every gate the intent needs is set; the tests for the changed surface pass; frontend work covers every in-scope section and the phone layout (not only a hero) with a passing continuity and visual QA report; creative work passed the human test; no banned words.
@@ -64,12 +73,12 @@ Destructive deletion · migrations on shared or production databases · producti
 
 | Phase | Walk | Done when |
 |---|---|---|
-| P0 Setup | `/bq-init` → `/bq-mode` (user picks) → `/bq-discover` → `/bq-doctor` (new project in an empty folder skips discover) | `BEQUITE_INITIALIZED`, `MODE_SELECTED`, `DISCOVERY_COMPLETE` (or n/a), `DOCTOR_COMPLETE` |
-| P1 Framing | `/bq-clarify` (answers) → `/bq-research` → `/bq-scope` (approve) → optional `/bq-multi-plan` → `/bq-plan` (approve) | `CLARIFY_ANSWERED`, `RESEARCH_COMPLETE`, `SCOPE_LOCKED`, `PLAN_APPROVED` |
-| P2 Build | new project: `/bq-assign` → `/bq-implement` loop · feature: `/bq-feature` · fix: `/bq-fix` | `TASKS_ASSIGNED` + `IMPLEMENTATION_DONE`, or the feature/fix gates |
-| P3 Quality | `/bq-test` → `/bq-audit` (when asked or for audits) → `/bq-review` → optional `/bq-red-team` | `TESTS_PASS`, `REVIEW_APPROVED` (+ `RED_TEAM_RESOLVED`) |
-| P4 Release | `/bq-verify` (fail: back to P2/P3) → `/bq-changelog` → `/bq-release` (the user pushes and tags) | `VERIFY_PASSED`, `CONVERGED`, `CHANGELOG_UPDATED`, `RELEASE_PREPPED` |
-| P5 Memory | `/bq-memory snapshot` → optional `/bq-handoff` → `/bq-work close` | `MEMORY_SNAPSHOT` (+ `HANDOFF_GENERATED`); work archived |
+| P0 Setup | `/bequite init` → `/bequite mode` (user picks) → `/bequite discover` → `/bequite doctor` (new project in an empty folder skips discover) | `BEQUITE_INITIALIZED`, `MODE_SELECTED`, `DISCOVERY_COMPLETE` (or n/a), `DOCTOR_COMPLETE` |
+| P1 Framing | `/bq-plan clarify` (answers) → `/bq-plan research` → `/bq-plan scope` (approve) → optional `/bq-plan council` → `/bq-plan` (approve) | `CLARIFY_ANSWERED`, `RESEARCH_COMPLETE`, `SCOPE_LOCKED`, `PLAN_APPROVED` |
+| P2 Build | new project: `/bq-plan tasks` → `/bq-auto implement` loop · feature: `/bq-auto feature` · fix: `/bq-fix` | `TASKS_ASSIGNED` + `IMPLEMENTATION_DONE`, or the feature/fix gates |
+| P3 Quality | `/bq-check test` → `/bq-check audit` (when asked or for audits) → `/bq-check review` → optional `/bq-check red-team` | `TESTS_PASS`, `REVIEW_APPROVED` (+ `RED_TEAM_RESOLVED`) |
+| P4 Release | `/bq-check verify` (fail: back to P2/P3) → `/bq-ship changelog` → `/bq-ship release` (the user pushes and tags) | `VERIFY_PASSED`, `CONVERGED`, `CHANGELOG_UPDATED`, `RELEASE_PREPPED` |
+| P5 Memory | `/bequite memory snapshot` → optional `/bq-ship handoff` → `/bequite work close` | `MEMORY_SNAPSHOT` (+ `HANDOFF_GENERATED`); work archived |
 
 After each phase: set the next phase, print what ran, the gates set and the next phase; a phase with a missing gate stops and names it.
 

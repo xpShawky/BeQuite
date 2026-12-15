@@ -4,7 +4,24 @@ description: BeQuite root menu — shows project state, current mode, current ph
 
 # /bequite: where the project stands and what to run next
 
-Read-only. It reads state, shows the menu and recommends; it edits nothing, writes no code and decides nothing for the user. Routing knowledge: `bequite-orchestrator`.
+With no argument it is read-only: it reads state, shows the menu and recommends. Routing knowledge: `bequite-orchestrator`.
+
+## Modes with their own playbook
+
+When the first word he typed after the command is in this table, open that playbook (in a plugin install the path starts at `${CLAUDE_PLUGIN_ROOT}/`) and follow it in place of the steps below; the words after it are its arguments (`$ARGUMENTS` in the playbook).
+
+| First word | For | Playbook |
+|---|---|---|
+| `init` | create the `.bequite/` memory in this project | `.claude/bequite/playbooks/init.md` |
+| `discover` | look through the repo before planning | `.claude/bequite/playbooks/discover.md` |
+| `doctor` | can this machine build and run it, and which tools it has | `.claude/bequite/playbooks/doctor.md` |
+| `mode` | say what kind of work this is (new project, audit, feature, fix, research, release) | `.claude/bequite/playbooks/mode.md` |
+| `work` | work folders: `new`, `list`, `switch`, `status`, `close` | `.claude/bequite/playbooks/work.md` |
+| `memory` | inspect or snapshot the memory | `.claude/bequite/playbooks/memory.md` |
+| `recover` | pick the work up after a break | `.claude/bequite/playbooks/recover.md` |
+| `suggest` | which route fits a goal | `.claude/bequite/playbooks/suggest.md` |
+| `help` | the full reference, or one command explained | `.claude/bequite/playbooks/help.md` |
+| `explain` | a file, a decision or a term in plain words | `.claude/bequite/playbooks/explain.md` |
 
 ## Step 0: up to date
 
@@ -38,21 +55,17 @@ Recommended next
   2. /<command>   <why>
   3. /<command>   <why>
 
-Commands (56; IDs in .bequite/commands/COMMAND_ID_MAP.md, details in /bq-help)
-  Setup      /bequite /bq-init /bq-discover /bq-doctor /bq-mode /bq-work
-  Framing    /bq-clarify /bq-research /bq-scope /bq-spec /bq-plan /bq-multi-plan
-  Build      /bq-assign /bq-implement /bq-feature /bq-fix /bq-uiux-variants /bq-live-edit
-  Quality    /bq-test /bq-audit /bq-review /bq-red-team
-  Release    /bq-verify /bq-changelog /bq-release
-  Memory     /bq-memory /bq-recover /bq-handoff
-  Navigate   /bq-help /bq-explain /bq-suggest
-  Run it all /bq-auto <intent> "<task>"   (modes: fast, deep, token-saver, delegate)
-  Core tools /bq-knowledge /bq-writing-dna /bq-team /bq-operator /bq-agent /bq-remote
-  Studio     /bq-motion /bq-design /bq-presentation /bq-content /bq-watch /bq-dna
-  Business   /bq-offer /bq-make-money /bq-job-finder /bq-start /bq-productize
-  Maintain   /bq-update /bq-skill-audit /bq-hooks /bq-budget /bq-taste /bq-forge /bq-eval
+Commands (14; the modes of each: /bequite help)
+  Do it       /bq-auto "<task>"   /bq-fix "<symptom>"   /bq-ui edit|variants
+  Think       /bq-plan research|scope|spec|tasks|council
+  Check, ship /bq-check verify|test|review|audit|red-team   /bq-ship release|changelog|handoff|remote
+  Create      /bq-design (deck)   /bq-motion   /bq-content (dna, voice)
+  Learn       /bq-knowledge (watch)
+  Agents      /bq-agent design|team|operator
+  Business    /bq-business offer|start|earn|jobs|productize
+  This pack   /bequite init|doctor|work|memory|recover   /bq-pack update|hooks|taste|skills
 
-Describe the goal and BeQuite picks the skills. Not sure where to start: /bq-suggest "<what you want>".
+Describe the goal and BeQuite picks the skills. Not sure where to start: /bequite suggest "<what you want>".
 ```
 
 Show only the packs that are installed; a pack that is missing gets one line saying how to add it.
@@ -63,16 +76,16 @@ Never recommend a command whose required gate is open; recommend the command tha
 
 | State | Recommend |
 |---|---|
-| No `.bequite/`, or state files missing | `/bq-init`, then `/bq-mode`, then `/bq-auto phase=P0` |
-| Mode not selected | `/bq-mode`, `/bq-help` |
-| P0 open | the next pending of `/bq-discover`, `/bq-doctor`; or `/bq-auto phase=P0` |
-| P1 open | the next pending of `/bq-clarify`, `/bq-research`, `/bq-scope`, `/bq-plan`; `/bq-auto phase=P1`; `/bq-multi-plan` when research left a tie |
-| P2 open | `/bq-implement` (new project), `/bq-feature` (add feature) or `/bq-fix` (fix); `/bq-test` after each task; `/bq-auto phase=P2` |
-| P3 open | `/bq-test` if not green, `/bq-review`, `/bq-auto phase=P3` |
-| P4 open | `/bq-verify`, `/bq-changelog`, `/bq-release` |
-| P5 open | `/bq-memory snapshot`, `/bq-handoff` when someone else takes over, `/bq-work close` |
-| Back after a break | `/bq-recover` first |
-| Corrupted or contradictory state | `/bq-recover` |
+| No `.bequite/`, or state files missing | `/bequite init`, then `/bequite mode`, then `/bq-auto phase=P0` |
+| Mode not selected | `/bequite mode`, `/bequite help` |
+| P0 open | the next pending of `/bequite discover`, `/bequite doctor`; or `/bq-auto phase=P0` |
+| P1 open | the next pending of `/bq-plan clarify`, `/bq-plan research`, `/bq-plan scope`, `/bq-plan`; `/bq-auto phase=P1`; `/bq-plan council` when research left a tie |
+| P2 open | `/bq-auto implement` (new project), `/bq-auto feature` (add feature) or `/bq-fix` (fix); `/bq-check test` after each task; `/bq-auto phase=P2` |
+| P3 open | `/bq-check test` if not green, `/bq-check review`, `/bq-auto phase=P3` |
+| P4 open | `/bq-check verify`, `/bq-ship changelog`, `/bq-ship release` |
+| P5 open | `/bequite memory snapshot`, `/bq-ship handoff` when someone else takes over, `/bequite work close` |
+| Back after a break | `/bequite recover` first |
+| Corrupted or contradictory state | `/bequite recover` |
 
 If `LAST_RUN.md` shows a command that was refused for an open gate, say so above the recommendations: which command, which gate, and what closes it.
 
@@ -83,7 +96,7 @@ Same reads, same logic, exactly one line and nothing else:
 ```
 P2 build · work 0007 launch-film (motion) · last: /bq-motion M5 done · next: /bq-motion M6
 blocked: PLAN_APPROVED pending (work 0007) · run /bq-plan
-BeQuite not initialized · run /bq-init
+BeQuite not initialized · run /bequite init
 ```
 
 ## Quality gate

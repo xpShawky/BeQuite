@@ -21,9 +21,9 @@ Most breaches use forgotten basics: an unchecked route, a secret in a log, a dep
 ## When to use
 
 - `/bq-plan`: write the security section (threat model, OWASP map, secrets per environment).
-- `/bq-feature`, `/bq-fix`, `/bq-review`: any diff touching auth, input, uploads, SQL, HTML output, dependencies, CI files, prompts, tools, hooks or `.mcp.json`.
-- `/bq-audit` and `/bq-red-team`: the full sweep.
-- Before `/bq-release`: the release gate asks for this skill's findings file.
+- `/bq-auto feature`, `/bq-fix`, `/bq-check review`: any diff touching auth, input, uploads, SQL, HTML output, dependencies, CI files, prompts, tools, hooks or `.mcp.json`.
+- `/bq-check audit` and `/bq-check red-team`: the full sweep.
+- Before `/bq-ship release`: the release gate asks for this skill's findings file.
 
 Not for: penetration testing, compliance certification, incident forensics. Say so and recommend a human specialist.
 

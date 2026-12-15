@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog v1.1](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/). The history before the v5 relaunch is in [docs/history/CHANGELOG-before-v5.md](docs/history/CHANGELOG-before-v5.md).
 
+## [6.1.0] - 2026-12-15
+
+An update never overwrites what you changed, and 56 commands became 14.
+
+### Added
+- **Your edits survive updates.** The installers record the hash of every file they write (`.bequite/state/INSTALL_MANIFEST.txt`). On an update a file you did not touch is replaced; a file you changed stays, and the new version is written beside it as `<file>.new`; a file the pack no longer ships is moved to `.bequite/backups/`, or kept if you changed it. The same rule holds for the BeQuite section of `CLAUDE.md` and `AGENTS.md`, the copies in `.agents/skills/` and the reference files in `.bequite/` (an untouched one now follows the pack, which it never did before). Both installers follow the same rules (`.claude/bequite/bin/bq-place.sh`, and the PowerShell functions). Installs from 5.0.0 to 6.0.0, which have no record, are recognised from the published hashes (`.claude/bequite/baseline.txt`).
+- `/bq-pack update merge` walks through the `.new` files.
+- `scripts/test_keep.sh`: one test matrix run through both installers, in CI on Linux and Windows.
+- Self-checks: at most 15 commands, every mode has its playbook, and an installer that deletes a project folder fails.
+
+### Changed
+- **14 commands:** `/bequite`, `/bq-auto`, `/bq-fix`, `/bq-plan`, `/bq-check`, `/bq-ship`, `/bq-ui`, `/bq-design`, `/bq-motion`, `/bq-content`, `/bq-knowledge`, `/bq-agent`, `/bq-business`, `/bq-pack`. The other 47 are modes of these; each keeps its full text as a playbook in `.claude/bequite/playbooks/`. `commands.md` is rewritten around them and ends with the old-to-new table.
+- Other agents get one pointer skill per command, so 14 in place of 56.
+- An automatic update no longer runs the delegate-skills step; only an install by hand does.
+
+### Fixed
+- An update deleted files you had put inside a shipped skill folder or inside `.claude/bequite/`. It no longer deletes anything in the project.
+- A re-install with `--force` made no backup of the files it replaced. It no longer replaces a file you changed.
+
 ## [6.0.0] - 2026-12-15
 
 The pack sizes every request first. Small work is done at once, new or risky work still gets the full process, and what the owner says in the conversation outranks anything written in the pack. A second model (GPT-6.3 Astra, through the Codex CLI) reviewed the pack and its points are folded in.

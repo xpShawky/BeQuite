@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# BeQuite hook - UserPromptSubmit - log the user's corrections to .bequite/state/TASTE_INBOX.md for /bq-taste.
+# BeQuite hook - UserPromptSubmit - log the user's corrections to .bequite/state/TASTE_INBOX.md for /bq-pack taste.
 # A correction is a prompt that starts with no / not like that / wrong / don't / لا / لأ / مش كده / غلط.
 # Never blocks and adds no context: it only appends one row. Fails soft on anything unexpected.
-# Plugin installs run it from ${CLAUDE_PLUGIN_ROOT}; script installs enable it through /bq-hooks.
+# Plugin installs run it from ${CLAUDE_PLUGIN_ROOT}; script installs enable it through /bq-pack hooks.
 set -u
 INPUT=""; [ -t 0 ] || INPUT="$(cat 2>/dev/null || true)"   # run by hand in a terminal: no input
 PROJECT="${CLAUDE_PROJECT_DIR:-$(pwd)}"
@@ -21,7 +21,7 @@ if [ ! -f "$INBOX" ]; then
   {
     echo "# Taste inbox"
     echo
-    echo "Corrections waiting for \`/bq-taste review\` (appended by the UserPromptSubmit hook)."
+    echo "Corrections waiting for \`/bq-pack taste review\` (appended by the UserPromptSubmit hook)."
     echo
     echo "| # | Date | Work | The user's words | What it corrected | Status |"
     echo "|---|---|---|---|---|---|"

@@ -1,6 +1,6 @@
 ---
 name: bequite-presentation-builder
-description: Use for any slides, deck, lecture, keynote, pitch, PowerPoint or HTML presentation, or turning a PDF, Word file, transcript or topic into slides (/bq-presentation, /bq-auto presentation). Picks the format by audience and what must stay editable, starts from studied reference decks or the brand's own material, plans motion that earns its place, and runs the owner's presentation tell list before delivery so the deck does not look machine-made.
+description: Use for any slides, deck, lecture, keynote, pitch, PowerPoint or HTML presentation, or turning a PDF, Word file, transcript or topic into slides (/bq-design deck, /bq-auto presentation). Picks the format by audience and what must stay editable, starts from studied reference decks or the brand's own material, plans motion that earns its place, and runs the owner's presentation tell list before delivery so the deck does not look machine-made.
 last_verified: 2026-11-21
 sources:
   - https://support.microsoft.com/en-us/office/use-the-morph-transition-in-powerpoint-8dd1c7b2-b935-44f5-a74c-741d8d9244ea
@@ -15,11 +15,11 @@ sources:
 
 # bequite-presentation-builder
 
-A deck should look like a designer made it for this talk. That starts from real decks studied and measured, and ends with a check against the tells that give generated decks away. The 14-step run lives in `.claude/commands/bq-presentation.md`; this skill holds the decisions.
+A deck should look like a designer made it for this talk. That starts from real decks studied and measured, and ends with a check against the tells that give generated decks away. The 14-step run lives in `.claude/bequite/playbooks/deck.md`; this skill holds the decisions.
 
 ## When to use
 
-- `/bq-presentation`, `/bq-auto presentation`, and any request for slides.
+- `/bq-design deck`, `/bq-auto presentation`, and any request for slides.
 
 Not for: a document or a web page (other skills); a video (`/bq-motion`).
 

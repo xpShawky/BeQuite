@@ -4,6 +4,15 @@ One section per version, newest first. The updater shows the section for the ver
 
 Each section has two parts, and the notice reads them by name: `Summary:` (one paragraph, ten seconds to read) and `What to do:` (three lines).
 
+## v6.1.0
+
+Summary: Your changes to BeQuite's own files now survive every update: your version stays and the new one is placed beside it as <file>.new. And there are 14 commands in place of 56; the others are modes, with nothing removed (bq-verify is now /bq-check verify, bq-feature is /bq-auto feature). The full old-to-new table is at the end of commands.md, and plain words still work without any command.
+
+What to do:
+- Nothing is required. Keep using /bq-auto, /bq-fix, /bq-plan, /bq-design, /bq-motion and /bequite as before.
+- Look for old names in your own scripts or notes; commands.md maps each one.
+- If the update line says it kept files you changed, run /bq-pack update merge when you have a minute.
+
 ## v6.0.0
 
 Summary: BeQuite now sizes every request first. A small edit is done and checked at once; a feature gets a short plan and a real check; the full process is for new or risky work, or when you say deep. It works on plain requests, with no command typed. What you say in the conversation outranks the pack: it follows the direction you gave, builds the whole piece, and checks the result against each thing you asked for. Your own rules go in .bequite/OWNER.md and approved pieces in .bequite/gold/; no update touches either.
@@ -15,18 +24,18 @@ What to do:
 
 ## v5.5.1
 
-Summary: The installer now adds Ahmed Nagdy's delegate skills by default (skip with --no-delegate). Visible work now goes through directions you pick, an independent judge and a level ladder, so nothing generic is called finished. More than one agent follows one set of rules, the orchestra. New commands make stills (/bq-design), design agents (/bq-agent) and work on remote servers (/bq-remote). The pack can be mirrored to other agents such as Codex and Cursor.
+Summary: The installer now adds Ahmed Nagdy's delegate skills by default (skip with --no-delegate). Visible work now goes through directions you pick, an independent judge and a level ladder, so nothing generic is called finished. More than one agent follows one set of rules, the orchestra. New commands make stills (/bq-design), design agents (/bq-agent) and work on remote servers (/bq-ship remote). The pack can be mirrored to other agents such as Codex and Cursor.
 
 What to do:
 - Open creative work now has two new gates, DIRECTION_SELECTED and JUDGE_DONE, set to pending; its log says so.
-- Run /bequite to see the state, then /bq-help for the new commands.
+- Run /bequite to see the state, then /bequite help for the new commands.
 - To use BeQuite in other agents too, re-run the installer with --agents (BEQUITE_AGENTS on Windows).
 
 ## v5.5.0
 
-Summary: Visible work now goes through directions you pick, an independent judge and a level ladder, so nothing generic is called finished. More than one agent follows one set of rules, the orchestra. New commands make stills (/bq-design), design agents (/bq-agent) and work on remote servers (/bq-remote). The pack can be mirrored to other agents such as Codex and Cursor.
+Summary: Visible work now goes through directions you pick, an independent judge and a level ladder, so nothing generic is called finished. More than one agent follows one set of rules, the orchestra. New commands make stills (/bq-design), design agents (/bq-agent) and work on remote servers (/bq-ship remote). The pack can be mirrored to other agents such as Codex and Cursor.
 
 What to do:
 - Open creative work now has two new gates, DIRECTION_SELECTED and JUDGE_DONE, set to pending; its log says so.
-- Run /bequite to see the state, then /bq-help for the new commands.
+- Run /bequite to see the state, then /bequite help for the new commands.
 - To use BeQuite in other agents too, re-run the installer with --agents (BEQUITE_AGENTS on Windows).

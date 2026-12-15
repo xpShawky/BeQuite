@@ -2,7 +2,7 @@
 
 **When confused, conflicted, or a capability is missing: come here first.** A compact index of one-liners and pointers; details live in the files named. Model doc: `.claude/bequite/docs/architecture/BEQUITE_ORCHESTRATION_MODEL.md`. Used by: bequite, suggest, discover, plan, auto, implement, review, verify, skill-audit (and both routers on a conflict).
 
-## 1-5. Commands (56 in three packs; full map: `.bequite/commands/COMMAND_ID_MAP.md`)
+## 1-5. Commands (14 in three packs; the rest are modes with a playbook; full map: `.bequite/commands/COMMAND_ID_MAP.md`)
 
 - **W0 setup:** bequite (update check + menu) · init · discover · doctor · mode · new · existing · work
 - **W1 framing:** clarify · research · scope (+from-interview, intake) · plan (+from-issues, delegate) · spec · multi-plan (the council through a lane, or paste)
@@ -47,10 +47,10 @@ No fitting command/skill ⇒ emit `Missing Capability Detected:` block (needed �
 Contract step 12 (`COMMAND_EXECUTION_CONTRACT.md`); IDs are the shared vocabulary; capability suggestions only on task signals; gates never bypassed, blocked items appear under do-not-run-yet with the gate named.
 
 ## 16. Work folders + motion
-Every piece of work lives in `.bequite/work/NNNN-slug/` (brief · research · spec · plan · tasks · gates · evidence · review · verify · log); `ACTIVE.md` points at it; gates are per work; `/bq-work close` converges, merges spec deltas into `.bequite/specs/` and archives. Spec: `.claude/bequite/docs/architecture/WORK_FOLDERS.md`. Stills (posters, covers, social graphics, ads, key visuals, marks) route to C25 `/bq-design`. Video/film requests route to C18 `/bq-motion` (skills motion-director + kinetic-type + sound-voice + render-pipeline); website motion routes to frontend-design-system `web-motion.md` (PERF_BUDGET_PASS). Creative work is plan-first even in auto mode.
+Every piece of work lives in `.bequite/work/NNNN-slug/` (brief · research · spec · plan · tasks · gates · evidence · review · verify · log); `ACTIVE.md` points at it; gates are per work; `/bequite work close` converges, merges spec deltas into `.bequite/specs/` and archives. Spec: `.claude/bequite/docs/architecture/WORK_FOLDERS.md`. Stills (posters, covers, social graphics, ads, key visuals, marks) route to C25 `/bq-design`. Video/film requests route to C18 `/bq-motion` (skills motion-director + kinetic-type + sound-voice + render-pipeline); website motion routes to frontend-design-system `web-motion.md` (PERF_BUDGET_PASS). Creative work is plan-first even in auto mode.
 
 ## 15. Skills-first + execution profile + post-phase verify
-In deep work a command announces its `Skill Selection:` block before acting; quick and standard work load skills silently. `/bq-plan` records skills per phase; `/bq-assign` records per task + an Execution Profile (recommended model+tier · effort · confidence — `.claude/bequite/docs/architecture/TASK_EXECUTION_PROFILE.md`). `/bq-discover`+`/bq-research` may recommend a VERIFIED external skill on a real gap (user-approved install only). After each phase/task: select verification skills + run tests/verify with evidence before advancing (failure → `/bq-fix`). BeQuite recommends models, never switches them.
+In deep work a command announces its `Skill Selection:` block before acting; quick and standard work load skills silently. `/bq-plan` records skills per phase; `/bq-plan tasks` records per task + an Execution Profile (recommended model+tier · effort · confidence — `.claude/bequite/docs/architecture/TASK_EXECUTION_PROFILE.md`). `/bequite discover`+`/bq-plan research` may recommend a VERIFIED external skill on a real gap (user-approved install only). After each phase/task: select verification skills + run tests/verify with evidence before advancing (failure → `/bq-fix`). BeQuite recommends models, never switches them.
 
-**Maintainer rule:** command/skill/rule changes update this map in the same commit (drift-checked by `/bq-verify drift` + skill-audit).
+**Maintainer rule:** command/skill/rule changes update this map in the same commit (drift-checked by `/bq-check verify drift` + skill-audit).
 

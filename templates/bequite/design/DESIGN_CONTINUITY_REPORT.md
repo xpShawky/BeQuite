@@ -14,7 +14,7 @@ Written by the Design Continuity Gate (owner skill: `bequite-frontend-design-sys
 
 - The gate writes one `### Route:` block per page. Re-run regenerates the block for that route.
 - A route is **PASS** only when every section is consistent with the DNA and no BLOCKER/HIGH issue remains.
-- This report is required (alongside `VISUAL_QA_REPORT.md`) before any UI is claimed complete by `/bq-auto`, `/bq-feature`, or `/bq-verify`.
+- This report is required (alongside `VISUAL_QA_REPORT.md`) before any UI is claimed complete by `/bq-auto`, `/bq-auto feature`, or `/bq-check verify`.
 
 ---
 

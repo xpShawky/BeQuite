@@ -2,7 +2,7 @@
 
 > **Confidence is not a feeling. It is a report** based on evidence, tests, scope clarity, project familiarity, dependency risk, and verification. BeQuite doesn't only say what it will do — it estimates how likely it is to succeed, why, what is uncertain, and what must be verified.
 
-**Integrated into:** `/bq-plan` · `/bq-assign` · `/bq-auto` · `/bq-feature` · `/bq-fix` · `/bq-implement` · `/bq-review` · `/bq-verify` · `/bq-release` (no separate `/bq-confidence` command — integration beats clutter; revisit only if demand appears)
+**Integrated into:** `/bq-plan` · `/bq-plan tasks` · `/bq-auto` · `/bq-auto feature` · `/bq-fix` · `/bq-auto implement` · `/bq-check review` · `/bq-check verify` · `/bq-ship release` (no separate `/bq-confidence` command — integration beats clutter; revisit only if demand appears)
 **Rules file (per-project tunable):** `.bequite/state/CONFIDENCE_RULES.md` · **Task fields:** `.bequite/work/<id>/tasks.md` · **Calibration tracking:** `.bequite/audits/CONFIDENCE_CALIBRATION_REPORT.md`
 
 ---
@@ -56,4 +56,4 @@ Never report 100% unless: all relevant tests pass + output verified + zero unres
 
 ## Calibration loop
 
-At `/bq-verify` / release: compare forecasted vs actual outcomes → append to `CONFIDENCE_CALIBRATION_REPORT.md` (forecast / actual / error / lesson). Systematic over- or under-confidence is a finding → MISTAKE_MEMORY rule. This is what makes the numbers MEAN something over time.
+At `/bq-check verify` / release: compare forecasted vs actual outcomes → append to `CONFIDENCE_CALIBRATION_REPORT.md` (forecast / actual / error / lesson). Systematic over- or under-confidence is a finding → MISTAKE_MEMORY rule. This is what makes the numbers MEAN something over time.

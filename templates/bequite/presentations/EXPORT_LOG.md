@@ -1,6 +1,6 @@
 # Export log
 
-> Written by `/bq-presentation` when an output file is rendered. One entry per export attempt.
+> Written by `/bq-design deck` when an output file is rendered. One entry per export attempt.
 
 > Captures: tool chosen, output path, verification result, and the decision section ref.
 

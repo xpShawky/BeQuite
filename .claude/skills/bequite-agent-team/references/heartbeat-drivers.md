@@ -4,7 +4,7 @@ Read on 2026-11-21 from the Claude Code docs (scheduled-tasks, desktop-scheduled
 
 | Route | Reads the local team folder | Runs with the app closed | Idle cost | Needs | Verdict |
 |---|---|---|---|---|---|
-| **A. Desktop scheduled task** (`/bq-team schedule`) | yes | no: only while the app is open and the machine awake; a missed run fires once on wake | one short session per tick (the gate answers `NO_WORK`) | the desktop app; the task's permission mode set by the owner in the app | **default**: the only Claude-native scheduler that sees local files |
+| **A. Desktop scheduled task** (`/bq-agent team schedule`) | yes | no: only while the app is open and the machine awake; a missed run fires once on wake | one short session per tick (the gate answers `NO_WORK`) | the desktop app; the task's permission mode set by the owner in the app | **default**: the only Claude-native scheduler that sees local files |
 | **B. OS scheduler + `heartbeat.py run`** (Task Scheduler, cron, launchd) | yes | yes, while the machine is on | zero: the script gate exits before any model call | a signed-in CLI (`claude auth status` -> `loggedIn: true`) | best for frequent ticks once the CLI is signed in |
 | **C. `/loop` or the Cron tools in an open session** | yes | no: dies with the session; recurring jobs expire after 7 days | none between ticks, but the session stays open | an open session | for a supervised afternoon, not for a standing team |
 | **D. Cloud routine** | no: fresh clone of a repo, no local files | yes | per run | a GitHub repo holding the team folder; 1-hour minimum | only if the team folder lives in a repo and nothing private is in it; step 2 (VPS) is the better answer |

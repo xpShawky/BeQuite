@@ -17,7 +17,7 @@ Two context hooks sit beside them. They never block:
 | Script | Event | What it does |
 |---|---|---|
 | `session-start.sh` | SessionStart | hands the agent the active work, its open gates, the last run, the newest lessons and the taste rules; after an update it shows `.claude/bequite/WHATS_NEW.md` once, as a fallback to the update line |
-| `userprompt-taste-inbox.sh` | UserPromptSubmit | puts the owner's corrections ("no, not like that") into `.bequite/state/TASTE_INBOX.md` for `/bq-taste review` |
+| `userprompt-taste-inbox.sh` | UserPromptSubmit | puts the owner's corrections ("no, not like that") into `.bequite/state/TASTE_INBOX.md` for `/bq-pack taste review` |
 
 A script install activates none of these until you enable them. A plugin install turns on the Stop hook and the two context hooks from the start (`hooks/hooks.json` at the repo root); the two PreToolUse hooks stay opt-in there too.
 

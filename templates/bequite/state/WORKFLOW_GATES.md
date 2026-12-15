@@ -12,10 +12,10 @@ Commands update gates only after their own checks pass, and record the evidence.
 
 ## Current state
 
-**Mode:** (none yet - run /bq-mode)
+**Mode:** (none yet - run /bequite mode)
 **Phase:** P0 - Setup and Discovery
 **Active work:** see `.bequite/ACTIVE.md`
-**Last completed command:** `/bq-init` (scaffold)
+**Last completed command:** `/bequite init` (scaffold)
 **Last completed timestamp:** (not yet - fresh install)
 
 ---
@@ -51,39 +51,39 @@ Motion: `SCRIPT_APPROVED` · `STYLE_LOCKED` · `RENDER_PLAN_APPROVED` · `PICTUR
 
 | Command | Required gates |
 |---|---|
-| `/bequite` (incl. `short`), `/bq-help`, `/bq-explain`, `/bq-init` | none |
-| `/bq-mode`, `/bq-discover`, `/bq-doctor`, `/bq-memory`, `/bq-recover`, `/bq-work` | `BEQUITE_INITIALIZED` |
-| `/bq-clarify`, `/bq-research` | `DISCOVERY_COMPLETE` (starts or uses the active work) |
-| `/bq-scope` | `RESEARCH_COMPLETE` (work) |
+| `/bequite` (incl. `short`), `/bequite help`, `/bequite explain`, `/bequite init` | none |
+| `/bequite mode`, `/bequite discover`, `/bequite doctor`, `/bequite memory`, `/bequite recover`, `/bequite work` | `BEQUITE_INITIALIZED` |
+| `/bq-plan clarify`, `/bq-plan research` | `DISCOVERY_COMPLETE` (starts or uses the active work) |
+| `/bq-plan scope` | `RESEARCH_COMPLETE` (work) |
 | `/bq-plan` | `SCOPE_LOCKED` (work); fast mode: `RESEARCH_COMPLETE` (work) |
-| `/bq-multi-plan` | `PLAN_APPROVED` (work) |
-| `/bq-assign` | `PLAN_APPROVED` (work), or `MULTI_PLAN_DECISION` (work) |
-| `/bq-implement` | `TASKS_ASSIGNED` (work) |
-| `/bq-feature`, `/bq-fix`, `/bq-spec` | `BEQUITE_INITIALIZED` (self-contained; create their own work) |
+| `/bq-plan council` | `PLAN_APPROVED` (work) |
+| `/bq-plan tasks` | `PLAN_APPROVED` (work), or `MULTI_PLAN_DECISION` (work) |
+| `/bq-auto implement` | `TASKS_ASSIGNED` (work) |
+| `/bq-auto feature`, `/bq-fix`, `/bq-plan spec` | `BEQUITE_INITIALIZED` (self-contained; create their own work) |
 | `/bq-motion` | `BEQUITE_INITIALIZED` (creates a `motion` work; its phases are gated by the motion work gates) |
 | `/bq-design` | `BEQUITE_INITIALIZED` (deep size: creates a `design` work with the four creative gates pending; the build waits for `DIRECTION_SELECTED` unless the owner gave the direction) |
 | `/bq-agent` | `BEQUITE_INITIALIZED` (creates an `agent` work; the pilot waits for `PLAN_APPROVED`) |
-| `/bq-remote` | `BEQUITE_INITIALIZED`; `apply` needs `VERIFY_PASSED` (work) and a yes per change on a server |
-| `/bq-test` | `IMPLEMENTATION_STARTED` (work) |
-| `/bq-review`, `/bq-red-team` | `IMPLEMENTATION_DONE` (work) |
-| `/bq-audit` | `BEQUITE_INITIALIZED` (project audit; anytime) |
-| `/bq-verify` | `TESTS_PASS` + `REVIEW_APPROVED` (work) |
-| `/bq-release` | `VERIFY_PASSED` + `CONVERGED` (work) |
-| `/bq-handoff` | `VERIFY_PASSED` (work) |
-| `/bq-changelog` | none |
+| `/bq-ship remote` | `BEQUITE_INITIALIZED`; `apply` needs `VERIFY_PASSED` (work) and a yes per change on a server |
+| `/bq-check test` | `IMPLEMENTATION_STARTED` (work) |
+| `/bq-check review`, `/bq-check red-team` | `IMPLEMENTATION_DONE` (work) |
+| `/bq-check audit` | `BEQUITE_INITIALIZED` (project audit; anytime) |
+| `/bq-check verify` | `TESTS_PASS` + `REVIEW_APPROVED` (work) |
+| `/bq-ship release` | `VERIFY_PASSED` + `CONVERGED` (work) |
+| `/bq-ship handoff` | `VERIFY_PASSED` (work) |
+| `/bq-ship changelog` | none |
 | `/bq-auto` | `BEQUITE_INITIALIZED` + `MODE_SELECTED` |
 | `/bq-auto phase=P0..P5` | the previous phase's gates |
-| Capability commands (`/bq-presentation`, `/bq-content course`, `/bq-offer`, ...) | `BEQUITE_INITIALIZED` (each creates its own work item) |
+| Capability commands (`/bq-design deck`, `/bq-content course`, `/bq-business offer`, ...) | `BEQUITE_INITIALIZED` (each creates its own work item) |
 
 ### Frontend design continuity (when a frontend exists)
 
 | Command | Behaviour |
 |---|---|
-| `/bq-feature` (UI types) | requires `DESIGN_DNA_LOCKED`; runs continuity on every section before "done" |
+| `/bq-auto feature` (UI types) | requires `DESIGN_DNA_LOCKED`; runs continuity on every section before "done" |
 | `/bq-fix` (visual) | re-runs continuity on the touched page |
 | `/bq-auto` (uiux / frontend / live-edit / variants) | completion requires `DESIGN_CONTINUITY_PASS` + `VISUAL_QA_DONE` + `PERF_BUDGET_PASS` (work) |
-| `/bq-uiux-variants`, `/bq-live-edit` | continuity-check each variant / edited section |
-| `/bq-audit`, `/bq-review`, `/bq-red-team`, `/bq-verify` | include the design-continuity and performance dimensions |
+| `/bq-ui variants`, `/bq-ui edit` | continuity-check each variant / edited section |
+| `/bq-check audit`, `/bq-check review`, `/bq-check red-team`, `/bq-check verify` | include the design-continuity and performance dimensions |
 
 ---
 

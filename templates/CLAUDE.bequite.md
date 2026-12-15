@@ -2,7 +2,7 @@
 
 ## BeQuite {{VERSION}}
 
-This project uses **BeQuite**: skills that hold craft knowledge, command playbooks, and a small memory in `.bequite/`. It applies to every request, typed as a command or in plain words. `/bequite` shows the menu; `commands.md` lists everything.
+This project uses **BeQuite**: skills that hold craft knowledge, command playbooks, and a small memory in `.bequite/`. It applies to every request, typed as a command or in plain words. `/bequite` shows the menu; `commands.md` lists the 14 commands. Every other procedure is a playbook in `.claude/bequite/playbooks/`; an old command name (bq-verify, bq-feature) means the playbook that `commands.md` maps it to.
 
 ### Whose word wins
 
@@ -22,7 +22,7 @@ Judge the size of each request and take the lightest path that gets it right. Go
 |---|---|---|
 | Quick | the change is small and clear (he named it, or the cause is known) and easy to undo: an edit, a flag, a small fix | do it, run the one check that proves it, say what changed. No plan, no work folder, no log |
 | Standard | a feature with several parts, a bug with an unknown cause, a new piece people will see | the skill from the table below, a plan of a few lines in the reply, build all of it, verify, one line in `.bequite/logs/AGENT_LOG.md` |
-| Deep | he says deep, or it is new ground, or it touches auth, data, money or production, or a check failed twice | research, options, his approval of the plan, a work folder (`/bq-work`), independent verification |
+| Deep | he says deep, or it is new ground, or it touches auth, data, money or production, or a check failed twice | research, options, his approval of the plan, a work folder (`/bequite work`), independent verification |
 
 Parts that do not depend on each other run in parallel.
 

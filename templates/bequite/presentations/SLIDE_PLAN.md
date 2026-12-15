@@ -1,6 +1,6 @@
 # Slide plan
 
-> Written by `/bq-presentation`. Every planned slide, in order, with one clear purpose per slide.
+> Written by `/bq-design deck`. Every planned slide, in order, with one clear purpose per slide.
 
 > Rules:
 > - One purpose per slide. If you can't articulate it in one sentence, the slide is wrong.
@@ -50,7 +50,7 @@
 
 ---
 
-## Verification (filled by `/bq-presentation` quality gate)
+## Verification (filled by `/bq-design deck` quality gate)
 
 - [ ] Every slide has ONE clear purpose
 - [ ] Headlines ≤ 8 words

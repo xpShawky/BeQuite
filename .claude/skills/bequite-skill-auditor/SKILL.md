@@ -1,6 +1,6 @@
 ---
 name: bequite-skill-auditor
-description: Use for /bq-skill-audit and /bq-eval, after adding or merging skills, before a release, when a skill fires for the wrong request or fails to fire, or when a job needs a skill the pack does not have. Reviews every skill against the rubric (trigger description, short body, references one level deep, dated sources that say what the skill claims, a worked example, a quality gate), checks reach in practice (a reference no work opens is flagged, then stale, then archived), finds overlaps and stale facts, and reviews outside skills before they go on the project's shelf; edits and installs only after approval.
+description: Use for /bq-pack skills and /bq-pack eval, after adding or merging skills, before a release, when a skill fires for the wrong request or fails to fire, or when a job needs a skill the pack does not have. Reviews every skill against the rubric (trigger description, short body, references one level deep, dated sources that say what the skill claims, a worked example, a quality gate), checks reach in practice (a reference no work opens is flagged, then stale, then archived), finds overlaps and stale facts, and reviews outside skills before they go on the project's shelf; edits and installs only after approval.
 last_verified: 2026-11-22
 sources:
   - https://code.claude.com/docs/en/skills  # SKILL.md fields; the description decides when a skill loads; keep SKILL.md short, details in supporting files
@@ -18,11 +18,11 @@ A skill pack decays in known ways: descriptions stop matching how people ask, tw
 
 ## When to use
 
-- `/bq-skill-audit` (the whole pack) and `/bq-eval` (scenarios per skill).
+- `/bq-pack skills` (the whole pack) and `/bq-pack eval` (scenarios per skill).
 - After a skill is added, merged, split or forged; before a release.
 - A skill loaded for the wrong request, or did not load for the right one.
 
-Not for: the project's own code (`/bq-audit`); a single edit the user already specified (just make it); command files (the self-check covers their contract, references and size).
+Not for: the project's own code (`/bq-check audit`); a single edit the user already specified (just make it); command files (the self-check covers their contract, references and size).
 
 ## The rubric
 

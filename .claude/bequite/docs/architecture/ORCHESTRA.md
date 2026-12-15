@@ -42,7 +42,7 @@ No reason, no extra agent. [Labs: one agent with tools uses about 4x the tokens 
 |---|---|---|---|
 | 1. Inside one command (minutes) | any command | at most three readers at once and one checker; the eight-field brief; a point cap | `bequite-delegation` |
 | 2. One work with lead sessions (hours to days) | a job too wide for one context | one lead session per track, a shared board (newest entry first), a state file per lead, a local commit per finished step, pause and resume | `bequite-delegation`, `references/leads-protocol.md` |
-| 3. A standing team (weeks) | `/bq-team` | a job ledger, the governor, routing, the learning stages, retros, tiers (core and on call) | `bequite-agent-team` |
+| 3. A standing team (weeks) | `/bq-agent team` | a job ledger, the governor, routing, the learning stages, retros, tiers (core and on call) | `bequite-agent-team` |
 
 The same cast and the same rules hold at every scale.
 
@@ -77,7 +77,7 @@ Stable text first (the non-negotiable lines, the role, the recipe), the job-spec
 - **Read the last retro of the same kind** and start from its "change for next time".
 - **Write the estimate before the first launch**, in the unit that limits the user: limit points (the percentage of the weekly and 5-hour windows the usage view shows) for subscription users, tokens or money for API users. [Retro, course study: estimate 550k to 650k tokens, actual 3.08M; yet the weekly limit moved 0 points (5-hour +5), because small-model and cached tokens weigh little. Tokens are detail for a subscription user.]
 - **Unknown cost: run one pilot job,** read the usage view, then size the rest. [Retro, practice study: the pilot measured 37k tokens per item, the batches then ran at 17k to 23k.]
-- **Budgets the user sets** (defaults below; `/bq-budget plan` is the subscription mode):
+- **Budgets the user sets** (defaults below; `/bq-pack budget plan` is the subscription mode):
 
 | Rule | Default | Why |
 |---|---|---|

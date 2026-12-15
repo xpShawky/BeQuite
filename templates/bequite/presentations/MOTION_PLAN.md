@@ -1,6 +1,6 @@
 # Motion plan
 
-> Written by `/bq-presentation`. Per-slide motion + transitions. Motion must be deliberate. Match audience.
+> Written by `/bq-design deck`. Per-slide motion + transitions. Motion must be deliberate. Match audience.
 
 ## Audience-fit motion baseline
 

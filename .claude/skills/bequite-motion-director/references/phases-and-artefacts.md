@@ -154,7 +154,7 @@ Run by `bequite-sound-voice`. Director's part: options as numbered, equal-loudne
 
 ## M9 Delivery and learn (stage 8) · ✋ `DELIVERY_APPROVED`
 
-`delivery-and-social.md`. The agent prepares files and text; posting, DMs, automation and account settings are always done by the user. Then `/bq-taste review` turns the owner's corrections into rules with the example, the date and the conditions; the judge's level and the owner's are logged side by side in `.bequite/state/MODEL_NOTES.md`; accepted and rejected lessons go to `.bequite/state/MISTAKE_MEMORY.md`; a newly studied reference goes to the motion library. A first owner verdict on a film made with this method also goes into `motion-ladder.md` section 4.
+`delivery-and-social.md`. The agent prepares files and text; posting, DMs, automation and account settings are always done by the user. Then `/bq-pack taste review` turns the owner's corrections into rules with the example, the date and the conditions; the judge's level and the owner's are logged side by side in `.bequite/state/MODEL_NOTES.md`; accepted and rejected lessons go to `.bequite/state/MISTAKE_MEMORY.md`; a newly studied reference goes to the motion library. A first owner verdict on a film made with this method also goes into `motion-ladder.md` section 4.
 
 ---
 

@@ -62,7 +62,7 @@ Rules:
 - "Verified" names its check (a script, a source line, a test). A note without one is stored as unverified and never reused as fact; a wrong self-written note once led an agent to delete working code.
 - **Rule budget.** Each new hard rule in a role file names the failure it fixes (date and ticket). Keep about twelve per role; the analyst lists the rules that caught nothing in the last twenty jobs and the owner removes them. Prompts that only grow turn brittle.
 - **Old facts expire.** A price, a limit, a model name or a "latest" claim taken from the team's knowledge files and older than about 30 days is reopened at its source before use.
-- A recipe that has worked across three evidenced uses can become a BeQuite skill through `/bq-forge`, with the owner's yes.
+- A recipe that has worked across three evidenced uses can become a BeQuite skill through `/bq-pack forge`, with the owner's yes.
 
 ## Knowledge must be wired to be learned
 

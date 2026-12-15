@@ -12,6 +12,19 @@ description: Write the implementation plan for the active work - options board b
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
+## Modes with their own playbook
+
+When the first word he typed after the command is in this table, open that playbook (in a plugin install the path starts at `${CLAUDE_PLUGIN_ROOT}/`) and follow it in place of the steps below; the words after it are its arguments (`$ARGUMENTS` in the playbook).
+
+| First word | For | Playbook |
+|---|---|---|
+| `clarify` | the few questions whose answers change the plan | `.claude/bequite/playbooks/clarify.md` |
+| `research` | facts that change, from dated sources | `.claude/bequite/playbooks/research.md` |
+| `scope` | lock what is in and what is out | `.claude/bequite/playbooks/scope.md` |
+| `spec` | one page that says what done means | `.claude/bequite/playbooks/spec.md` |
+| `tasks` | break an approved plan into tasks | `.claude/bequite/playbooks/tasks.md` |
+| `council` | independent plans from other models, merged | `.claude/bequite/playbooks/council.md` |
+
 Stages 4, 5 and 6 of `PIPELINE.md`. Markdown only: no code is written here. Skills: `bequite-project-architect` always; `bequite-backend-architect`, `bequite-database-architect`, `bequite-ux-ui-designer`, `bequite-frontend-quality` when the work has those parts; `bequite-security-reviewer`, `bequite-devops-cloud`, `bequite-testing-gate`; `bequite-delegation` when the build will be split between models.
 
 ## Syntax
@@ -28,7 +41,7 @@ Needs `BEQUITE_INITIALIZED` and `MODE_SELECTED`. `SCOPE_LOCKED` is expected (a p
 
 ## Steps
 
-1. **Read:** `work/<id>/brief.md`, `spec.md`, `research.md`; `.bequite/state/DECISIONS.md`, `OPEN_QUESTIONS.md`, `PROJECT_DNA.md`, `CAPABILITIES.md` (run `/bq-doctor` if it is empty); `.bequite/audits/DISCOVERY_REPORT.md`.
+1. **Read:** `work/<id>/brief.md`, `spec.md`, `research.md`; `.bequite/state/DECISIONS.md`, `OPEN_QUESTIONS.md`, `PROJECT_DNA.md`, `CAPABILITIES.md` (run `/bequite doctor` if it is empty); `.bequite/audits/DISCOVERY_REPORT.md`.
 2. **Options board.** Two to four real options built from `CAPABILITIES.md`, never from defaults:
 
    | Option | Uses (from CAPABILITIES) | Cost (money, credits, time) | Risk | Cannot do | Verdict |
@@ -38,19 +51,19 @@ Needs `BEQUITE_INITIALIZED` and `MODE_SELECTED`. `SCOPE_LOCKED` is expected (a p
 3. **Write `work/<id>/plan.md`** for the chosen option:
    - Vision in two sentences, current context, non-goals.
    - Architecture and stack decision, with the scale tier and the reason.
-   - **File-responsibility map:** each file, its one responsibility, which way it may import, its covering tests, and an explicit "do not touch" list. `/bq-assign` refuses to write tasks without it.
+   - **File-responsibility map:** each file, its one responsibility, which way it may import, its covering tests, and an explicit "do not touch" list. `/bq-plan tasks` refuses to write tasks without it.
    - Phase plan and task plan. Every task has one acceptance criterion; a task without one is too vague.
    - For each phase: the skills it needs, the model role (strong, balanced, fast per `MODEL_ROLES.md`; BeQuite recommends, it never switches), effort, and a confidence with its evidence level.
    - Test plan, risks with mitigations, security considerations, deployment and operations, acceptance criteria for shipping, rollback, open questions.
 4. **System Design Risk Check.** When the work touches payments, inventory, bookings, auth, permissions or tenancy, database writes, concurrency, queues, external APIs, webhooks, uploads, admin actions or production, include the block from `.claude/bequite/docs/architecture/SYSTEM_DESIGN_REASONING_STANDARD.md`. The canonical test: one item in stock, two simultaneous buyers. A risk without a named test is an unfinished plan; a blocking unknown stops the build. Outside those domains write "Not applicable" and the reason.
-5. **Present and wait.** Show the options board and the plan summary. The user approves, asks for changes, or asks for a second opinion (`/bq-multi-plan`). Record the answer in `work/<id>/log.md` and `DECISIONS.md`; only then set `PLAN_APPROVED`.
+5. **Present and wait.** Show the options board and the plan summary. The user approves, asks for changes, or asks for a second opinion (`/bq-plan council`). Record the answer in `work/<id>/log.md` and `DECISIONS.md`; only then set `PLAN_APPROVED`.
 
 ## Output
 
 ```
 Plan: .bequite/work/<id>/plan.md    option chosen: <A/B/C> (<one-line reason>)
 Phases: <n>   Tasks: <n>   Open questions: <n>   Confidence: <NN%> (<evidence level>)
-Waiting for approval. Next after a yes: /bq-assign
+Waiting for approval. Next after a yes: /bq-plan tasks
 ```
 
 ## Quality gate
@@ -58,4 +71,4 @@ Waiting for approval. Next after a yes: /bq-assign
 No placeholder sections; every task has an acceptance criterion; unresolved items sit in open questions rather than being papered over; no banned weasel words; the user's approval is recorded before any code.
 
 ## What usually comes next
-`/bq-assign` after approval · `/bq-multi-plan` for a high-stakes second opinion · `/bq-red-team` to attack the plan before building.
+`/bq-plan tasks` after approval · `/bq-plan council` for a high-stakes second opinion · `/bq-check red-team` to attack the plan before building.

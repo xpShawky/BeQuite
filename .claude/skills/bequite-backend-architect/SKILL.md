@@ -21,7 +21,7 @@ The backend bugs that cost a week are usually plain: a write that ran twice on r
 ## When to use
 
 - `/bq-plan`: the API, jobs, caching and observability parts of the plan.
-- `/bq-feature`: any new route, handler, job, webhook receiver or outbound call.
+- `/bq-auto feature`: any new route, handler, job, webhook receiver or outbound call.
 - `/bq-fix`: backend, race, timeout or performance bugs (with `bequite-problem-solver`).
 
 Not for: schema, indexes and migrations (`bequite-database-architect`), auth and threat review (`bequite-security-reviewer`), hosting and CI (`bequite-devops-cloud`), UI.

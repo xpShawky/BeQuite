@@ -54,10 +54,18 @@ out="$(upd)";         has "lock held: no second install" "$out" "Another BeQuite
 rmdir "$PROJ/.bequite/state/update.lock"
 out="$(upd)";         has "lock free: installs" "$out" "updated to v9.9.2"
 
-# --- a failing installer: previous files come back ---
-printf '#!/usr/bin/env bash\necho broken; exit 1\n' > "$SRC/scripts/install-bequite.sh"; setv 9.9.3
+# --- an edited pack file is kept, and the one line says so ---
+echo "MY EDIT" >> "$PROJ/.claude/commands/bq-fix.md"; echo "UPSTREAM" >> "$SRC/.claude/commands/bq-fix.md"; setv 9.9.25
+out="$(upd)";         has "the update line counts the kept file" "$out" "Kept 1 file(s) you changed"
+grep -q "MY EDIT" "$PROJ/.claude/commands/bq-fix.md" && grep -q UPSTREAM "$PROJ/.claude/commands/bq-fix.md.new" && ok "the edit stayed, the new version is beside it" || bad "the edit stayed"
+grep -q "npx" "$PROJ/.bequite/logs/UPDATE_LOG.md" && bad "an automatic update runs no npx step" || ok "an automatic update runs no npx step"
+
+# --- a failing installer: previous files come back, the hash record with them ---
+cp "$PROJ/.bequite/state/INSTALL_MANIFEST.txt" "$T/manifest"
+printf '#!/usr/bin/env bash\necho junk > .bequite/state/INSTALL_MANIFEST.txt; echo broken; exit 1\n' > "$SRC/scripts/install-bequite.sh"; setv 9.9.3
 out="$(upd)";         has "failed install is reported" "$out" "previous files were put back"
-[ "$(ver)" = "v9.9.2" ] && ok "version unchanged after a failed install" || bad "version unchanged after a failed install" "$(ver)"
+cmp -s "$T/manifest" "$PROJ/.bequite/state/INSTALL_MANIFEST.txt" && ok "the hash record is restored after a failed install" || bad "the hash record is restored"
+[ "$(ver)" = "v9.9.25" ] && ok "version unchanged after a failed install" || bad "version unchanged after a failed install" "$(ver)"
 out="$(cd "$PROJ" && bash .claude/bequite/bin/bq-update.sh 2>&1)"; has "a failure is not retried within the day" "$out" "retried tomorrow"
 git -C "$SRC" checkout -q HEAD~1 -- scripts/install-bequite.sh && setv 9.9.4
 
@@ -71,7 +79,7 @@ setfield "$S" "Source type" "github"; setfield "$S" "Repo URL or local path" "ht
 out="$(upd)";         has "another repo is reported, not installed" "$out" "only from github.com/xpShawky/BeQuite"
 setfield "$S" "Repo URL or local path" 'x;touch /tmp/pwn'
 out="$(upd)";         has "a malformed repo is refused" "$out" "not a GitHub owner/name"
-[ "$(ver)" = "v9.9.2" ] && ok "nothing was installed by the refused sources" || bad "nothing was installed by the refused sources" "$(ver)"
+[ "$(ver)" = "v9.9.25" ] && ok "nothing was installed by the refused sources" || bad "nothing was installed by the refused sources" "$(ver)"
 
 # --- CLAUDE.md without its closing marker keeps the user's sections ---
 printf '# CLAUDE.md\n\n<!-- BEQUITE -->\nold block\n\n## My own section\nkeep me\n' > "$PROJ/CLAUDE.md"

@@ -1,6 +1,6 @@
 # Content outline
 
-> Written by `/bq-presentation`. Story-level structure before slide-level work begins.
+> Written by `/bq-design deck`. Story-level structure before slide-level work begins.
 
 ## Title
 

@@ -64,4 +64,4 @@ For every file the agent is meant to use:
 2. **Opened?** Search the session logs for reads of the file after it was written, by a session other than its writer.
 3. **Used?** Did an output change because of it? The cheapest proof is a field the agent must fill from that file (a named style, a source id, a rule number) and a check that the field is filled.
 
-A file that fails all three is merged into a file that passes, or deleted with the owner's yes. Run the test when the knowledge set grows, and in `/bq-skill-audit` for skills (reach in practice).
+A file that fails all three is merged into a file that passes, or deleted with the owner's yes. Run the test when the knowledge set grows, and in `/bq-pack skills` for skills (reach in practice).

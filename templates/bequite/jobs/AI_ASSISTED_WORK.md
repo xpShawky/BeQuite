@@ -1,6 +1,6 @@
 # AI-Assisted Work Opportunities (Jobs)
 
-Jobs and tasks that become **easier or faster with AI tools**. Surfaced when the user has AI tools listed in `JOB_PROFILE.md` and runs `/bq-job-finder AI_assisted=true`.
+Jobs and tasks that become **easier or faster with AI tools**. Surfaced when the user has AI tools listed in `JOB_PROFILE.md` and runs `/bq-business jobs AI_assisted=true`.
 
 ---
 
@@ -43,13 +43,13 @@ Jobs and tasks that become **easier or faster with AI tools**. Surfaced when the
   - **Trust check:** <verified / decent / unverified>
 -->
 
-(no opportunities surfaced yet — populated by `/bq-job-finder AI_assisted=true` runs)
+(no opportunities surfaced yet — populated by `/bq-business jobs AI_assisted=true` runs)
 
 ---
 
 ## How to use this file
 
-When you run `/bq-job-finder AI_assisted=true`:
+When you run `/bq-business jobs AI_assisted=true`:
 
 1. Claude reads `JOB_PROFILE.md` to know which AI tools you have
 2. Cross-references the categories above

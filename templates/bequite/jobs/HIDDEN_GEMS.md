@@ -1,6 +1,6 @@
 # Job Hidden Gems
 
-Lesser-known but legitimate work opportunities surfaced by `/bq-job-finder` in `worldwide_hidden=true` or `community_discovered` mode. Not in typical job-search results — found via community signals, non-English platforms, niche communities, trending campaigns.
+Lesser-known but legitimate work opportunities surfaced by `/bq-business jobs` in `worldwide_hidden=true` or `community_discovered` mode. Not in typical job-search results — found via community signals, non-English platforms, niche communities, trending campaigns.
 
 ---
 
@@ -26,7 +26,7 @@ Lesser-known but legitimate work opportunities surfaced by `/bq-job-finder` in `
   - **Why it fits the user:** <profile match reason>
 -->
 
-(no hidden gems yet — populated by `/bq-job-finder worldwide_hidden=true` or `community_discovered` runs)
+(no hidden gems yet — populated by `/bq-business jobs worldwide_hidden=true` or `community_discovered` runs)
 
 ---
 

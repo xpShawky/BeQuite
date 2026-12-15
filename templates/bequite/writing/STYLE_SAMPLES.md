@@ -12,4 +12,4 @@
 
 ---
 
-(no samples yet — provide writing samples to `/bq-writing-dna`)
+(no samples yet — provide writing samples to `/bq-content voice`)

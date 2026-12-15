@@ -56,7 +56,7 @@ Each stage writes a file in the work folder. A stage whose file is missing has n
 5. **Look.** Render and look at the picture, not the code: real size, phone width, in use. Run the craft's checks and the tell sweep (`REFERENCE_FIRST.md` section 7). Fix; record in `evidence.md`.
 6. **Judge.** Open `references/judge-protocol.md`. Run `bq-judge` in its own context with the piece, the five references, `directions.md` and the craft's files; never with the builder's notes. It writes `verdict.md`: line-up, ranking, checks, field audit, proposed level, one repair target. Below the bar: one repair target per round, two rounds at most. Tick `JUDGE_DONE`.
 7. **Owner.** Show the side-by-side board and the verdict in five lines. The owner's words go to `.bequite/state/TASTE_INBOX.md`. Tick `HUMAN_TEST_PASSED` only on the owner's yes.
-8. **Learn.** `/bq-taste review` turns corrections into rules with the example, the date and the conditions they hold under (medium, job family, market), so one project's answer does not become the default for all. Log the judge's call beside the owner's in `.bequite/state/MODEL_NOTES.md`.
+8. **Learn.** `/bq-pack taste review` turns corrections into rules with the example, the date and the conditions they hold under (medium, job family, market), so one project's answer does not become the default for all. Log the judge's call beside the owner's in `.bequite/state/MODEL_NOTES.md`.
 
 The level, the two marks and deliberate deviations are in `references/ladder.md`. The nine rules every craft repeats are in `references/shared-rules.md`; read them once per work.
 

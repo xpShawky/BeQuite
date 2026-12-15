@@ -12,11 +12,11 @@ A lane is another coding agent's own CLI (Codex, Cursor's agent, OpenCode, the A
 |---|---|---|
 | Delegate a build to another CLI | delegate-skills (MIT): one relay per implementer CLI, a `result.json` with status, touched files and the implementer's report; the relay never commits | run the CLI by hand with a written brief, or the manual paste |
 | Organise lanes (feature, tests, ui) | delegate-skills' setup skill: discovers installed CLIs, proposes lanes, writes config only after approval | a table in the work's `plan.md` |
-| A two-model review of a pull request | review-skills (MIT): a main reviewer, a debate reviewer that tries to knock findings down, the main reviewer's final call; reviewers read-only in a disposable checkout | `/bq-review` with a council seat |
+| A two-model review of a pull request | review-skills (MIT): a main reviewer, a debate reviewer that tries to knock findings down, the main reviewer's final call; reviewers read-only in a disposable checkout | `/bq-check review` with a council seat |
 | A council over a plan or diff | deliberation (MCP server and Claude Code plugin) | the steps below, by hand |
 | Code and docs guard passes | guard-skills (MIT) | `bequite-guard-pass` |
 
-BeQuite names these and never copies their code into the pack. They are third-party software: the user reads them and installs them (`ORCHESTRA.md` section 12, installs are software). `/bq-doctor` detects the installed CLIs and lists them under "Lanes" in `.bequite/state/CAPABILITIES.md`.
+BeQuite names these and never copies their code into the pack. They are third-party software: the user reads them and installs them (`ORCHESTRA.md` section 12, installs are software). `/bequite doctor` detects the installed CLIs and lists them under "Lanes" in `.bequite/state/CAPABILITIES.md`.
 
 ### The order a lane is run in
 
@@ -24,7 +24,7 @@ BeQuite names these and never copies their code into the pack. They are third-pa
 2. Otherwise the tool's own non-interactive command, run by hand with the written brief.
 3. Otherwise the manual paste.
 
-The optional installer step (`--with-delegate`, or `$env:BEQUITE_WITH_DELEGATE='1'`) installs the skills for the tools it finds. `/bq-doctor` lists which are present.
+The optional installer step (`--with-delegate`, or `$env:BEQUITE_WITH_DELEGATE='1'`) installs the skills for the tools it finds. `/bequite doctor` lists which are present.
 
 Note, 2026-12-12: an out-of-date command-line tool can refuse the vendor's newest model on a subscription sign-in. Updating the tool fixed it in one real case. Check the tool's version before concluding a model is unavailable.
 
@@ -62,7 +62,7 @@ Several models answer the same question independently; this session (the arbiter
 
 | Moment | What is sent | Default |
 |---|---|---|
-| A plan, before approval | the neutral briefing; each seat writes its own plan | on when a lane exists (`/bq-multi-plan`) |
+| A plan, before approval | the neutral briefing; each seat writes its own plan | on when a lane exists (`/bq-plan council`) |
 | A design, security or system-design decision | the decision and its constraints | on for one-way doors |
 | After a finished task or phase | the done-report, the diff or the document: "what is missing, what is wrong" | on request per work, because it costs |
 | A creative piece | the judge's files, read-only | flagship work only |

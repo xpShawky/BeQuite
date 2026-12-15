@@ -45,4 +45,4 @@ A plan whose risk check has blocking unknowns does not proceed to implementation
 
 ## 5. Verification linkage
 
-`/bq-review` checks the diff against the plan's risk block (risks without mitigations = finding). `/bq-verify` runs the named tests; Guard Pass hunts hardcoded-success/catch-alls that *mask* these failures. Confidence may not exceed 89% while any concurrency/consistency risk lacks a passing test.
+`/bq-check review` checks the diff against the plan's risk block (risks without mitigations = finding). `/bq-check verify` runs the named tests; Guard Pass hunts hardcoded-success/catch-alls that *mask* these failures. Confidence may not exceed 89% while any concurrency/consistency risk lacks a passing test.

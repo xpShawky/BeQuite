@@ -1,6 +1,6 @@
 # Job Community Signals
 
-Real conversations where people discuss work opportunities. Captured by `/bq-job-finder` when scanning Reddit, Indie Hackers, X/Twitter, Hacker News, Product Hunt discussions, Discord/Slack communities, public Facebook/LinkedIn posts, app reviews, country-specific forums.
+Real conversations where people discuss work opportunities. Captured by `/bq-business jobs` when scanning Reddit, Indie Hackers, X/Twitter, Hacker News, Product Hunt discussions, Discord/Slack communities, public Facebook/LinkedIn posts, app reviews, country-specific forums.
 
 ---
 
@@ -29,7 +29,7 @@ Real conversations where people discuss work opportunities. Captured by `/bq-job
   - **Linked opportunity in `OPPORTUNITIES.md`:** <yes — name / no — needs more verification>
 -->
 
-(no signals captured yet — populated by `/bq-job-finder community_discovered=true` runs)
+(no signals captured yet — populated by `/bq-business jobs community_discovered=true` runs)
 
 ---
 

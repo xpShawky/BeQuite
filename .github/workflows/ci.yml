@@ -45,6 +45,23 @@ jobs:
       - uses: actions/checkout@v4
       - run: bash scripts/test_update.sh
 
+  keep-edits:
+    name: an update keeps the owner's changes (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, engine: bash }
+          - { os: macos-latest, engine: bash }
+          - { os: windows-latest, engine: powershell }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the test upgrades a real v5.5.1 install from its tag
+      - run: bash scripts/test_keep.sh ${{ matrix.engine }}
+        shell: bash
+
   hooks:
     name: hook behaviour (offline)
     runs-on: ubuntu-latest

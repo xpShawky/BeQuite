@@ -1,6 +1,6 @@
 ---
 name: bequite-researcher
-description: Use when a decision depends on facts that change (a package, a price, a platform rule, a competitor, a version, a country's availability) or when /bq-research, /bq-plan or any command needs sources, or before a job of a new kind, to study how people who do it well work (a course, a document set, a new craft or agent). Climbs a source ladder from registries to the vendor's own page to the browser, delegates wide reading to subagents, and returns dated, cited findings with UNVERIFIED gaps named.
+description: Use when a decision depends on facts that change (a package, a price, a platform rule, a competitor, a version, a country's availability) or when /bq-plan research, /bq-plan or any command needs sources, or before a job of a new kind, to study how people who do it well work (a course, a document set, a new craft or agent). Climbs a source ladder from registries to the vendor's own page to the browser, delegates wide reading to subagents, and returns dated, cited findings with UNVERIFIED gaps named.
 last_verified: 2026-11-21
 sources:
   - https://www.anthropic.com/engineering/multi-agent-research-system
@@ -18,7 +18,7 @@ Memory is a guess; a page read today is evidence. This skill turns a question in
 
 ## When to use
 
-- `/bq-research`, `/bq-plan`, `/bq-clarify`, and any command about to name a package, price, limit, licence, platform rule or country fact.
+- `/bq-plan research`, `/bq-plan`, `/bq-plan clarify`, and any command about to name a package, price, limit, licence, platform rule or country fact.
 - Before a tool choice (the ten questions need evidence, not recall).
 
 Not for: facts already in this work's `research/` notes and under 120 days old; the user's own input; trivial fixes.
@@ -45,7 +45,7 @@ A number from rung 5 alone is written `UNVERIFIED:`. A vendor blog about its own
 6. **Write the note** `work/<id>/research/<topic>.md`: a table `# | Source | Level | Read | Taken`, then "Dropped" (claims removed and why) and `UNVERIFIED:` lines. Cite only what was read this session.
 7. **Hand back** the answer first, then the table. Two sources that disagree: cite both, prefer the newer primary one, say which.
 
-The eleven research dimensions for a product or stack decision are in `references/dimensions.md`; load them for `/bq-research` on a new project.
+The eleven research dimensions for a product or stack decision are in `references/dimensions.md`; load them for `/bq-plan research` on a new project.
 
 For any job this project has not done before (a new craft, a new kind of agent, a course or document set), add the dimension **expert practice** (who does this job well now, how they work, what they check, what goes wrong) and follow `references/study-method.md`: triage, a pilot with a cost reading, lean readers of five to seven items, three spot-checks per item, reduce from notes, the filter table.
 

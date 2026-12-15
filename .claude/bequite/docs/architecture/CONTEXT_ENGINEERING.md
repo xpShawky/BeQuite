@@ -177,7 +177,7 @@ Higher effort buys more context-loading, more sub-agent exploration, and more ve
 |---|---|---|---|
 | Project DNA (architecture invariants) | `state/PROJECT_DNA.md` | ✅ re-read per task | plan/feature/fix |
 | Design DNA | `design/DESIGN_DNA.md` | ✅ | frontend commands |
-| **Writing DNA** | `writing/WRITING_DNA.md` | ✅ | /bq-writing-dna |
+| **Writing DNA** | `writing/WRITING_DNA.md` | ✅ | /bq-content voice |
 | Working notes (scratch, current task) | `state/WORKING_NOTES.md` | ✅ | any long task |
 | **Context summary** | `state/CONTEXT_SUMMARY.md` | ✅ — its whole purpose | task boundaries |
 | Frontend context summary | `state/FRONTEND_CONTEXT_SUMMARY.md` | ✅ | frontend commands |
@@ -185,8 +185,8 @@ Higher effort buys more context-loading, more sub-agent exploration, and more ve
 | Mistake memory | `state/MISTAKE_MEMORY.md` | ✅ | 8 wired commands |
 | Mode history | `state/MODE_HISTORY.md` | ✅ | /bq-auto runs |
 | Assumptions / decisions / open questions | `state/*.md` | ✅ | per contract |
-| Handoff | `HANDOFF.md` | ✅ | /bq-handoff |
-| Session recovery | LAST_RUN + all state | ✅ | /bq-recover reads |
+| Handoff | `HANDOFF.md` | ✅ | /bq-ship handoff |
+| Session recovery | LAST_RUN + all state | ✅ | /bequite recover reads |
 
 **Compaction-survival rule (restated):** anything that must survive `/compact` goes in a file, not chat. Critical must-not-forget facts go in CLAUDE.md or PROJECT_DNA. Most important instructions at the TOP of every file.
 
@@ -212,11 +212,11 @@ Before any research step: `ls .bequite/research/` → if a report covers the dom
 
 ## 12. The evidence ledger
 
-`bequite-anti-hallucination` requires command + exit code + output for every "works/done" claim. For runs longer than a few tool calls, that evidence now persists in `research/EVIDENCE_LOG.md` so it survives compaction and feeds `/bq-verify` + reviews. Inline paste remains fine for short runs.
+`bequite-anti-hallucination` requires command + exit code + output for every "works/done" claim. For runs longer than a few tool calls, that evidence now persists in `research/EVIDENCE_LOG.md` so it survives compaction and feeds `/bq-check verify` + reviews. Inline paste remains fine for short runs.
 
 ## 13. Recovery order after a break
 
-1. `CONTEXT_SUMMARY.md` (what was happening, compact) → 2. `LAST_RUN.md` → 3. `WORKING_NOTES.md` → 4. gate ledger → 5. proceed. `/bq-recover` automates this.
+1. `CONTEXT_SUMMARY.md` (what was happening, compact) → 2. `LAST_RUN.md` → 3. `WORKING_NOTES.md` → 4. gate ledger → 5. proceed. `/bequite recover` automates this.
 
 ## Cited sources
 

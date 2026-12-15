@@ -12,6 +12,14 @@ description: "Turn source material into structured knowledge and blueprints. Mod
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
+## Modes with their own playbook
+
+When the first word he typed after the command is in this table, open that playbook (in a plugin install the path starts at `${CLAUDE_PLUGIN_ROOT}/`) and follow it in place of the steps below; the words after it are its arguments (`$ARGUMENTS` in the playbook).
+
+| First word | For | Playbook |
+|---|---|---|
+| `watch` | understand what is in a video | `.claude/bequite/playbooks/watch.md` |
+
 One command for "here is material, make it usable": documents, recordings, reference designs, API docs and workflow ideas. Each mode's full spec lives in `.claude/bequite/docs/specs/`. Every derived line traces back to a source; what is not in the sources is said to be missing, never improvised.
 
 ## Syntax and modes
@@ -38,7 +46,7 @@ One command for "here is material, make it usable": documents, recordings, refer
 ## Gates and rules
 
 - `BEQUITE_INITIALIZED`. `ask` and `export` need `.bequite/knowledge/KNOWLEDGE_PACK.md` (else run `build`).
-- Plans only: no vector database, RAG runtime, SDK or automation platform is installed by this command; building goes through `/bq-feature` after the user approves the blueprint's tool choice.
+- Plans only: no vector database, RAG runtime, SDK or automation platform is installed by this command; building goes through `/bq-auto feature` after the user approves the blueprint's tool choice.
 - reference never copies protected assets, code or copy; it extracts the system and rebuilds originally (`bequite-human-taste`).
 - integrate and automation read the provider's own docs on the day (researcher); secrets are named, never written.
 
@@ -54,6 +62,6 @@ One command for "here is material, make it usable": documents, recordings, refer
 researcher · anti-hallucination · context-engineer · video-intel (recording) · human-taste and ux-ui-designer (reference) · backend-architect and security-reviewer (integrate) · automation (automation, bots) · writing-dna (strict prose fidelity) · localization-rtl (Arabic sources).
 
 ## What usually comes next
-- After build: `/bq-content course` (teaching material) · `export` (a chatbot) · `/bq-presentation` (a deck).
-- After reference: `/bq-uiux-variants` or `/bq-feature` with the blueprint.
-- After integrate or automation: `/bq-feature` to build it, once the tool choice is approved.
+- After build: `/bq-content course` (teaching material) · `export` (a chatbot) · `/bq-design deck` (a deck).
+- After reference: `/bq-ui variants` or `/bq-auto feature` with the blueprint.
+- After integrate or automation: `/bq-auto feature` to build it, once the tool choice is approved.

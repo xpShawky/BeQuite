@@ -1,6 +1,6 @@
 # Job Search Log
 
-Append-only chronicle of every `/bq-job-finder` run. Newest at top.
+Append-only chronicle of every `/bq-business jobs` run. Newest at top.
 
 ---
 

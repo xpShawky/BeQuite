@@ -37,24 +37,24 @@ These are always read at the start of any non-trivial command:
 
 ## Optional memory (read by specific commands)
 
-- `.bequite/state/ASSUMPTIONS.md` — `/bq-plan`, `/bq-research`, `/bq-clarify`
-- `.bequite/audits/DISCOVERY_REPORT.md` — `/bq-clarify`, `/bq-research`, `/bq-plan`, `/bq-audit`
-- `.bequite/work/<id>/research.md` — `/bq-plan`, `/bq-multi-plan`, `/bq-scope`
-- `.bequite/work/<id>/plan.md` — `/bq-assign`, `/bq-implement`, `/bq-review`
-- `.bequite/work/<id>/spec.md` — `/bq-plan`, `/bq-feature`, `/bq-implement`
-- `.bequite/work/<id>/tasks.md` — `/bq-implement`, `/bq-test`, `/bq-review`
-- `.bequite/work/<id>/tasks.md` — `/bq-implement`
-- `.bequite/uiux/SECTION_MAP.md` — `/bq-live-edit`, `/bq-uiux-variants`, frontend `/bq-fix`
-- `.bequite/uiux/LIVE_EDIT_LOG.md` — `/bq-live-edit`
-- `.bequite/uiux/UIUX_VARIANTS_REPORT.md` — `/bq-uiux-variants`
+- `.bequite/state/ASSUMPTIONS.md` — `/bq-plan`, `/bq-plan research`, `/bq-plan clarify`
+- `.bequite/audits/DISCOVERY_REPORT.md` — `/bq-plan clarify`, `/bq-plan research`, `/bq-plan`, `/bq-check audit`
+- `.bequite/work/<id>/research.md` — `/bq-plan`, `/bq-plan council`, `/bq-plan scope`
+- `.bequite/work/<id>/plan.md` — `/bq-plan tasks`, `/bq-auto implement`, `/bq-check review`
+- `.bequite/work/<id>/spec.md` — `/bq-plan`, `/bq-auto feature`, `/bq-auto implement`
+- `.bequite/work/<id>/tasks.md` — `/bq-auto implement`, `/bq-check test`, `/bq-check review`
+- `.bequite/work/<id>/tasks.md` — `/bq-auto implement`
+- `.bequite/uiux/SECTION_MAP.md` — `/bq-ui edit`, `/bq-ui variants`, frontend `/bq-fix`
+- `.bequite/uiux/LIVE_EDIT_LOG.md` — `/bq-ui edit`
+- `.bequite/uiux/UIUX_VARIANTS_REPORT.md` — `/bq-ui variants`
 - `.bequite/design/DESIGN_DNA.md` — **every frontend command, read before any UI work**
 - `.bequite/state/FRONTEND_CONTEXT_SUMMARY.md` — **every frontend task** — the cheap 1-screen design digest; read this before escalating to the full DNA
-- `.bequite/design/DESIGN_CONTINUITY_REPORT.md` — `/bq-audit`, `/bq-review`, `/bq-red-team`, `/bq-verify`, `/bq-auto` (frontend)
-- `.bequite/audits/VISUAL_QA_REPORT.md` — `/bq-verify`, `/bq-auto`, `/bq-feature` (frontend)
-- `.bequite/jobs/JOB_PROFILE.md` — `/bq-job-finder` (re-use if recent)
-- `.bequite/money/MONEY_PROFILE.md` — `/bq-make-money` (re-use if recent)
-- `.bequite/state/BEQUITE_VERSION.md` — `/bq-update`
-- `.bequite/state/UPDATE_SOURCE.md` — `/bq-update`
+- `.bequite/design/DESIGN_CONTINUITY_REPORT.md` — `/bq-check audit`, `/bq-check review`, `/bq-check red-team`, `/bq-check verify`, `/bq-auto` (frontend)
+- `.bequite/audits/VISUAL_QA_REPORT.md` — `/bq-check verify`, `/bq-auto`, `/bq-auto feature` (frontend)
+- `.bequite/jobs/JOB_PROFILE.md` — `/bq-business jobs` (re-use if recent)
+- `.bequite/money/MONEY_PROFILE.md` — `/bq-business earn` (re-use if recent)
+- `.bequite/state/BEQUITE_VERSION.md` — `/bq-pack update`
+- `.bequite/state/UPDATE_SOURCE.md` — `/bq-pack update`
 - `.bequite/principles/TOOL_NEUTRALITY.md` — every command that picks tools
 - `.bequite/decisions/` — every command that documents tool / architecture choices
 
@@ -66,9 +66,9 @@ These commands read only what they need; not all core memory:
 
 | Command | Reads |
 |---|---|
-| `/bq-help` | Nothing — static reference |
+| `/bequite help` | Nothing — static reference |
 | `/bequite short` | Core memory only — one-line output |
-| `/bq-explain` | Target file + 1-2 related files |
+| `/bequite explain` | Target file + 1-2 related files |
 | `/bequite` | Core memory + gate state |
 
 ---
@@ -77,36 +77,36 @@ These commands read only what they need; not all core memory:
 
 | Command | Reads (besides core) | Writes (besides logs) |
 |---|---|---|
-| `/bq-init` | Project manifests, README | All `.bequite/state/*` baselines |
-| `/bq-discover` | Project files broadly | `DISCOVERY_REPORT.md` |
-| `/bq-doctor` | Project manifests, env | `DOCTOR_REPORT.md` |
-| `/bq-clarify` | DISCOVERY, ASSUMPTIONS | `OPEN_QUESTIONS.md`, `DECISIONS.md` |
-| `/bq-research` | OPEN_QUESTIONS, DISCOVERY | `work/<id>/research.md` |
-| `/bq-scope` | OPEN_QUESTIONS, RESEARCH | `work/<id>/spec.md` |
-| `/bq-spec` | SCOPE, PROJECT_STATE | `specs/<slug>/spec.md`, `.bequite/plans/spec-<slug>.md` |
+| `/bequite init` | Project manifests, README | All `.bequite/state/*` baselines |
+| `/bequite discover` | Project files broadly | `DISCOVERY_REPORT.md` |
+| `/bequite doctor` | Project manifests, env | `DOCTOR_REPORT.md` |
+| `/bq-plan clarify` | DISCOVERY, ASSUMPTIONS | `OPEN_QUESTIONS.md`, `DECISIONS.md` |
+| `/bq-plan research` | OPEN_QUESTIONS, DISCOVERY | `work/<id>/research.md` |
+| `/bq-plan scope` | OPEN_QUESTIONS, RESEARCH | `work/<id>/spec.md` |
+| `/bq-plan spec` | SCOPE, PROJECT_STATE | `specs/<slug>/spec.md`, `.bequite/plans/spec-<slug>.md` |
 | `/bq-plan` | All P0-P1 outputs | `work/<id>/plan.md` |
-| `/bq-multi-plan` | All P0-P1 outputs | prompts + responses + merged plan |
-| `/bq-assign` | the plan | `work/<id>/tasks.md` |
-| `/bq-implement` | TASK_LIST, the plan, code | Source files, tests, `CHANGELOG [Unreleased]` |
-| `/bq-feature` | (self-contained) | feature mini-spec, source, tests |
+| `/bq-plan council` | All P0-P1 outputs | prompts + responses + merged plan |
+| `/bq-plan tasks` | the plan | `work/<id>/tasks.md` |
+| `/bq-auto implement` | TASK_LIST, the plan, code | Source files, tests, `CHANGELOG [Unreleased]` |
+| `/bq-auto feature` | (self-contained) | feature mini-spec, source, tests |
 | `/bq-fix` | ERROR_LOG, recent git log, source | source fix, regression test, `ERROR_LOG.md`, `MISTAKE_MEMORY.md` |
-| `/bq-test` | (test framework) | new test files |
-| `/bq-audit` | Repo broadly | `FULL_PROJECT_AUDIT.md`, `MISTAKE_MEMORY.md` |
-| `/bq-review` | Git diff, PLAN | `REVIEW-<ts>.md`, `MISTAKE_MEMORY.md` |
-| `/bq-red-team` | Diff, PLAN, RESEARCH | `RED_TEAM-<ts>.md`, `MISTAKE_MEMORY.md` |
-| `/bq-verify` | All applicable test runners | `work/<id>/verify.md`, `MISTAKE_MEMORY.md` |
-| `/bq-release` | VERIFY, CHANGELOG | version bump, CHANGELOG move |
-| `/bq-changelog` | git log, feature specs | CHANGELOG |
-| `/bq-memory` | All `.bequite/state/*` | `MEMORY_SNAPSHOT_<date>.md` |
-| `/bq-recover` | All `.bequite/` | `LAST_RUN.md` |
-| `/bq-handoff` | All `.bequite/` | `HANDOFF.md` |
-| `/bq-uiux-variants` | DISCOVERY, RESEARCH, tokens.css | variant files, `UIUX_VARIANTS_REPORT.md` |
-| `/bq-live-edit` | SECTION_MAP, source | source edits, `LIVE_EDIT_LOG.md` |
+| `/bq-check test` | (test framework) | new test files |
+| `/bq-check audit` | Repo broadly | `FULL_PROJECT_AUDIT.md`, `MISTAKE_MEMORY.md` |
+| `/bq-check review` | Git diff, PLAN | `REVIEW-<ts>.md`, `MISTAKE_MEMORY.md` |
+| `/bq-check red-team` | Diff, PLAN, RESEARCH | `RED_TEAM-<ts>.md`, `MISTAKE_MEMORY.md` |
+| `/bq-check verify` | All applicable test runners | `work/<id>/verify.md`, `MISTAKE_MEMORY.md` |
+| `/bq-ship release` | VERIFY, CHANGELOG | version bump, CHANGELOG move |
+| `/bq-ship changelog` | git log, feature specs | CHANGELOG |
+| `/bequite memory` | All `.bequite/state/*` | `MEMORY_SNAPSHOT_<date>.md` |
+| `/bequite recover` | All `.bequite/` | `LAST_RUN.md` |
+| `/bq-ship handoff` | All `.bequite/` | `HANDOFF.md` |
+| `/bq-ui variants` | DISCOVERY, RESEARCH, tokens.css | variant files, `UIUX_VARIANTS_REPORT.md` |
+| `/bq-ui edit` | SECTION_MAP, source | source edits, `LIVE_EDIT_LOG.md` |
 | `/bq-auto` | Core + per-intent | per-intent (delegates) |
-| `/bq-suggest` | Core memory only | `LAST_RUN.md` |
-| `/bq-job-finder` | JOB_PROFILE, JOB_SEARCH_LOG, OPPORTUNITIES | All `.bequite/jobs/*` |
-| `/bq-make-money` | MONEY_PROFILE, MONEY_SEARCH_LOG, OPPORTUNITIES | All `.bequite/money/*` |
-| `/bq-update` | BEQUITE_VERSION, UPDATE_SOURCE | `BEQUITE_VERSION.md`, `UPDATE_LOG.md`, backups |
+| `/bequite suggest` | Core memory only | `LAST_RUN.md` |
+| `/bq-business jobs` | JOB_PROFILE, JOB_SEARCH_LOG, OPPORTUNITIES | All `.bequite/jobs/*` |
+| `/bq-business earn` | MONEY_PROFILE, MONEY_SEARCH_LOG, OPPORTUNITIES | All `.bequite/money/*` |
+| `/bq-pack update` | BEQUITE_VERSION, UPDATE_SOURCE | `BEQUITE_VERSION.md`, `UPDATE_LOG.md`, backups |
 
 ---
 
@@ -144,8 +144,8 @@ This makes `/bq-auto` viable for long sessions without burning context on memory
 
 - **Always at session start** (the agent honors prior lessons)
 - **Before any fix** (`/bq-fix` — to recognize repeat patterns)
-- **Before any review** (`/bq-review`, `/bq-red-team` — to flag known traps)
-- **Before any audit** (`/bq-audit` — to inform what to look at)
+- **Before any review** (`/bq-check review`, `/bq-check red-team` — to flag known traps)
+- **Before any audit** (`/bq-check audit` — to inform what to look at)
 - **After any failure** (the agent itself triggered a banned-weasel-word check or a 3-failure threshold)
 
 Write to it only when:
@@ -167,7 +167,7 @@ Design intent is the part of memory that drifts fastest — it's why middle sect
 
 ## Recovery behavior
 
-`/bq-recover` reads **all** of `.bequite/` — that's intentional. It's the once-per-session "what was happening" command. The token cost is justified because the alternative is "user manually re-orients across 20+ files".
+`/bequite recover` reads **all** of `.bequite/` — that's intentional. It's the once-per-session "what was happening" command. The token cost is justified because the alternative is "user manually re-orients across 20+ files".
 
 After recovery, normal commands return to focused-reads.
 

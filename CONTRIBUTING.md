@@ -26,14 +26,14 @@ CI runs all three, plus an install with each installer. A `v*.*.*` tag runs `bq_
 ## Adding a command or a skill
 
 1. Justify the shape first. Should it be a command, an argument of an existing command, or a skill (`FEATURE_TYPE_TAXONOMY.md`)? Most new ideas are a mode of an existing command.
-2. In the same commit, update `COMMAND_ID_MAP.md` or `SKILL_REGISTRY.md` and `SKILL_ROUTER.md`, plus `ORCHESTRATION_MAP.md`, `commands.md`, `README.md`, `/bq-help`, the `/bequite` menu and `CHANGELOG.md`. Studio and business entries also go in `PACKS.txt`.
+2. In the same commit, update `COMMAND_ID_MAP.md` or `SKILL_REGISTRY.md` and `SKILL_ROUTER.md`, plus `ORCHESTRATION_MAP.md`, `commands.md`, `README.md`, `/bequite help`, the `/bequite` menu and `CHANGELOG.md`. Studio and business entries also go in `PACKS.txt`.
 3. A skill names its sources and the date they were last checked (`last_verified`), and keeps to the size budget the check warns about.
 4. Add at least one scenario under `evals/<skill>/` (see `evals/README.md`).
 5. A new gate goes in `templates/bequite/state/WORKFLOW_GATES.md` (project) or `templates/bequite/work/_template/gates.md` (work) before anything uses it.
 
 ## Removing or renaming a file
 
-Add its path (relative to `.claude/`) to `.claude/bequite/REMOVED.txt`. Installers and updates then move the old copy to `.bequite/backups/`, and never delete it. A hook that a user's settings still run is kept.
+Delete it. Installers and updates compare the last install with the new version and move the old copy to `.bequite/backups/` when the user did not change it. (`.claude/bequite/REMOVED.txt` covers only installs older than v5.) A hook that a user's settings still run is kept.
 
 ## What never goes in the repo
 

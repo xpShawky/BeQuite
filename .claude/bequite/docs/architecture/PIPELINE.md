@@ -1,6 +1,6 @@
 # The BeQuite pipeline
 
-The one description of how work flows. Every action command is an entry point into this pipeline: `/bq-auto` runs all of it for an intent, `/bq-feature`, `/bq-fix`, `/bq-motion` and `/bq-content` are routes that preset the stages, and the phase commands (`/bq-clarify`, `/bq-plan`, `/bq-implement`, `/bq-verify` ...) run one stage by hand. The short contract block at the top of each command points here; when the plugin's SessionStart hook is on, the state this pipeline needs is injected at the start of every session.
+The one description of how work flows. Every action command is an entry point into this pipeline: `/bq-auto` runs all of it for an intent, `/bq-auto feature`, `/bq-fix`, `/bq-motion` and `/bq-content` are routes that preset the stages, and the phase commands (`/bq-plan clarify`, `/bq-plan`, `/bq-auto implement`, `/bq-check verify` ...) run one stage by hand. The short contract block at the top of each command points here; when the plugin's SessionStart hook is on, the state this pipeline needs is injected at the start of every session.
 
 ## Size first
 
@@ -37,14 +37,14 @@ A later stage never starts while an earlier stage's gate is open; the command na
 | Entry point | Stages | Notes |
 |---|---|---|
 | `/bq-auto <intent>` | 0-10 for the intent's scope | creative intents stop at stage 6; see `/bq-auto` for intents and modes |
-| `/bq-feature` | 0, 1, 3 (scoped), 4, 5, 6, 7, 8, 9, 10 | the feature-type router: `FEATURE_AND_FIX_WORKFLOWS.md` |
+| `/bq-auto feature` | 0, 1, 3 (scoped), 4, 5, 6, 7, 8, 9, 10 | the feature-type router: `FEATURE_AND_FIX_WORKFLOWS.md` |
 | `/bq-fix` | 0, 1, reproduce (inside 3), 5 (root cause and the smallest patch), 7, 8, 9 (the regression test fails before, passes after), 10 | the fix-type router: `FEATURE_AND_FIX_WORKFLOWS.md` |
 | `/bq-motion` | 0, 1, 2, 3, 4, 5, 6 (script, style, render plan), 7 (animatic, build rounds), 9 (human test, QC), 10 | M-phases in `bequite-motion-director` |
 | `/bq-content` | 0, 1, 2 (radar and study), 5 (script), 6 (per post), 7 (produce, package), 9 (human test, package check), 10 | nothing is posted without a yes per post |
 | `/bq-design` | 0, 1, 2, 4 (directions), 6 (the owner picks a direction), 7 (build by route), 9 (judge, human test), 10 | the creative loop in `bequite-human-taste`; stops before any paid credit |
 | `/bq-agent` | 0, 1, 3 (how experts do the job), 5 (the spec), 6, 7 (one pilot), 9 (regression set), 10 | nothing is scheduled, posted or connected without a yes |
-| `/bq-remote` | 0, 1, 9 (local verification first), 6 (a yes per change on the server), 7 (apply), 10 | reading runs without a yes; the local folder stays the working copy |
-| phase commands | the one stage they name, plus 0, 1 and 10 | e.g. `/bq-plan` = 4 + 5, `/bq-verify` = 9 |
+| `/bq-ship remote` | 0, 1, 9 (local verification first), 6 (a yes per change on the server), 7 (apply), 10 | reading runs without a yes; the local folder stays the working copy |
+| phase commands | the one stage they name, plus 0, 1 and 10 | e.g. `/bq-plan` = 4 + 5, `/bq-check verify` = 9 |
 
 ## Subagents (when they pay)
 

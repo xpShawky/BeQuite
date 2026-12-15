@@ -1,6 +1,6 @@
 # Evidence Log
 
-> **Durable verification evidence** — the file backing `bequite-anti-hallucination`'s evidence-over-claims rule. Every "works / done / passes" claim in a long run records its proof here so it survives compaction and feeds `/bq-verify`, `/bq-review`, and audits. Short runs may paste evidence inline instead; long runs MUST externalize here.
+> **Durable verification evidence** — the file backing `bequite-anti-hallucination`'s evidence-over-claims rule. Every "works / done / passes" claim in a long run records its proof here so it survives compaction and feeds `/bq-check verify`, `/bq-check review`, and audits. Short runs may paste evidence inline instead; long runs MUST externalize here.
 >
 > Per `.claude/bequite/docs/architecture/CONTEXT_ENGINEERING.md` + execution contract step 8.
 

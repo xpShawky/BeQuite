@@ -1,6 +1,6 @@
 # Remote targets
 
-Servers this project can reach from the local session through `/bq-remote`. One row per target. The local folder stays the working copy.
+Servers this project can reach from the local session through `/bq-ship remote`. One row per target. The local folder stays the working copy.
 
 **Never write keys, passwords, IP addresses, host names or tokens here.** The ssh alias in `~/.ssh/config` holds the connection; the user's ssh agent holds the key.
 
@@ -12,5 +12,5 @@ Rule: reading (status, logs, diff) runs without a yes. Anything that changes a s
 
 ## Notes
 
-- A target with permission `read` refuses `/bq-remote apply`.
+- A target with permission `read` refuses `/bq-ship remote apply`.
 - Removing a target keeps the record of past runs in the work logs.

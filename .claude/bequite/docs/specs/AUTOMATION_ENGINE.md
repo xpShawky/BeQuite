@@ -4,7 +4,7 @@ Turn a workflow or bot idea into a **tool-neutral automation blueprint**. Comman
 
 ## Why a command (not an argument)
 
-Distinct recurring workflow (triggers→actions→reliability→security), its own 10-artifact set, its own skill, reusable across projects and by `/bq-offer local-business`. Bots are a **profile** (`bot`), not a separate command — same engine, extra safety section.
+Distinct recurring workflow (triggers→actions→reliability→security), its own 10-artifact set, its own skill, reusable across projects and by `/bq-business offer local-business`. Bots are a **profile** (`bot`), not a separate command — same engine, extra safety section.
 
 ## Outputs — `.bequite/automation/`
 

@@ -48,7 +48,7 @@ In one course batch, 54 ideas became 10 proposed changes; most of the rest was A
 
 - **As a skill:** the description says what it does and when to use it, in the words a user types; only the name and description are always loaded, the body loads on use, and reference files load when the body points to them. In Claude Code, the description and its "when to use" text are cut at 1,536 characters, so the trigger words go first (Claude Code skills docs, read by the study 2026-11-26). The pack's own rubric is `bequite-skill-auditor`.
 - **As a subagent:** a file with a name, a description, the short tool list and a model role (shape: `agents/bq-worker.md`). In Claude Code a subagent's `skills` list injects the full skill content at start, so a specialist worker can begin with its rules already loaded, with no retrieval step (sub-agents docs, read by the study 2026-11-26). Subagents do not inherit the parent's skills or auto memory unless named.
-- **Graduation:** a recipe that has worked across three evidenced uses can become a pack skill through `/bq-forge`, with the owner's yes.
+- **Graduation:** a recipe that has worked across three evidenced uses can become a pack skill through `/bq-pack forge`, with the owner's yes.
 
 ## A specialist card (template)
 

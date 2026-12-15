@@ -1,6 +1,6 @@
 # Job Search Profile
 
-Populated by `/bq-job-finder` intake. Re-used on repeat runs (< 30 days old).
+Populated by `/bq-business jobs` intake. Re-used on repeat runs (< 30 days old).
 
 ---
 
@@ -46,4 +46,4 @@ Populated by `/bq-job-finder` intake. Re-used on repeat runs (< 30 days old).
 
 ---
 
-(filled by `/bq-job-finder` intake)
+(filled by `/bq-business jobs` intake)

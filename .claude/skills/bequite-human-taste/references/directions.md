@@ -15,7 +15,7 @@ Why more than one, and why the idea: in a live test of 48 generated hero section
 
 ## 2. The fields
 
-Write `work/<id>/directions.md` with one block per direction. The route field reads two project files: `.bequite/state/CAPABILITIES.md` (if it is missing, run `/bq-doctor` first) and `.bequite/state/MODEL_NOTES.md` (if it is missing, copy the pack's template `templates/bequite/state/MODEL_NOTES.md` and treat every model as untested).
+Write `work/<id>/directions.md` with one block per direction. The route field reads two project files: `.bequite/state/CAPABILITIES.md` (if it is missing, run `/bequite doctor` first) and `.bequite/state/MODEL_NOTES.md` (if it is missing, copy the pack's template `templates/bequite/state/MODEL_NOTES.md` and treat every model as untested).
 
 ```
 ### Direction A: <a name of two or three words>

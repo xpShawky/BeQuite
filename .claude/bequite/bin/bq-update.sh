@@ -78,7 +78,7 @@ update_main() {
       fi
       where="github.com/$slug"
       lower_slug="$(printf '%s' "$slug" | tr 'A-Z' 'a-z')"; lower_official="$(printf '%s' "$official" | tr 'A-Z' 'a-z')"
-      [ "$lower_slug" = "$lower_official" ] || report="updates install by themselves only from github.com/$official; run /bq-update for $where"
+      [ "$lower_slug" = "$lower_official" ] || report="updates install by themselves only from github.com/$official; run /bq-pack update for $where"
       [ -n "$pinned" ] && where="$where@$pinned"
       key="github|$slug|$pinned" ;;
   esac
@@ -110,7 +110,7 @@ update_main() {
       case "$result" in
         current|updated) echo "BeQuite v$installed is current (checked $age min ago)."; return 0 ;;
         skipped) echo "BeQuite update check skipped $age min ago (no release reachable). Continuing with v$installed."; return 0 ;;
-        available) echo "BeQuite $cached_pub is available (installed: v$installed; checked $age min ago). Run /bq-update."; return 0 ;;
+        available) echo "BeQuite $cached_pub is available (installed: v$installed; checked $age min ago). Run /bq-pack update."; return 0 ;;
         failed) echo "The last BeQuite update failed $age min ago (see .bequite/logs/UPDATE_LOG.md); it is retried tomorrow. Continuing with v$installed."; return 0 ;;
       esac
     fi
@@ -146,7 +146,7 @@ update_main() {
   [ "$auto" != "on" ] && report="Auto update is $(clean "$auto") in $src_md"
   if [ -n "$report" ]; then
     write_check "available" "$published"
-    echo "BeQuite v$published is available (installed: v$installed; $report). Run /bq-update to install it."
+    echo "BeQuite v$published is available (installed: v$installed; $report). Run /bq-pack update to install it."
     return 0
   fi
   command -v git >/dev/null 2>&1 || { write_check "skipped" "$published"; echo "BeQuite v$published is available but git is missing, so it cannot install. Continuing with v$installed."; return 0; }
@@ -161,14 +161,16 @@ update_main() {
   [ -n "$tmp" ] && [ -d "$tmp" ] || { rmdir "$lock" 2>/dev/null; echo "BeQuite update skipped: no temp folder. Continuing with v$installed."; return 0; }
   trap 'rm -rf "${tmp:?}"; rmdir "$lock" 2>/dev/null' EXIT
 
+  man=".bequite/state/INSTALL_MANIFEST.txt"   # the hashes that tell your edits from the pack's files
   stamp="$(date +%Y%m%d-%H%M%S)-$$"; backup=".bequite/backups/$stamp-v$installed"; log=".bequite/logs/UPDATE_LOG.md"
   mkdir -p "$backup/.claude/skills" "$backup/.bequite/state" .bequite/logs || { echo "BeQuite update skipped: could not create $backup. Continuing with v$installed."; return 0; }
-  [ -d .claude/commands ] && cp -R .claude/commands "$backup/.claude/commands"
-  for d in .claude/skills/bequite-*/; do [ -d "$d" ] && cp -R "${d%/}" "$backup/.claude/skills/"; done
-  [ -d .claude/bequite ] && cp -R .claude/bequite "$backup/.claude/bequite"
-  for x in hooks agents; do [ -d ".claude/$x" ] && cp -R ".claude/$x" "$backup/.claude/$x"; done
-  for f in CLAUDE.md commands.md; do [ -f "$f" ] && cp "$f" "$backup/$f"; done
-  [ -f "$ver_md" ] && cp "$ver_md" "$backup/$ver_md"
+  saved=1
+  if [ -d .claude/commands ]; then cp -R .claude/commands "$backup/.claude/commands" || saved=0; fi
+  for d in .claude/skills/bequite-*/; do if [ -d "$d" ]; then cp -R "${d%/}" "$backup/.claude/skills/" || saved=0; fi; done
+  for x in bequite hooks agents; do if [ -d ".claude/$x" ]; then cp -R ".claude/$x" "$backup/.claude/$x" || saved=0; fi; done
+  for f in CLAUDE.md AGENTS.md commands.md "$ver_md" .bequite/state/PACKS.md .bequite/state/OTHER_AGENTS.md "$man"; do if [ -f "$f" ]; then cp "$f" "$backup/$f" || saved=0; fi; done
+  if [ -d .agents/skills ]; then mkdir -p "$backup/.agents" && cp -R .agents/skills "$backup/.agents/skills" || saved=0; fi
+  [ "$saved" = 1 ] || { echo "BeQuite update skipped: the backup in $backup could not be completed. Nothing was changed. Continuing with v$installed."; return 0; }
   { echo; echo "## $(date -u +%Y-%m-%dT%H:%M:%SZ) automatic update v$installed -> v$published ($where)"; echo; echo "Backup: $backup"; echo; echo '```'; } >> "$log"
 
   find .bequite -type f > "$tmp/before.txt" 2>/dev/null   # so the migration can name the files this update added
@@ -181,15 +183,22 @@ update_main() {
   fi
   got="$(tr -d ' \r\n' < "$tmp/src/VERSION" 2>/dev/null)"; got="${got#v}"
   if [ "$ok" = 1 ] && [ "$got" != "$published" ]; then echo "VERSION in the downloaded source is '$got', expected $published: not installed." >> "$log"; ok=0; fi
+  if [ "$ok" = 1 ] && [ ! -f "$tmp/src/.claude/bequite/bin/bq-place.sh" ]; then
+    echo "v$published is older than the protection of edited files; its installer would overwrite them, so it was not run." >> "$log"; echo '```' >> "$log"
+    write_check "available" "$published"
+    echo "BeQuite v$published was not installed by itself: versions before 6.1.0 overwrite files you edited. Run /bq-pack update if you want it anyway. Continuing with v$installed."
+    return 0
+  fi
   if [ "$ok" = 1 ]; then
-    BEQUITE_INSTALLED_FROM="$where" bash "$tmp/src/scripts/install-bequite.sh" --from-local "$tmp/src" --force >> "$log" 2>&1 || ok=0
+    BEQUITE_UNDO_DIR="$tmp/undo" BEQUITE_INSTALLED_FROM="$where" bash "$tmp/src/scripts/install-bequite.sh" --from-local "$tmp/src" --force > "$tmp/install.out" 2>&1 || ok=0
+    cat "$tmp/install.out" >> "$log"
   fi
   echo '```' >> "$log"
   now_ver="$(word "$(field "$ver_md" "Version")")"; now_ver="${now_ver#v}"
   if [ "$ok" = 1 ] && [ "$now_ver" = "$published" ] && [ -f .claude/bequite/bin/bq-update.sh ] && [ -f .claude/commands/bequite.md ]; then
     # the new version's migration; it backs up into the same folder, so a failure restores everything below
-    if [ -f .claude/bequite/bin/bq-migrate.sh ]; then
-      bash .claude/bequite/bin/bq-migrate.sh --source "$tmp/src" --backup "$backup" --before "$tmp/before.txt" >> "$log" 2>&1 || ok=0
+    if [ -f "$tmp/src/.claude/bequite/bin/bq-migrate.sh" ]; then
+      bash "$tmp/src/.claude/bequite/bin/bq-migrate.sh" --root "$root" --source "$tmp/src" --backup "$backup" --before "$tmp/before.txt" >> "$log" 2>&1 || ok=0
     fi
   else
     ok=0
@@ -197,11 +206,16 @@ update_main() {
   if [ "$ok" = 1 ]; then
     installed="$published"; key="${key%|v*}|v$published"
     write_check "updated" "$published"
-    echo "BeQuite updated to v$published from $where (backup: $backup). The new commands load from the next command on; carry on with the task."
+    kept="$(sed -n 's/^  kept \([0-9][0-9]*\) file(s) you changed.*/\1/p' "$tmp/install.out" | awk '{ n += $1 } END { print n + 0 }')"
+    [ "$kept" -gt 0 ] && kept=" Kept $kept file(s) you changed; the new versions are beside them as .new (list: $log)." || kept=""
+    echo "BeQuite updated to v$published from $where (backup: $backup).$kept The new commands load from the next command on; carry on with the task."
   else
-    # put the previous files back (copy over; nothing is deleted)
+    # put the previous files back: first the installer's own journal (a failed installer already did it), then the backup
+    ( . "$tmp/src/.claude/bequite/bin/bq-place.sh" 2>/dev/null && BQ_UNDO="$tmp/undo" && bq_undo "$backup/failed" ) 2>/dev/null
     [ -d "$backup/.claude" ] && cp -R "$backup/.claude/." .claude/ 2>/dev/null
     for f in CLAUDE.md AGENTS.md commands.md; do [ -f "$backup/$f" ] && cp "$backup/$f" "$f"; done
+    [ -d "$backup/.agents" ] && cp -R "$backup/.agents/." .agents/ 2>/dev/null
+    [ -f "$backup/$man" ] || { [ -f "$man" ] && mv "$man" "$backup/failed-manifest.txt"; }   # hashes of files that were just put back would be wrong
     [ -d "$backup/.bequite" ] && cp -R "$backup/.bequite/." .bequite/ 2>/dev/null   # version file and memory files the migration changed
     echo "Restored the previous files from $backup." >> "$log"
     write_check "failed" "$published"
@@ -219,7 +233,7 @@ main() {
       mkdir -p .bequite/logs
       # a version that an older updater installed without migrating (does nothing when already migrated)
       bash .claude/bequite/bin/bq-migrate.sh >> .bequite/logs/UPDATE_LOG.md 2>&1 \
-        || note="The BeQuite migration to the installed version failed and its changes were put back (log: .bequite/logs/UPDATE_LOG.md); run /bq-update."
+        || note="The BeQuite migration to the installed version failed and its changes were put back (log: .bequite/logs/UPDATE_LOG.md); run /bq-pack update."
       [ -n "$note" ] || note="$(bash .claude/bequite/bin/bq-migrate.sh --notice 2>/dev/null | head -n 1)"
     fi ;;
   esac

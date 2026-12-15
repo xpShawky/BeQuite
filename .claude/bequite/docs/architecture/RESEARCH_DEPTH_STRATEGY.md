@@ -2,7 +2,7 @@
 
 **Status:** active
 **Adopted:** 2026-05-11
-**Reference:** TOOL_NEUTRALITY.md, `.claude/commands/bq-research.md`, `.claude/skills/bequite-researcher/SKILL.md`
+**Reference:** TOOL_NEUTRALITY.md, `.claude/bequite/playbooks/research.md`, `.claude/skills/bequite-researcher/SKILL.md`
 
 **Related strategies:**
 - `AUTO_MODE_STRATEGY.md` §11 "Operating modes" — **Deep Mode** activates the full 11-dim research; **Fast Mode** scopes to 3 dims (stack / security / scale)
@@ -97,7 +97,7 @@ After research, `/bq-plan` produces decision sections (Problem / Options / Sourc
 
 ## See also
 
-- `.claude/commands/bq-research.md` — the command spec
+- `.claude/bequite/playbooks/research.md` — the command spec
 - `.claude/skills/bequite-researcher/SKILL.md` — deep procedures per dimension
 - TOOL_NEUTRALITY.md — the candidate-not-default rule
-- `/bq-multi-plan` — when research leaves a tie
+- `/bq-plan council` — when research leaves a tie

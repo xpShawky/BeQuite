@@ -1,6 +1,6 @@
 # Live Edit Log
 
-Append-only chronicle of every `/bq-live-edit` call. Newest at top.
+Append-only chronicle of every `/bq-ui edit` call. Newest at top.
 
 ---
 
@@ -26,4 +26,4 @@ Append-only chronicle of every `/bq-live-edit` call. Newest at top.
   **Notes:** <free-form>
 -->
 
-(no edits logged yet — run `/bq-live-edit` to add entries)
+(no edits logged yet — run `/bq-ui edit` to add entries)

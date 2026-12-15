@@ -38,7 +38,7 @@ Auto mode pauses for an explicit yes before each of these, in every mode:
 9. Deleting an implementation that still has callers.
 10. A task that contradicts the locked scope.
 11. Anything, when the user asked for manual approval (`--manual-approval`).
-12. The cost ceiling (default $20 per session, or the work's `/bq-budget`).
+12. The cost ceiling (default $20 per session, or the work's `/bq-pack budget`).
 13. The wall-clock ceiling (default 6 hours).
 14. A banned word in a completion claim that cannot be replaced by evidence.
 15. Three consecutive failures on one task.

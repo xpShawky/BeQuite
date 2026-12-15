@@ -24,7 +24,7 @@ Judge the size of each request and take the lightest path that gets it right. Go
 
 | Size | When | Path |
 |---|---|---|
-| Quick | the change is small and clear (he named it, or the cause is known) and easy to undo: an edit, a flag, a small fix | do it, run the one check that proves it, say what changed. No plan, no work folder, no log |
+| Quick | the change is small and clear (he named it, or the cause is known) and easy to undo: an edit, a flag, a small fix | do it, run the one check that proves it (for something people see: look at it rendered, phone width included), say what changed. No plan, no work folder, no log |
 | Standard | a feature with several parts, a bug with an unknown cause, a new piece people will see | the skill from the table below, a plan of a few lines in the reply, build all of it, verify, one line in `.bequite/logs/AGENT_LOG.md` |
 | Deep | he says deep, or it is new ground, or it touches auth, data, money or production, or a check failed twice | research, options, his approval of the plan, a work folder (the `bq-work` command), an independent check by a fresh session or a second agent |
 
@@ -32,9 +32,11 @@ Parts that do not depend on each other run in parallel where the tool allows it.
 
 ### Route
 
-| The request | Load |
+The size sets how much process; this table sets which skill, at every size. Find every part of the request that matches a row and, before the first edit, open the `SKILL.md` of the first skill of its row. One message often holds two kinds of work: "add a field, and make it look better" is also design work, and design is the part that gets skipped.
+
+| The request | Open first |
 |---|---|
-| a page, a screen, a component | `bequite-frontend-design-system`, `bequite-human-taste` |
+| a page, a screen, a component; "make it nicer", "fix the look" | `bequite-frontend-design-system`, `bequite-human-taste` |
 | a poster, a post, a logo, an image | `bequite-graphic-design`, `bequite-image-direction`, `bequite-human-taste` |
 | a film, a reel, an animation, a voice-over | `bequite-motion-director` |
 | copy, hooks, Arabic or right-to-left text | `bequite-hooks-and-copy`, `bequite-localization-rtl` |
@@ -42,6 +44,8 @@ Parts that do not depend on each other run in parallel where the tool allows it.
 | backend, database, deploy, security, tests | the skill of that name (`bequite-backend-architect`, `bequite-database-architect`, `bequite-devops-cloud`, `bequite-security-reviewer`, `bequite-testing-gate`) |
 | facts that change, or a kind of job new to this project | `bequite-researcher` |
 | agents, delegation, another model | `bequite-delegation`, `bequite-agent-team` |
+
+The floor for anything people see, even in a small edit: drawn icons (SVG), never emoji; a typeface chosen for the language, with clear steps between title, text and note; one accent colour, used where the eye should go; delete and other risky actions quiet until needed; long text, empty and error states handled; then look at it rendered at 390 px and on a desktop, and fix what a designer would send back.
 
 Creative work: look first at the one or two approved pieces that match the job (`.bequite/gold/INDEX.md`, and `~/.bequite/gold/` for all his projects; open the pictures), then build the whole piece in the strongest direction and show it. Offer other directions only when he asks for options or gave no direction, and then as built variants, not as descriptions.
 

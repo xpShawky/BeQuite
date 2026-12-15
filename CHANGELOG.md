@@ -16,6 +16,7 @@ An update never overwrites what you changed, and 56 commands became 14.
 - **14 commands:** `/bequite`, `/bq-auto`, `/bq-fix`, `/bq-plan`, `/bq-check`, `/bq-ship`, `/bq-ui`, `/bq-design`, `/bq-motion`, `/bq-content`, `/bq-knowledge`, `/bq-agent`, `/bq-business`, `/bq-pack`. The other 47 are modes of these; each keeps its full text as a playbook in `.claude/bequite/playbooks/`. `commands.md` is rewritten around them and ends with the old-to-new table.
 - Other agents get one pointer skill per command, so 14 in place of 56.
 - An automatic update no longer runs the delegate-skills step; only an install by hand does.
+- The always-loaded block now carries a short floor for anything people see (drawn icons, a chosen typeface, one accent, a look at it rendered at 390 px), and says that a design request inside a longer message is still design work. Found by a trial: a small project whose owner asked for three things at once got the look done without the design skill.
 
 ### Fixed
 - An update deleted files you had put inside a shipped skill folder or inside `.claude/bequite/`. It no longer deletes anything in the project.

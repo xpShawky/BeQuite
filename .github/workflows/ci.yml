@@ -55,6 +55,7 @@ jobs:
           - { os: macos-latest, engine: bash }
           - { os: windows-latest, engine: powershell }
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}   # its runners are often not available; a red result there is still shown
     steps:
       - uses: actions/checkout@v4
         with:

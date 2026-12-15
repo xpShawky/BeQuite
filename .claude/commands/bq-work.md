@@ -8,7 +8,7 @@ description: 'Manage work folders (W0.8). Every feature, fix, film, course or re
 > **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
 > 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
 > 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
-> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production, or a check failed twice): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
@@ -26,13 +26,13 @@ Spec: `.claude/bequite/docs/architecture/WORK_FOLDERS.md`. Most commands create 
 
 ## Skills first
 
-Announce the `Skill Selection:` block before acting. Usually: `bequite-context-engineer` (folder hygiene, state) · `bequite-orchestrator` (deciding whether a request is new work) · `bequite-guard-pass` (close/converge).
+Skills, usually: `bequite-context-engineer` (folder hygiene, state) · `bequite-orchestrator` (deciding whether a request is new work) · `bequite-guard-pass` (close/converge).
 
 ## new
 
 1. Read `.bequite/ACTIVE.md`, list `work/` and `archive/`. Next id = highest existing 4-digit id + 1 (never reuse).
 2. Slug = short kebab-case of the title (max 5 words). Folder = `.bequite/work/<id>-<slug>/`.
-3. Copy `.bequite/work/_template/` into it. Fill `README.md` (`{{ID}}`, `{{TITLE}}`, `{{TYPE}}`, `{{DATE}}`, `{{REQUEST}}`). In `gates.md`, switch the gate groups for this type from `n/a` to `pending` (fix, feature, web, motion). When the work's output is visible to a person (a page, a still, a film, a deck, a post, copy), also set the four creative gates to `pending`: `REFERENCES_STUDIED`, `DIRECTION_SELECTED`, `JUDGE_DONE`, `HUMAN_TEST_PASSED`.
+3. Copy `.bequite/work/_template/` into it. Fill `README.md` (`{{ID}}`, `{{TITLE}}`, `{{TYPE}}`, `{{DATE}}`, `{{REQUEST}}`). In `gates.md`, switch the gate groups for this type from `n/a` to `pending` (fix, feature, web, motion). When the work is a new creative piece run at deep size, or the owner asked for the full creative loop, also set the four creative gates to `pending`: `REFERENCES_STUDIED`, `DIRECTION_SELECTED`, `JUDGE_DONE`, `HUMAN_TEST_PASSED`.
 4. Write `.bequite/ACTIVE.md` (id, title, type, phase = framing, folder).
 5. First entry in `log.md`; one line in `.bequite/logs/AGENT_LOG.md`.
 6. Say in one line: `Started work <id> - <title> (<type>) at .bequite/work/<id>-<slug>/`.
@@ -62,6 +62,5 @@ If `work/` does not exist but old flat files do (`.bequite/plans/SCOPE.md`, `IMP
 
 `work/<id>/log.md` · `.bequite/ACTIVE.md` · `.bequite/logs/AGENT_LOG.md` · `.bequite/state/LAST_RUN.md` · `MISTAKE_MEMORY.md` when a lesson surfaced.
 
-## Next Command Recommendations
-
+## What usually comes next
 After `new`: `/bq-clarify` (or `/bq-motion` / `/bq-design` / `/bq-agent` / `/bq-feature` / `/bq-fix` for their types). After `close`: `/bq-release` if a release is due, otherwise `/bequite`.

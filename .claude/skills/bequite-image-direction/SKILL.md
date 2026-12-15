@@ -21,11 +21,11 @@ The agent brings the idea and the taste. The model makes the plate. The agent ju
 - A direction in `directions.md` names the route "generate" or "mixed": a poster or cover plate, a key visual, a page hero, a mood frame, an in-between shot for a film (with `bequite-motion-director`).
 - The owner asks for a prompt, or says a generated image looks like stock, like a render, or "like AI".
 - Not for: logos and marks, UI, charts, exact text, prices or dates, a real person's face. Those take another route (`route-by-strength.md` sections 1 and 3).
-- Not before the engine's stages 1 and 2. A prompt cannot supply a missing idea. No references kept and no direction picked: stop and name the missing gate.
+- In the deep loop, not before the engine's stages 1 and 2. At quick and standard size the owner's direction, his reference or the idea sentence is enough. A prompt cannot supply a missing idea: with no idea and no reference at all, write the idea sentence first or ask for one.
 
 ## Procedure
 
-1. **Check the inputs.** `references.md` holds five kept references. `directions.md` holds the picked direction with its idea sentence and named style. For a brand's product, the brand's own photo is at hand as reference 1. If any is missing, go back to the engine.
+1. **Check the inputs.** `references.md` holds five kept references. `directions.md` holds the picked direction with its idea sentence and named style. For a brand's product, the brand's own photo is at hand as reference 1. In the deep loop, if any is missing, go back to the engine; at quick and standard size the owner's direction, his reference or the gold pieces stand in for them.
 2. **Read the model notes.** Open `.bequite/state/MODEL_NOTES.md` for the model about to be used. A model with no dated notes is untested: say so to the owner and keep the first round small.
 3. **Write the design-framed prompt.** Follow `references/prompt-structure.md`: the artefact and its medium first, then use and intent, subject, set and props, light, camera, texture, composition and ratio, numbered references with roles, exclusions phrased as what to do, and a reserved empty area where the text goes later. Read the prompt back once against the idea sentence: is the idea in it?
 4. **State the cost.** Before any paid round: the tool, the number of images, the credit or money cost, and whose account. Wait for a yes. A free tier is stated as free.

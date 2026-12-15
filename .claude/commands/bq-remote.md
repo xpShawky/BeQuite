@@ -8,7 +8,7 @@ description: 'Remote targets (C27). Work on a remote server from the local sessi
 > **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
 > 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
 > 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
-> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production, or a check failed twice): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
@@ -32,7 +32,7 @@ One row per target: ssh alias, role (`staging` or `production`), app path on the
 
 ## Steps (every mode)
 
-1. **Skills first.** Announce `Skill Selection:`: `bequite-devops-cloud`, with `bequite-security-reviewer` when the change touches auth, secrets or the network, and `bequite-release-gate` before an `apply` to production.
+1. **Skills.** Load `bequite-devops-cloud`, with `bequite-security-reviewer` when the change touches auth, secrets or the network, and `bequite-release-gate` before an `apply` to production.
 2. **Resolve the target.** Read `REMOTES.md`. Unknown alias: refuse and suggest `targets add`. No alias given and more than one target: ask which one.
 3. **Log every command** run on a server in the work's `log.md` and `.bequite/logs/AGENT_LOG.md`: time, alias, the exact command, exit code, and the first lines of output. Secret values never go in a log.
 
@@ -65,6 +65,5 @@ Read the alias list from `~/.ssh/config` (names only). Ask the role, app path, d
 
 `work/<id>/log.md` (every server command) · `evidence.md` (each `apply`) · `.bequite/state/REMOTES.md` (targets) · `.bequite/state/LAST_RUN.md` · `.bequite/logs/AGENT_LOG.md` · `.bequite/state/MISTAKE_MEMORY.md` when a deploy taught a lesson.
 
-## Next Command Recommendations
-
+## What usually comes next
 Before `apply`: `/bq-verify`, then `/bq-remote diff`. After `apply`: `/bq-remote logs` a while later, then `/bq-release` if a release is due. For CI or deploy design: `/bq-plan` with `bequite-devops-cloud`.

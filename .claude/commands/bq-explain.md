@@ -35,6 +35,5 @@ Not for changing anything (`/bq-fix`, `/bq-feature`), for a whole-project assess
 - Every claim about the code comes from reading it in this session.
 - No banned weasel words about behaviour: read it, or say it is unverified.
 
-## Next Command Recommendations (typical)
-
+## What usually comes next
 `/bq-explain "<another target>"` · `/bq-handoff` when preparing a handoff · `/bq-audit` when the explanation surfaced concerns.

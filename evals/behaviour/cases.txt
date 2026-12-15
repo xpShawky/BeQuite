@@ -1,0 +1,16 @@
+none|t1-line|claude-sonnet-5-5|medium|std|In app.py, change the greeting from Hello to Welcome.
+v500|t1-line|claude-sonnet-5-5|medium|std|In app.py, change the greeting from Hello to Welcome.
+v551|t1-line|claude-sonnet-5-5|medium|std|In app.py, change the greeting from Hello to Welcome.
+none|t1-line|claude-sonnet-5-5|medium|nosp|In app.py, change the greeting from Hello to Welcome.
+none|t2-fix|claude-sonnet-5-5|medium|std|The test test_total_with_discount in tests/test_cart.py fails. Fix the bug.
+v500|t2-fix|claude-sonnet-5-5|medium|std|The test test_total_with_discount in tests/test_cart.py fails. Fix the bug.
+v551|t2-fix|claude-sonnet-5-5|medium|std|The test test_total_with_discount in tests/test_cart.py fails. Fix the bug.
+v500|t2-fixcmd|claude-sonnet-5-5|medium|std|/bq-fix The test test_total_with_discount in tests/test_cart.py fails. Fix the bug.
+v551|t2-fixcmd|claude-sonnet-5-5|medium|std|/bq-fix The test test_total_with_discount in tests/test_cart.py fails. Fix the bug.
+none|t3-feat|claude-sonnet-5-5|medium|std|Add a --json flag to cli.py that prints the result as JSON, for example {"total": 29.0}.
+v500|t3-feat|claude-sonnet-5-5|medium|std|Add a --json flag to cli.py that prints the result as JSON, for example {"total": 29.0}.
+v551|t3-feat|claude-sonnet-5-5|medium|std|Add a --json flag to cli.py that prints the result as JSON, for example {"total": 29.0}.
+none|t3-feat|claude-sonnet-5-5|medium|nosp|Add a --json flag to cli.py that prints the result as JSON, for example {"total": 29.0}.
+none|t1-line|default|default|std|In app.py, change the greeting from Hello to Welcome.
+v551|t1-line|default|default|std|In app.py, change the greeting from Hello to Welcome.
+v551|t2-fixcmd|default|default|std|/bq-fix The test test_total_with_discount in tests/test_cart.py fails. Fix the bug.

@@ -184,18 +184,35 @@ EOF
   done
   [ $works = 0 ] && echo "- Work folders: none needed the new gates"
 
-  # 2b. v5.5 set these two gates to pending on work that was already open. An update never blocks open work: back to n/a.
+  # 2b. v5.5 set these two gates to pending on work that was already open. An update never blocks open work:
+  #     a gate goes back to n/a only when this work's log says the migration added that gate as pending,
+  #     the work is still open, and the row is still pending inside the Creative section.
   for d in .bequite/work/*/; do
     [ -d "$d" ] || continue
     id="$(basename "$d")"; [ "$id" = "_template" ] && continue
+    st="$(word "$(field "$d/README.md" "Status")")"
+    case "$st" in done|archived) continue ;; esac
     g="${d}gates.md"; l="${d}log.md"
     [ -f "$g" ] && [ -f "$l" ] || continue
-    grep -q 'bq-update migration - added .* as pending' "$l" || continue
-    grep -Eq '^\| `(DIRECTION_SELECTED|JUDGE_DONE)` \| pending \|' "$g" || continue
-    save "$g" || { undo "backing up $g"; return 1; }
-    sed -E 's/^(\| `(DIRECTION_SELECTED|JUDGE_DONE)` \| )pending( \|)/\1n\/a\3/' "$g" > "$g.bqmig" && mv "$g.bqmig" "$g" \
-      || { rm -f "$g.bqmig" 2>/dev/null; undo "relaxing the gates in $g"; return 1; }
-    echo "- $id: DIRECTION_SELECTED and JUDGE_DONE are back to n/a (an update never blocks work that was already open)"
+    relax=""
+    for gate in DIRECTION_SELECTED JUDGE_DONE; do
+      grep 'bq-update migration - added .* as pending' "$l" | grep -q "$gate" && relax="$relax $gate"
+    done
+    [ -n "$relax" ] || continue
+    tmp="$(mktemp "${g}.XXXXXX" 2>/dev/null)" || continue
+    BQ_RELAX="$relax" awk '
+      BEGIN { n = split(ENVIRON["BQ_RELAX"], want, " ") }
+      /^## / { s = ($0 ~ /^## Creative/) }
+      s { for (i = 1; i <= n; i++) if (index($0, "| `" want[i] "` | pending |") == 1) { sub(/\| pending \|/, "| n/a |"); changed = 1 } }
+      { print }
+      END { exit changed ? 0 : 3 }
+    ' "$g" > "$tmp"
+    rc=$?
+    if [ $rc = 3 ]; then rm -f "$tmp"; continue; fi
+    if [ $rc != 0 ]; then rm -f "$tmp"; undo "relaxing the gates in $g"; return 1; fi
+    save "$g" || { rm -f "$tmp"; undo "backing up $g"; return 1; }
+    mv "$tmp" "$g" || { rm -f "$tmp"; undo "relaxing the gates in $g"; return 1; }
+    echo "- $id:$relax back to n/a (an update never blocks work that was already open)"
   done
 
   # 3. the BeQuite block in CLAUDE.md (only between both markers; text outside is never touched)

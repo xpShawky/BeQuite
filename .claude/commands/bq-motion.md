@@ -8,7 +8,7 @@ description: 'Motion film studio (C18). Direct a product launch film, promo, ad,
 > **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
 > 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
 > 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
-> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production, or a check failed twice): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
@@ -31,7 +31,7 @@ Examples: `/bq-motion "Launch film for our app, Apple-style, 45s, 16:9 + 9:16"` 
 
 ## Steps
 
-1. **Skills first.** Announce `Skill Selection:` (always `bequite-motion-director`; add kinetic-type, sound-voice, render-pipeline, writing-dna, localization-rtl, presentation-builder as the phase needs).
+1. **Skills.** Load (always `bequite-motion-director`; add kinetic-type, sound-voice, render-pipeline, writing-dna, localization-rtl, presentation-builder as the phase needs).
 2. **Work.** If the active work is not a `motion` work, create one (`/bq-work new "<idea>" type=motion`), which turns the motion gates on in `gates.md`. Everything this command makes lives under `.bequite/work/<id>/` (`brief.md`, `research.md`, `spec.md`, `plan.md`, `tasks.md`, `review.md`, `evidence.md`, `assets/`, `outputs/`).
 3. **Run the next phase** per `bequite-motion-director`:
 
@@ -48,8 +48,8 @@ Examples: `/bq-motion "Launch film for our app, Apple-style, 45s, 16:9 + 9:16"` 
 | M8 Render + QC | ✋ yes before the full master; QC commands + output in `evidence.md` | `FINAL_QC_PASS` |
 | M9 Delivery | real recuts per platform (reframed, not letterboxed), captions, posts (Instagram, TikTok, Facebook, LinkedIn), comment-to-DM plan, making-of guide | ✋ `DELIVERY_APPROVED` · the user does all posting |
 
-4. **The creative loop.** The phases are the stages of `bequite-human-taste`: M0 is stage 0 (set the four creative gates to pending), M1 is stage 1, M2 opens with stage 2 (the owner's pick of a direction is `DIRECTION_SELECTED`), M3 is stage 3, M4 to M6 are stages 4 and 5, and before picture lock the `bq-judge` subagent runs in its own context on a frame strip with cut times and move durations, the five references, `directions.md`, the Motion DNA and the motion ladder, never the builder's notes (stage 6, `JUDGE_DONE`). M8 is stage 7 (`HUMAN_TEST_PASSED` on the owner's words) and M9 ends with stage 8 (`/bq-taste review`). **Gold example first:** one finished shot is approved before any batch of shots is built.
-5. **Plan first, always.** In auto mode the run may continue through M0-M1 and the M5-M6 build rounds, but it always stops at M2 (the direction and the script), M3 and M4 so the user approves the plan before anything is built, and at every other ✋.
+4. **The creative loop.** The phases are the stages of `bequite-human-taste`: M0 is stage 0 (at deep size, set the four creative gates to pending), M1 is stage 1, M2 opens with stage 2 (the owner's pick of a direction is `DIRECTION_SELECTED`), M3 is stage 3, M4 to M6 are stages 4 and 5, and before picture lock the `bq-judge` subagent runs in its own context on a frame strip with cut times and move durations, the five references, `directions.md`, the Motion DNA and the motion ladder, never the builder's notes (stage 6, `JUDGE_DONE`). M8 is stage 7 (`HUMAN_TEST_PASSED` on the owner's words) and M9 ends with stage 8 (`/bq-taste review`). **Gold example first:** one finished shot is approved before any batch of shots is built.
+5. **Plan before a film is built.** A film is expensive to build, so the run stops for a yes at M2 (the direction and the script), M3 and M4, unless the owner gave the script and the style or said to go straight through; it always stops at paid credit, the final render and every other ✋.
 6. **Before you claim a phase is done**, show the evidence: contact sheet paths, preview paths, QC command + output. A phase without evidence stays open.
 
 ## Honesty and safety
@@ -63,6 +63,5 @@ Examples: `/bq-motion "Launch film for our app, Apple-style, 45s, 16:9 + 9:16"` 
 
 `work/<id>/log.md` per phase · `review.md` version table · `evidence.md` for every render/QC check · lessons (what the user rejected and why) to `.bequite/state/MISTAKE_MEMORY.md` · new reference studies to `motion-library/INDEX.md` · `.bequite/state/LAST_RUN.md` · `.bequite/logs/AGENT_LOG.md`.
 
-## Next Command Recommendations
-
+## What usually comes next
 During the film: `/bq-motion` (next phase). After `DELIVERY_APPROVED`: `/bq-motion post`, then `/bq-work close`. For a website that should carry the same look: `/bq-feature` with the web-motion layer (`bequite-frontend-design-system`). For a slide version: `/bq-presentation`.

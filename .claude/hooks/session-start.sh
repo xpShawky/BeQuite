@@ -33,8 +33,13 @@ field() { [ -f "$1" ] && sed -n "s/^\*\*$2:\*\* *//p" "$1" | head -n 1 | tr -d '
     fi
   fi
   echo "Size every request first (the BeQuite block in CLAUDE.md): quick work is the change and one check; standard work is a short plan, the whole build and a check; deep work, on the owner's word or on risky ground, is the pipeline in \`.claude/bequite/docs/architecture/PIPELINE.md\`. The owner's words in the conversation outrank the pack."
-  for f in .bequite/OWNER.md "$HOME/.bequite/OWNER.md"; do
-    if [ -f "$f" ] && grep -q '^- ' "$f"; then echo; echo "### The owner's rules ($f)"; grep '^- ' "$f" | head -n 30 | cut -c1-300; fi
+  for f in .bequite/OWNER.md "${HOME:+$HOME/.bequite/OWNER.md}"; do
+    [ -n "$f" ] || continue
+    if [ -f "$f" ] && grep -q '^- ' "$f"; then echo; echo "### The owner's rules ($f)"; grep '^- ' "$f" | head -n 30 | cut -c1-300 | head -c 1500; fi
+  done
+  for f in .bequite/gold/INDEX.md "${HOME:+$HOME/.bequite/gold/INDEX.md}"; do
+    [ -n "$f" ] || continue
+    if [ -f "$f" ] && grep -q '^- ' "$f"; then echo; echo "### Approved pieces to open before creative work ($f)"; grep '^- ' "$f" | head -n 30 | cut -c1-200 | head -c 1200; fi
   done
   nxt="$(field .bequite/ACTIVE.md "Next step")"; [ -n "$nxt" ] && [ "$nxt" != "none" ] && { echo; echo "Next step (from ACTIVE.md): $(printf '%s' "$nxt" | cut -c1-300)"; }
   echo

@@ -8,7 +8,7 @@ description: Final release prep after /bq-verify passed. Updates CHANGELOG, sugg
 > **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
 > 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
 > 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
-> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production, or a check failed twice): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
@@ -157,8 +157,7 @@ See `.claude/skills/bequite-release-gate/SKILL.md` for the deeper procedure (CI 
 - **`/bq-release proof`** — finished project → case study / before-after / evidence pack / metrics / walkthrough script / portfolio copy (feeds C8 `/bq-offer proposal`).
 - **`/bq-release demo-video`** — Product Movie plan (V1 #11): product story, script, scene list, demo flow, voiceover lines, thumbnail ideas, launch-video plan. **Planning artifacts only — no video rendering.**
 
-## Next Command Recommendations
-
+## What usually comes next
 Per contract step 12: Required next = user-run `git push` / `git tag` (gate 17 — never auto). Set: W5.1 `/bq-memory` · `announce`/`proof` args when launching publicly · W5.3 `/bq-handoff client` for client work. Router block per `COMMAND_ROUTER.md`.
 
 ## Addendum (2026-06-12)

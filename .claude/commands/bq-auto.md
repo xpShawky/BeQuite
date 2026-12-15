@@ -1,5 +1,5 @@
 ---
-description: Scoped autonomous runner. Parses the intent (new, existing, feature, fix, uiux, frontend, backend, database, security, testing, devops, scraping, automation, deploy, live-edit, variants, release, motion, content, design, copy, agent, remote), runs the BeQuite pipeline for that scope only, and continues until the work is verified and written back. Pauses only at hard human gates; creative work stops for the owner's pick of a direction.
+description: Scoped autonomous runner. Parses the intent (new, existing, feature, fix, uiux, frontend, backend, database, security, testing, devops, scraping, automation, deploy, live-edit, variants, release, motion, content, design, copy, agent, remote), runs the BeQuite pipeline for that scope only, and continues until the work is verified and written back. Pauses only at hard human gates; deep creative work stops for the owner's pick of a direction.
 ---
 
 # /bq-auto: the pipeline, end to end, for one intent
@@ -8,7 +8,7 @@ description: Scoped autonomous runner. Parses the intent (new, existing, feature
 > **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
 > 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
 > 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
-> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production, or a check failed twice): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
@@ -37,10 +37,10 @@ Intent: one keyword below, or inferred from the task (ambiguous: one question, t
 | `deploy` | verify, plan the deploy, stop at every production touch | devops-cloud, release-gate |
 | `live-edit` / `variants` | `/bq-live-edit` / `/bq-uiux-variants` | live-edit / ux-ui-designer |
 | `release` | verify, changelog, print the release commands, stop for the user's push and tag | release-gate |
-| `motion` | `/bq-motion`: M0 brief and M1 references, then **always stops at the plan** (script, style, render plan each wait for a yes) | motion-director, kinetic-type, sound-voice, render-pipeline |
+| `motion` | `/bq-motion`: M0 brief and M1 references, then stops at the plan (script, style, render plan) unless the owner gave them or said to go straight through | motion-director, kinetic-type, sound-voice, render-pipeline |
 | `content` | `/bq-content`: radar to a packaged draft; stops at the approval per post | trend-radar, format-dna, hooks-and-copy, publish-prep |
-| `design` | `/bq-design`: a poster, cover, social graphic, ad, key visual, mark or illustration set; references and directions, then stops at `DIRECTION_SELECTED` | human-taste, graphic-design, image-direction, localization-rtl |
-| `copy` | page and product copy (hero, headings, items, buttons, words on an image) through the creative loop; stops at `DIRECTION_SELECTED` | hooks-and-copy, human-taste, localization-rtl |
+| `design` | `/bq-design`: a poster, cover, social graphic, ad, key visual, mark or illustration set; sized by `bequite-human-taste`; only the deep loop stops at `DIRECTION_SELECTED` | human-taste, graphic-design, image-direction, localization-rtl |
+| `copy` | page and product copy (hero, headings, items, buttons, words on an image) sized by `bequite-human-taste`; only the deep loop stops at `DIRECTION_SELECTED` | hooks-and-copy, human-taste, localization-rtl |
 | `agent` | `/bq-agent design`: study the domain, the spec, a pilot; stops at the spec's approval | agent-builder, researcher, delegation |
 | `remote` | `/bq-remote`: status, logs and diff run; every change on a server stops for a yes | devops-cloud |
 
@@ -54,7 +54,7 @@ Destructive deletion · migrations on shared or production databases · producti
 
 ## Steps
 
-1. **Parse** the intent, modes, options and task. Name the work: the active work or a new one (`/bq-work new`).
+1. **Parse** the intent, modes, options and task. Size the task. Deep work names the work: the active work or a new one (`/bq-work new`); quick and standard work need no work folder.
 2. **Run the pipeline stages for the scope** (`PIPELINE.md`, "How the entry points preset the stages"). Set `.bequite/state/CURRENT_MODE.md` and `CURRENT_PHASE.md` as phases complete.
 3. **Between stages:** success and no gate: continue. A hard gate: pause with the resume hint below. A recoverable failure (a red test): one `/bq-fix` attempt, then retry. Three failures in a row: pause.
 4. **Verify before claiming done:** every gate the intent needs is set; the tests for the changed surface pass; frontend work covers every in-scope section and the phone layout (not only a hero) with a passing continuity and visual QA report; creative work passed the human test; no banned words.

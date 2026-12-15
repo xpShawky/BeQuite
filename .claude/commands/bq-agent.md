@@ -8,7 +8,7 @@ description: 'Agent design (C26). Designs an agent, a multi-agent system or an e
 > **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
 > 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
 > 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
-> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production, or a check failed twice): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
@@ -27,7 +27,7 @@ Examples: `/bq-agent design "a research desk that reads ten sources a week on ou
 
 ## Steps (design)
 
-1. **Skills first.** Announce `Skill Selection:`: `bequite-agent-builder`, with `bequite-researcher` for the study, `bequite-delegation` for briefs and routing, `bequite-security-reviewer` when an agent reads untrusted content or holds a way out.
+1. **Skills.** Load `bequite-agent-builder`, with `bequite-researcher` for the study, `bequite-delegation` for briefs and routing, `bequite-security-reviewer` when an agent reads untrusted content or holds a way out.
 2. **Work.** Start one if needed (`/bq-work new "<purpose>" type=agent`).
 3. **Learn the domain first.** How do people who do this job well work this year: what they check, in what order, what goes wrong, which tools they trust. Use the study method (`.claude/skills/bequite-researcher/references/study-method.md`). Write a short "how experts do this" note in `research.md`. An agent built from a task description alone encodes a guess.
 4. **The job and done.** One sentence for the job; one line "after this runs, <who> can <do or decide what>"; a testable stop condition. Without a reader and a "can now do", stop and ask.
@@ -66,6 +66,5 @@ Needs an approved spec. Map the spec to a starting cast (core: conductor, desk, 
 
 `work/<id>/research.md`, `spec.md`, `log.md`, `evidence.md`, `review.md` · `gates.md` · `.bequite/state/DECISIONS.md` for each split or tool choice · `.bequite/state/LAST_RUN.md` · `.bequite/logs/AGENT_LOG.md` · `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 
-## Next Command Recommendations
-
+## What usually comes next
 After `design`: `/bq-agent team` for a standing team, or `/bq-budget` to set the ceiling. After `review`: `/bq-agent design` for the redesign, or `/bq-fix` for one finding. After `team`: `/bq-team status`.

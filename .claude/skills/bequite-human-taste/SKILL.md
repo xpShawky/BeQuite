@@ -40,7 +40,7 @@ Three rules hold at every size.
 - **The ask list.** Before showing anything, list each thing he asked for in this conversation (shape, colour, words, sections, what to keep, what to drop) and check the result against each line. A miss is fixed before he sees it, not explained after.
 - **The whole piece.** A page is every section in the scope, phone width included, at the level of the first screen. Never the hero alone with the rest described.
 
-**Gold.** `.bequite/gold/` holds the pieces the owner approved: the picture, the files that made it, three lines on why it works. `~/.bequite/gold/` holds the same for all his projects. Open the pictures of the same craft before building, and match or beat them: a session that only reads rules drifts back to the average of everything, and one that looks at approved work does not. When he approves a piece, offer to save it there.
+**Gold.** `.bequite/gold/` holds the pieces the owner approved: the picture, the files that made it, three lines on why it works. `~/.bequite/gold/` holds the same for all his projects. `INDEX.md` in each lists the pieces, one line each (craft, job, why it works), thirty at most. Open the one or two that match the job before building, and match or beat them: a session that only reads rules drifts back to the average of everything, and one that looks at approved work does not. When he approves a piece, offer to save it there and add its line to the index. A brief to a sub-agent names the gold pieces to open, because a sub-agent starts with none of the conversation.
 
 Go up one size when he calls a result generic.
 

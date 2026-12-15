@@ -71,7 +71,7 @@ Outside skills installed on the project's shelf (`.bequite/skills/vendor/`) are 
 4. apply mode sizing (fast=smallest safe · deep=broader · token-saver=lazy-load
    · delegate=names skills in task pack)
 5. arbitrate (master beats member · specialist beats generalist · 2-skill cap on trivial)
-6. emit Skill Selection section (selected + reasons; notable not-selected + reasons)
+6. in deep work, emit the Skill Selection section (selected + reasons; notable not-selected + reasons); quick and standard work load silently
 7. load only selected SKILL.md files
 8. at writeback: append SKILL_USAGE_LOG entry
 ```

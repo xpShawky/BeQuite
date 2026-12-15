@@ -19,7 +19,7 @@
 
 set -uo pipefail
 
-BEQUITE_VERSION="v5.8.0"
+BEQUITE_VERSION="v6.0.0"
 REPO_URL="https://github.com/xpShawky/BeQuite.git"
 TARGET="$(pwd)"
 FROM_LOCAL=""
@@ -293,5 +293,5 @@ echo "    /bq-auto \"..\"   autonomous runner; stops only at hard gates"
 if [[ "$AGENTS" != "claude" ]]; then
   echo "  In other agents: \$bq-auto (Codex), /bq-auto (Cursor, Antigravity), @bq-auto (OpenCode); AGENTS.md lists them all."
 fi
-echo "  Every BeQuite command first checks for a new official release and installs it (off switch: .bequite/state/UPDATE_SOURCE.md)."
+echo "  BeQuite checks for a new official release once per session and installs it (off switch: .bequite/state/UPDATE_SOURCE.md)."
 echo

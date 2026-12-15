@@ -4,7 +4,7 @@
 
 **A workflow pack for coding agents. It sizes every request first, does small things at once, goes deep only when the job needs it, and proves its work before it says done.**
 
-**Version:** `5.8.0` · MIT · by **xpShawky** ([Ahmed Shawky](https://github.com/xpShawky))
+**Version:** `6.0.0` · MIT · by **xpShawky** ([Ahmed Shawky](https://github.com/xpShawky))
 
 </div>
 
@@ -126,7 +126,7 @@ All three install by default. To install fewer: `--packs core,studio`.
 
 ## Updates
 
-BeQuite checks for a new release once per session and installs it with a backup. Your memory, `OWNER.md`, the gold pieces and skills you created yourself are never touched. An update does replace the pack's own files, so put your rules in `OWNER.md` instead of editing a pack file; an edited pack file is kept in `.bequite/backups/`. To turn automatic updates off, set `Auto update: off` in `.bequite/state/UPDATE_SOURCE.md`. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
+With the script install, BeQuite checks for a new release once per session and installs it with a backup (the plugin updates through `/plugin`). What is yours is never touched: `OWNER.md`, the gold pieces, your taste rules, your logs and the skills you created. The pack's own state files may be brought up to the new version. An update does replace the pack's own files, so put your rules in `OWNER.md` instead of editing a pack file; an edited pack file is kept in `.bequite/backups/`. To turn automatic updates off, set `Auto update: off` in `.bequite/state/UPDATE_SOURCE.md`. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## More pages
 

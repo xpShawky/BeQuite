@@ -4,7 +4,7 @@ One section per version, newest first. The updater shows the section for the ver
 
 Each section has two parts, and the notice reads them by name: `Summary:` (one paragraph, ten seconds to read) and `What to do:` (three lines).
 
-## v5.8.0
+## v6.0.0
 
 Summary: BeQuite now sizes every request first. A small edit is done and checked at once; a feature gets a short plan and a real check; the full process is for new or risky work, or when you say deep. It works on plain requests, with no command typed. What you say in the conversation outranks the pack: it follows the direction you gave, builds the whole piece, and checks the result against each thing you asked for. Your own rules go in .bequite/OWNER.md and approved pieces in .bequite/gold/; no update touches either.
 

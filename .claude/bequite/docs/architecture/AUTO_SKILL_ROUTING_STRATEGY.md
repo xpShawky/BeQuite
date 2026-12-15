@@ -13,7 +13,7 @@
 2. **Load the registry summary** — NOT the skill files. The registry is the token-cheap lookup layer.
 3. **Classify the task** into one or more domains (see `SKILL_ROUTER.md` domain map) using, in priority order: explicit user text → invoking command → files present / repo type → current mode + phase → memory (PROJECT_DNA, MISTAKE_MEMORY, MODE_HISTORY) → risk level (FILE_RISK tier of likely-touched paths) → requested output type.
 4. **Select skills** per the router's domain→skill map, applying mode sizing (below) and the cross-cutting auto-attach rules.
-5. **Report the selection** — every command output includes a `Skill Selection:` section listing selected skills WITH one-line reasons, and notable NOT-selected skills with reasons (so the user can correct the routing).
+5. **Report the selection** — in deep work the output includes a `Skill Selection:` section listing selected skills WITH one-line reasons, and notable NOT-selected skills with reasons (so the user can correct the routing). Quick and standard work load skills silently.
 6. **Load only selected** SKILL.md files (masters may pull their `references/` on demand).
 7. **Log** to `SKILL_USAGE_LOG.md` at writeback (selection + outcome) — feeds orchestrator pattern learning and `/bq-skill-audit` orphan detection.
 
@@ -59,7 +59,7 @@ Eight routing domains for the capability commands + cross-cutting skills (see `S
 
 ## Skills-first global rule + research-discovered skills
 
-**Skills-first (global, every command).** Selecting + announcing skills is the FIRST substantive step of every command — workflow, capability (course/presentation/reference/offer/automation/brand-kit/community/recording/start/…), and maintenance alike. No plan, content, edit, or task-tool call happens for the task before the `Skill Selection:` block is emitted (contract step 4). Capability commands are not exempt: e.g. `/bq-content course` announces researcher + writing-dna + presentation-builder (+localization-rtl/anti-hallucination as signalled) before touching the curriculum; `/bq-presentation` announces presentation-builder + ux-ui-designer first. Trivial reads (now/help/explain) are exempt.
+**Size first.** Quick and standard work load the skills they need silently; the rest of this paragraph applies to deep work. **Skills-first (global, every command).** Selecting + announcing skills is the FIRST substantive step of every command — workflow, capability (course/presentation/reference/offer/automation/brand-kit/community/recording/start/…), and maintenance alike. No plan, content, edit, or task-tool call happens for the task before the `Skill Selection:` block is emitted (contract step 4). Capability commands are not exempt: e.g. `/bq-content course` announces researcher + writing-dna + presentation-builder (+localization-rtl/anti-hallucination as signalled) before touching the curriculum; `/bq-presentation` announces presentation-builder + ux-ui-designer first. Trivial reads (now/help/explain) are exempt.
 
 **Per-phase / per-task skills.** `/bq-plan` records the selected skills for EACH phase inside `work/<id>/plan.md`; `/bq-assign` records them per task in `work/<id>/tasks.md` (alongside the Execution Profile — model + effort + confidence, `TASK_EXECUTION_PROFILE.md`). So skills are chosen at plan time, refined at assign time, and confirmed at run time.
 

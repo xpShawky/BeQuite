@@ -37,7 +37,7 @@ for ($i = 0; $i -lt $args.Count; $i++) {
 
 function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs, [string]$Agents, [bool]$WithDelegate) {
   $ErrorActionPreference = "Stop"
-  $Version = "v5.8.0"
+  $Version = "v6.0.0"
   $RepoUrl = "https://github.com/xpShawky/BeQuite.git"
   $Target = (Get-Location).Path
   $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
@@ -375,7 +375,7 @@ function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs, [stri
     Write-Host "    /bq-help        full command reference (also commands.md)"
     Write-Host "    /bq-auto `"..`"   autonomous runner; stops only at hard gates"
     if ($Agents -ne "claude") { Write-Host "  In other agents: `$bq-auto (Codex), /bq-auto (Cursor, Antigravity), @bq-auto (OpenCode); AGENTS.md lists them all." }
-    Write-Host "  Every BeQuite command first checks for a new official release and installs it (off switch: .bequite\state\UPDATE_SOURCE.md)."
+    Write-Host "  BeQuite checks for a new official release once per session and installs it (off switch: .bequite\state\UPDATE_SOURCE.md)."
     Write-Host ""
   } finally {
     if ($Tmp -and (Test-Path $Tmp)) { Remove-Item $Tmp -Recurse -Force -ErrorAction SilentlyContinue }

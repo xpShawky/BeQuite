@@ -55,7 +55,7 @@ Lead with outcome. State: what was done · files changed · skill selection (ste
 **Work first:** an entry in `work/<id>/log.md` (always), evidence in `work/<id>/evidence.md`, gate changes in `work/<id>/gates.md`. **Then project-wide:** `LAST_RUN` · `WORKFLOW_GATES` (project gate changes) · `CURRENT_PHASE` (phase changes) · `AGENT_LOG` (always for real actions) · `CHANGELOG [Unreleased]` (when files/behavior changed — **the most-skipped step; do not skip it**) · `MISTAKE_MEMORY` (when a lesson surfaced) · `MODE_HISTORY` (mode runs) · **`SKILL_USAGE_LOG`** · `WORKING_NOTES` / `CONTEXT_SUMMARY` (long tasks, at task boundaries).
 
 ### 12. Next Command Recommendations
-Every non-trivial command ends with the router block — vocabulary = catalog IDs (`.bequite/commands/COMMAND_ID_MAP.md`), routes from `COMMAND_ROUTER.md`:
+Deep work ends with one line naming the next step; when the owner asks what comes next, it ends with the router block — vocabulary = catalog IDs (`.bequite/commands/COMMAND_ID_MAP.md`), routes from `COMMAND_ROUTER.md`:
 
 ```
 Next Command Recommendations:

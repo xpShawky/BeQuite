@@ -1,6 +1,6 @@
 # Workflow gates
 
-The gate system. Every BeQuite command checks gates on entry; if a required gate is not done, the command stops, names the missing gate, and recommends the command that satisfies it.
+The gate system. Gates belong to deep work; quick and standard work have no gate order. In deep work a BeQuite command checks gates on entry; if a required gate is not done, the command stops, names the missing gate, and recommends the command that satisfies it.
 
 Gates live in two places:
 - **Project gates** - this file. Things true for the whole project.
@@ -61,7 +61,7 @@ Motion: `SCRIPT_APPROVED` · `STYLE_LOCKED` · `RENDER_PLAN_APPROVED` · `PICTUR
 | `/bq-implement` | `TASKS_ASSIGNED` (work) |
 | `/bq-feature`, `/bq-fix`, `/bq-spec` | `BEQUITE_INITIALIZED` (self-contained; create their own work) |
 | `/bq-motion` | `BEQUITE_INITIALIZED` (creates a `motion` work; its phases are gated by the motion work gates) |
-| `/bq-design` | `BEQUITE_INITIALIZED` (creates a `design` work with the four creative gates pending; build waits for `DIRECTION_SELECTED`) |
+| `/bq-design` | `BEQUITE_INITIALIZED` (deep size: creates a `design` work with the four creative gates pending; the build waits for `DIRECTION_SELECTED` unless the owner gave the direction) |
 | `/bq-agent` | `BEQUITE_INITIALIZED` (creates an `agent` work; the pilot waits for `PLAN_APPROVED`) |
 | `/bq-remote` | `BEQUITE_INITIALIZED`; `apply` needs `VERIFY_PASSED` (work) and a yes per change on a server |
 | `/bq-test` | `IMPLEMENTATION_STARTED` (work) |

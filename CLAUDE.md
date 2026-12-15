@@ -4,7 +4,7 @@ Operating instructions for working **on the BeQuite repository** (the source of 
 
 ## What this repo is
 
-BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v5.8.0** (the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
+BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v6.0.0** (the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
 
 ## Layout
 
@@ -48,7 +48,7 @@ BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash
 7. **Iron Law X:** every change ships operationally complete.
 8. **PhantomRaven defense:** never add a package without verifying it in its registry in this session.
 9. **Read before editing; reproduce before fixing.**
-10. **No out-of-order commands.** Missing gate → refuse and name the prerequisite.
+10. **Gates belong to deep work.** In deep work a missing gate stops the command and names the prerequisite; quick and standard work have no gate order.
 11. **No auto-installed dependencies** (scraping tools, frontend libs, Docker, test frameworks, deploy or auth libs) without the 10 decision questions.
 12. **Frontend quality promise:** every visible section meets the Design DNA; motion pages pass the performance budget (`bequite-frontend-design-system`, `references/web-motion.md`).
 13. **Models:** BeQuite recommends a model per task; it never switches models. Report the model actually running.
@@ -62,7 +62,7 @@ Don't say "Use X." Say "X is one candidate; compare it with the alternatives and
 
 ## Hard human gates
 
-Even in auto mode, stop for an explicit yes before: destructive deletion · migrations on shared/production DBs · production server, VPS, Nginx or SSL changes · paid services or paid credits · secret/key handling · auth or security model changes · architecture changes · deleting implementations with live callers · scope contradictions · explicit manual-approval requests · cost or time ceilings · 3 consecutive failures · UI variant winner selection · the pick of a creative direction · the owner's verdict on a creative piece · release push/tag · and, for creative work, the script, style and render plan (`/bq-motion` M2-M4).
+Even in auto mode, stop for an explicit yes before: destructive deletion · migrations on shared/production DBs · production server, VPS, Nginx or SSL changes · paid services or paid credits · secret/key handling · auth or security model changes · architecture changes · deleting implementations with live callers · scope contradictions · explicit manual-approval requests · cost or time ceilings · 3 consecutive failures · UI variant winner selection · in deep creative work the pick of a direction and the owner's verdict · release push/tag · and, for creative work, the script, style and render plan (`/bq-motion` M2-M4).
 
 ## History
 

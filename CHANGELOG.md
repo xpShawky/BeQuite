@@ -2,9 +2,9 @@
 
 Format: [Keep a Changelog v1.1](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/). The history before the v5 relaunch is in [docs/history/CHANGELOG-before-v5.md](docs/history/CHANGELOG-before-v5.md).
 
-## [5.8.0] - 2026-12-15
+## [6.0.0] - 2026-12-15
 
-The pack sizes every request first. Small work is done at once, new or risky work still gets the full process, and what the owner says in the conversation outranks anything written in the pack. This is the first step toward 6.0.
+The pack sizes every request first. Small work is done at once, new or risky work still gets the full process, and what the owner says in the conversation outranks anything written in the pack. A second model (GPT-6.3 Astra, through the Codex CLI) reviewed the pack and its points are folded in.
 
 ### Changed
 - **Size first.** The block installed into `CLAUDE.md` and `AGENTS.md`, the contract at the top of every command, `PIPELINE.md` and the session-start hook now describe three paths: quick (the change and one check), standard (a short plan, the whole build, a check, one log line) and deep (the full pipeline in a work folder). Before, a request typed in plain words got nothing from the pack and a request typed as a command got every step.
@@ -15,6 +15,12 @@ The pack sizes every request first. Small work is done at once, new or risky wor
 - The write-back for ordinary work is one log line. The `Skill Selection:` block, the work folder, the gates and the evidence file belong to deep work.
 - README rewritten as a front page for a new reader: what the pack is, why it is different, how to use it with examples, the three sizes, memory, continuing work, credits and maintainer. Release notes live here.
 
+- Approved pieces have an index (`.bequite/gold/INDEX.md`, thirty lines at most) so a session opens only the one or two that match the job; the session-start hook prints it. A brief to a sub-agent names the pieces to open.
+- Climbing to the target (`references/ladder.md`): one gap repaired per round, the two versions compared, the better one kept, a worse round undone. After design-hillclimb by Ahmed Nagdy.
+- A check that fails twice moves the work to deep size.
+- Command files no longer ask for a `Skill Selection:` announcement or a next-command block; the list of usual next commands stays as a note.
+- `evals/behaviour/`: the plain-language tasks and scripts that measure a version against the one before it (time, turns, tool calls, whether the task was finished).
+
 ### Fixed
 - The 5.5 update added two pending gates to work that was already open. The migration now adds new gates as n/a, and sets back the ones 5.5 added.
 - `bequite-frontend-design-system` no longer forbids page code before a direction pick when the owner gave the direction.
@@ -22,8 +28,8 @@ The pack sizes every request first. Small work is done at once, new or risky wor
 - A banned word in a report is no longer a hard human gate.
 
 ### Not in this version
-- Updates still replace an edited pack file (a copy is kept in `.bequite/backups/`). The install manifest that keeps user edits is planned for 6.0; until then, rules belong in `.bequite/OWNER.md`.
-- Fewer commands, merged documents and merged skills are planned for 6.0.
+- Updates still replace an edited pack file (a copy is kept in `.bequite/backups/`). An install manifest that keeps user edits is planned; until then, rules belong in `.bequite/OWNER.md`.
+- Fewer commands, merged documents and merged skills are planned.
 
 ## [5.5.1] - 2026-12-12
 

@@ -71,3 +71,7 @@ A good idea built with cheap means reads as machine-made. For the best kept refe
 | colour | where the palette comes from; roles; the accent's share | | |
 
 A row marked below is fixed before the piece is shown. A plain flat fill as the ground passes only when the reference uses one and the row says "by choice". At quick size the table is done by eye, in the head; at standard size it is written in `evidence.md`; in the deep loop the judge rules on the same seven rows and returns every row that is below in one round. Level 3 has no row below.
+
+## Climbing to the target
+
+When a piece is below its reference, improve it in rounds, not all at once. Each round: name the target (the reference or the gold piece), the largest gap in one line, and what is already good and must not be lost; repair that one gap; render again; put the two versions side by side and keep the better one. A round that made the piece worse is undone, not patched. Stop when no row of the element floor is below, or after three rounds, and say which. The one who built the piece does not give it its final mark: the owner does, or in deep work the judge. The pattern follows design-hillclimb by Ahmed Nagdy (MIT).

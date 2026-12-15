@@ -8,7 +8,7 @@ description: Add one feature through the pipeline. Classifies it with the 12-typ
 > **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
 > 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
 > 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
-> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production, or a check failed twice): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
@@ -34,7 +34,7 @@ A route into `PIPELINE.md` stages 0, 1, 3 (scoped), 4, 5, 6, 7, 8, 9, 10 for one
 2. **Classify** with the 12-type router; a feature may be two types (say both). Load the router's skills plus `bequite-testing-gate`.
 3. **Research, scoped:** only what changes for this feature (a library version, an API rule), dated, in `research.md`.
 4. **Options and mini-spec** in `spec.md`: what, why, in scope, out of scope, files it will touch, acceptance criteria, test plan, security notes (security-reviewer for auth, input, secrets), deployment notes when it touches deploys, the implementation order.
-5. **Approval:** show the mini-spec and wait (or state it and continue in auto mode on safe, scoped work).
+5. **Approval (deep work, or when the owner asked to approve each step):** show the mini-spec and wait. Standard work states it in a few lines and continues.
 6. **Build** task by task, tests with each task. UI types: section by section against the Design DNA (`bequite-frontend-design-system`), re-reading `FRONTEND_CONTEXT_SUMMARY.md` between sections; pick the product type's rules, never a default "cinematic SaaS landing".
 7. **Guard:** `bequite-guard-pass`; `bq-red-team` when the feature touches auth, money or data.
 8. **Verify** the way a user would: the browser at desktop and phone width for UI, the real command for a CLI, the endpoint for an API. Evidence in `evidence.md`.
@@ -53,6 +53,5 @@ Next: /bq-review or /bq-verify
 
 Every acceptance criterion has a test or a recorded check; UI features cover every in-scope section and the phone layout, not only the first section; no hard human gate was crossed without a yes.
 
-## Next Command Recommendations (typical)
-
+## What usually comes next
 `/bq-review` (diff review) · `/bq-verify` (before release) · `/bq-fix` if verification found a bug.

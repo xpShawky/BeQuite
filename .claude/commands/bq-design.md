@@ -8,7 +8,7 @@ description: 'Stills studio (C25). Posters, covers, social graphics and carousel
 > **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
 > 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
 > 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
-> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production, or a check failed twice): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
 > A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
@@ -28,11 +28,11 @@ Examples: `/bq-design "Poster for a typography talk, A3, Arabic and English"` ·
 
 ## Steps (the full loop)
 
-1. **Skills first.** Announce `Skill Selection:`: always `bequite-human-taste` and `bequite-graphic-design`; add `bequite-image-direction` when a route is generate or mixed, `bequite-localization-rtl` for Arabic, `bequite-hooks-and-copy` for any words on the piece.
-2. **Work.** If the active work is not this piece, start one (`/bq-work new "<brief>" type=design`). At the start, set the four creative gates in `gates.md` to pending: `REFERENCES_STUDIED`, `DIRECTION_SELECTED`, `JUDGE_DONE`, `HUMAN_TEST_PASSED`.
+1. **Skills.** Load always `bequite-human-taste` and `bequite-graphic-design`; add `bequite-image-direction` when a route is generate or mixed, `bequite-localization-rtl` for Arabic, `bequite-hooks-and-copy` for any words on the piece.
+2. **Work (deep size; quick and standard need no work folder).** If the active work is not this piece, start one (`/bq-work new "<brief>" type=design`). When the owner asked for the full loop, set the four creative gates in `gates.md` to pending: `REFERENCES_STUDIED`, `DIRECTION_SELECTED`, `JUDGE_DONE`, `HUMAN_TEST_PASSED`.
 3. **Stage 0, route.** Name the job family (poster or cover or social graphic; mark or logo; key visual, hero or ad; illustration or icon set) and the loop size. Write the job card in `brief.md`: medium and size, viewing distance, smallest text, audience, market and language, the one action, the effect, everyday or flagship. For Arabic or bilingual work, the localization decisions (direction, digits, family, register) go on the job card now (`bequite-localization-rtl`); they move into the DNA at stage 3.
 4. **Stage 1, references.** The family's method in `bequite-graphic-design/references/method.md`. Write the ranking criteria first, before looking at any reference, so the references do not set the bar after the fact. Then collect and keep the counts the method gives for this family (it overrides the engine's default table), juried and current work first, plus one weaker piece as the low anchor, measured with numbers. Write `references.md`. Tick `REFERENCES_STUDIED`.
-5. **Stage 2, directions.** As many directions as are truly different and good, never padded to a number and never cut to fit one. Each carries: the idea in one sentence, a named style and its AI imitation to avoid, the mindset card, the two references it leans on, the route (generate, by hand, or both, with the tools `.bequite/state/CAPABILITIES.md` lists and the cautions in `.bequite/state/MODEL_NOTES.md`), any deliberate rule break, time and cost. No `CAPABILITIES.md`: run `/bq-doctor` first. No `MODEL_NOTES.md`: copy the pack's template (`templates/bequite/state/MODEL_NOTES.md`) and treat every model as untested. Write `directions.md`. Show them. A flagship job is offered the sketch round (`sketch` mode) before the owner picks. **Stop until the owner picks.** Tick `DIRECTION_SELECTED` with the owner's words.
+5. **Stage 2, directions.** Skipped when the owner gave the direction; at standard size the directions are built thumbnails (`bequite-human-taste`, "Build then show"). As many directions as are truly different and good, never padded to a number and never cut to fit one. Each carries: the idea in one sentence, a named style and its AI imitation to avoid, the mindset card, the two references it leans on, the route (generate, by hand, or both, with the tools `.bequite/state/CAPABILITIES.md` lists and the cautions in `.bequite/state/MODEL_NOTES.md`), any deliberate rule break, time and cost. No `CAPABILITIES.md`: run `/bq-doctor` first. No `MODEL_NOTES.md`: copy the pack's template (`templates/bequite/state/MODEL_NOTES.md`) and treat every model as untested. Write `directions.md`. Show them. A flagship job is offered the sketch round (`sketch` mode) before the owner picks. **Stop until the owner picks.** Tick `DIRECTION_SELECTED` with the owner's words.
 6. **Stage 3, system.** The chosen direction becomes constants before building: sizes and their ratio, faces with a job each, hues and the accent share, grid; for a mark, the module and clear-space unit. For the words: the fact sheet, the concept line and the register. Arabic or bilingual work carries the job card's localization decisions into the same place. Write them to `.bequite/design/DESIGN_DNA.md` or the work's `spec.md`.
 7. **Stage 4, build by route.** Generate: the design-framed prompt, two or three prompts per concept, the raw board to the owner early, one change per round (`bequite-image-direction`). Never generated: logos, exact text, Arabic text, prices, dates, facts, real faces. Those are set by hand as live layers. Save prompts beside their images and label them AI-generated.
 8. **Stage 5, look.** Render at real size, feed size and on a phone. Run the floors in the craft's `checks.md` and the tell sweep. Record in `evidence.md`.
@@ -50,7 +50,7 @@ Examples: `/bq-design "Poster for a typography talk, A3, Arabic and English"` ·
 
 ## Hard stops (even in auto mode)
 
-- **The owner's pick** of a direction (`DIRECTION_SELECTED`). Auto mode stops here.
+- **The owner's pick** of a direction (`DIRECTION_SELECTED`) in the deep loop. Auto mode stops here. It is met by his own words when he gave the direction.
 - **Any paid credit:** the tool, the number of images, the cost and whose account, then a yes. A free tier is stated as free.
 - **The owner's verdict** (`HUMAN_TEST_PASSED`).
 - A change to the chosen direction during the build goes back to the owner.
@@ -66,6 +66,5 @@ Examples: `/bq-design "Poster for a typography talk, A3, Arabic and English"` ·
 
 `work/<id>/log.md` per stage · `references.md`, `directions.md`, `prompts.md`, `evidence.md`, `verdict.md` · `gates.md` · `.bequite/state/TASTE_INBOX.md` (the owner's words) · `.bequite/state/MODEL_NOTES.md` (one dated line per image model used) · `.bequite/state/LAST_RUN.md` · `.bequite/logs/AGENT_LOG.md`.
 
-## Next Command Recommendations
-
+## What usually comes next
 During the work: `/bq-design` (next stage) or `/bq-design sketch`. After `HUMAN_TEST_PASSED`: `/bq-taste review`, then `/bq-work close`. For a page in the same look: `/bq-feature`. For a film in the same look: `/bq-motion`. For posts around it: `/bq-content`.

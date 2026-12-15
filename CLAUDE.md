@@ -4,7 +4,7 @@ Operating instructions for working **on the BeQuite repository** (the source of 
 
 ## What this repo is
 
-BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v5.5.1** (the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
+BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v5.8.0** (the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
 
 ## Layout
 
@@ -40,8 +40,8 @@ BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash
 ## Core operating rules
 
 1. **Tool neutrality.** Named tools are examples. Research, compare and justify with the 10 decision questions below.
-2. **Plan first.** Non-trivial work: research (the web when no reference is given) → plan → approval → output.
-3. **Skills first.** Announce the `Skill Selection:` block before acting on any command.
+2. **Size first.** Quick work is done and checked at once; standard work gets a plan of a few lines and a real check; research → plan → approval is for deep work (new ground, risk, or the owner asks). The owner's words outrank the pack.
+3. **Skills when they help.** Load the skills a task needs; the `Skill Selection:` block is printed in deep work only.
 4. **Evidence over claims.** No "done" without command + exit code + output; otherwise `UNVERIFIED:`. Banned in completion reports: should, probably, seems to, appears to, I think it works, might, hopefully, in theory.
 5. **Verify each phase** before starting the next; failures go to `/bq-fix`.
 6. **Write back** after real actions: `AGENT_LOG`, `LAST_RUN`, the work `log.md`, `MISTAKE_MEMORY` when a lesson surfaced, and `CHANGELOG.md` when behaviour changed.
@@ -62,7 +62,7 @@ Don't say "Use X." Say "X is one candidate; compare it with the alternatives and
 
 ## Hard human gates
 
-Even in auto mode, stop for an explicit yes before: destructive deletion · migrations on shared/production DBs · production server, VPS, Nginx or SSL changes · paid services or paid credits · secret/key handling · auth or security model changes · architecture changes · deleting implementations with live callers · scope contradictions · explicit manual-approval requests · cost or time ceilings · banned-word trips · 3 consecutive failures · UI variant winner selection · the pick of a creative direction · the owner's verdict on a creative piece · release push/tag · and, for creative work, the script, style and render plan (`/bq-motion` M2-M4).
+Even in auto mode, stop for an explicit yes before: destructive deletion · migrations on shared/production DBs · production server, VPS, Nginx or SSL changes · paid services or paid credits · secret/key handling · auth or security model changes · architecture changes · deleting implementations with live callers · scope contradictions · explicit manual-approval requests · cost or time ceilings · 3 consecutive failures · UI variant winner selection · the pick of a creative direction · the owner's verdict on a creative piece · release push/tag · and, for creative work, the script, style and render plan (`/bq-motion` M2-M4).
 
 ## History
 

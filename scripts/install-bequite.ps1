@@ -37,7 +37,7 @@ for ($i = 0; $i -lt $args.Count; $i++) {
 
 function Install-BeQuite([string]$FromLocal, [bool]$Force, [string]$Packs, [string]$Agents, [bool]$WithDelegate) {
   $ErrorActionPreference = "Stop"
-  $Version = "v5.5.1"
+  $Version = "v5.8.0"
   $RepoUrl = "https://github.com/xpShawky/BeQuite.git"
   $Target = (Get-Location).Path
   $Utf8NoBom = New-Object System.Text.UTF8Encoding $false

@@ -2,6 +2,18 @@
 
 The one description of how work flows. Every action command is an entry point into this pipeline: `/bq-auto` runs all of it for an intent, `/bq-feature`, `/bq-fix`, `/bq-motion` and `/bq-content` are routes that preset the stages, and the phase commands (`/bq-clarify`, `/bq-plan`, `/bq-implement`, `/bq-verify` ...) run one stage by hand. The short contract block at the top of each command points here; when the plugin's SessionStart hook is on, the state this pipeline needs is injected at the start of every session.
 
+## Size first
+
+Every request is sized before anything else, typed as a command or in plain words. The owner's words in the conversation outrank this page.
+
+| Size | When | Path |
+|---|---|---|
+| Quick | the change is small and clear (the owner named it, or the cause is known) and easy to undo: an edit, a flag, a small fix | do it, run the one check that proves it, say what changed. No update check, no skill block, no work folder, no gates, no log |
+| Standard | a feature with several parts, a bug with an unknown cause, a new piece people will see | only the skills the task needs, a plan of a few lines in the reply, build all of it, verify, one line in `.bequite/logs/AGENT_LOG.md` |
+| Deep | the owner says deep, or the work is new ground, or it touches auth, data, money or production | the stages below, in a work folder |
+
+Go up a size when the work turns out bigger, and say so in one line. The stage table describes deep work; "never" in its last column means never in deep work. Standard work is stage 1 in short, 7, 9 and the one-line write-back. Quick work is stage 7 and one check.
+
 ## The stages
 
 | # | Stage | Does | Writes | Sets | Skills (usual) | Skipped when |

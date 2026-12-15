@@ -19,7 +19,7 @@
 
 set -uo pipefail
 
-BEQUITE_VERSION="v5.5.1"
+BEQUITE_VERSION="v5.8.0"
 REPO_URL="https://github.com/xpShawky/BeQuite.git"
 TARGET="$(pwd)"
 FROM_LOCAL=""

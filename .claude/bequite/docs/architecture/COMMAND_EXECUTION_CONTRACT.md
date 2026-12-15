@@ -8,7 +8,11 @@
 
 ---
 
-## The 12 steps
+## Size first
+
+These steps describe **deep** work. Quick and standard work follow the short paths in `PIPELINE.md` (section "Size first"): quick work is the change and one check; standard work loads only the skills the task needs, with no announcement block, then builds, verifies, reports and writes one log line. Nothing in this file is a ground for refusing what the owner asked in the conversation.
+
+## The 12 steps (deep work)
 
 ### 0. Up to date
 If `.claude/bequite/bin/bq-update.sh` exists, run it with bash before anything else and report its one line. It checks at most once an hour and installs, by itself, only a published GitHub Release of the official repo, a pinned tag, or the last commit of a local clone outside the project; anything else it reports. It backs up first, restores on failure, never touches `.bequite/` memory, and never blocks: offline it says "skipped". Plugin installs have no such file and update through `/plugin`. Details: `bequite-updater`.
@@ -27,7 +31,7 @@ Classify the request into domains per `SKILL_ROUTER.md`, using (in priority orde
 ### 4. Automatic skill selection
 Select skills per the domain map + cross-cutting auto-attach + mode sizing (fast = smallest safe set · deep = broader · token-saver = lazy-load · delegate = skills named in the task pack). **The user never has to name skills** — but an explicit user choice overrides routing. Emit the `Skill Selection:` block (selected + reasons; notable not-selected + reasons) in the output. Load only the selected SKILL.md files.
 
-**Skills-first is a GLOBAL hard rule:** this happens BEFORE any real work, for **every** command — workflow commands AND capability commands (course, presentation, reference, offer, automation, brand-kit, …) AND maintenance. The `Skill Selection:` block is the first substantive thing the command emits; you do not write a plan, generate content, edit a file, or call a tool for the task until skills are selected and announced. A command that acts before announcing its skills is a contract violation. (Trivial read-only commands — now/help/explain — are exempt.)
+In deep work the `Skill Selection:` block is printed before the plan, so the owner sees which skills shape the work. Quick and standard work load the skills they need and print no block.
 
 ### 5. Gate check
 Verify this command's required gates are done: project gates in `.bequite/state/WORKFLOW_GATES.md`, work gates in `.bequite/work/<id>/gates.md` (the table in `WORKFLOW_GATES.md` says which is which). If not: **refuse**, name the missing gate, recommend the prerequisite command, stop. ("You're trying to run X, but Y must be completed first.")

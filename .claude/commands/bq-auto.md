@@ -5,10 +5,11 @@ description: Scoped autonomous runner. Parses the intent (new, existing, feature
 # /bq-auto: the pipeline, end to end, for one intent
 
 <!-- bq:contract -->
-> **This command runs inside the BeQuite pipeline** (`.claude/bequite/docs/architecture/PIPELINE.md`):
-> 1. **Up to date:** if `.claude/bequite/bin/bq-update.sh` exists, first run `bash .claude/bequite/bin/bq-update.sh` and say its one line (hourly; never blocks). A plugin install has no such file: it updates through `/plugin`, and the docs, templates and scripts this command cites are under `${CLAUDE_PLUGIN_ROOT}`.
-> 2. **Orient:** announce the `Skill Selection:` block; resolve the work (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`, or `/bq-work new`); refuse and name any missing gate (`.bequite/state/WORKFLOW_GATES.md`, `work/<id>/gates.md`).
-> 3. **Prove and write back:** plan first for non-trivial work and stop at hard human gates; every check goes to `work/<id>/evidence.md` or is `UNVERIFIED:`; write back (work log, `.bequite/state/LAST_RUN.md`, `.bequite/logs/AGENT_LOG.md`, `.bequite/skills/SKILL_USAGE_LOG.md`, `.bequite/state/MISTAKE_MEMORY.md` on a lesson) and end with the Next Command Recommendations.
+> **Size first** (the BeQuite block in `CLAUDE.md` or `AGENTS.md`; the paths are in `.claude/bequite/docs/architecture/PIPELINE.md`). What the owner says in the conversation outranks this file.
+> 1. **Quick** (the change is small and clear and easy to undo: an edit, a flag, a small fix whose cause is known): do it, run the one check that proves it, say what changed. Skip every step below that does not serve that.
+> 2. **Standard**: load only the skills this task needs, say a plan of a few lines, build all of it, verify, add one line to `.bequite/logs/AGENT_LOG.md`. Once per session, if `.claude/bequite/bin/bq-update.sh` exists, run it with bash and say its one line.
+> 3. **Deep** (he asks for it, or new ground, or auth, data, money, production): the work folder (`.bequite/ACTIVE.md`, `.bequite/work/<id>/`), research, his approval of the plan, the gates in `work/<id>/gates.md`, evidence in `work/<id>/evidence.md`, an independent check, `.bequite/state/MISTAKE_MEMORY.md` on a lesson.
+> A claim that something works carries the command and its result, or says what was not checked. Stop for a yes only at the hard human gates. A plugin install keeps the files this command cites under `${CLAUDE_PLUGIN_ROOT}`.
 <!-- /bq:contract -->
 
 `/bq-auto` runs the stages of `.claude/bequite/docs/architecture/PIPELINE.md` (up to date, orient, references, research, options board, plan, approval, build, guard, verify, write back) for one intent, with minimum interruption and maximum discipline. It does not stop to ask "should I continue?", "do you approve?" or "want tests?": if the work is safe and scoped, it goes on until verified, tested and logged. Strategy and the full rules: `.claude/bequite/docs/architecture/AUTO_MODE_STRATEGY.md`, `.bequite/state/AUTO_MODE_RULES.md`.
@@ -43,13 +44,13 @@ Intent: one keyword below, or inferred from the task (ambiguous: one question, t
 | `agent` | `/bq-agent design`: study the domain, the spec, a pilot; stops at the spec's approval | agent-builder, researcher, delegation |
 | `remote` | `/bq-remote`: status, logs and diff run; every change on a server stops for a yes | devops-cloud |
 
-Creative work (motion, content, design, copy, variants, presentations, brand work, new products) is plan-first even in auto mode: research and options, then every creative intent stops at `DIRECTION_SELECTED` and the plan waits for approval before output.
+Creative work (motion, content, design, copy, variants, presentations, brand work) is sized like any other work (`bequite-human-taste`): quick when the owner gave the idea, the words or a reference (follow it and build); standard for a new piece (build the whole piece in the strongest direction and show it; built variants when he asks for options); deep on his word (the full loop, which stops at `DIRECTION_SELECTED`). Paid credit, a final render and anything published wait for a yes at every size.
 
-**Learn, then plan.** Before a job of a kind this project has not done, study how people who do it well work (who does it well this year, how they think, what they check, what goes wrong) and write a short "how experts do this" note in the work's `research.md` before the plan. For creative work this is stage 1 of the loop (`bequite-human-taste`).
+**Learn, then plan (deep work).** Before a job of a kind this project has not done, study how people who do it well work (who does it well this year, how they think, what they check, what goes wrong) and write a short "how experts do this" note in the work's `research.md` before the plan. For creative work this is stage 1 of the loop (`bequite-human-taste`).
 
 ## Hard human gates (the only pauses)
 
-Destructive deletion · migrations on shared or production databases · production server, VPS, Nginx or SSL changes · secret or key handling · auth or security-model changes · architecture changes · deleting an implementation with live callers · a scope contradiction · `--manual-approval` · the cost ceiling (default $20 per session) or wall-clock ceiling (default 6 h) · a banned word in a completion claim · three failures in a row on one task · a UI variant winner · release push or tag · paid services or credits · for creative work, the script, style and render plan. The full list and wording: `CLAUDE.md` and `AUTO_MODE_RULES.md`.
+Destructive deletion · migrations on shared or production databases · production server, VPS, Nginx or SSL changes · secret or key handling · auth or security-model changes · architecture changes · deleting an implementation with live callers · a scope contradiction · `--manual-approval` · the cost ceiling (default $20 per session) or wall-clock ceiling (default 6 h) · three failures in a row on one task · a UI variant winner · release push or tag · paid services or credits · for creative work, the script, style and render plan. The full list and wording: `CLAUDE.md` and `AUTO_MODE_RULES.md`.
 
 ## Steps
 

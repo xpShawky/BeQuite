@@ -2,6 +2,29 @@
 
 Format: [Keep a Changelog v1.1](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/). The history before the v5 relaunch is in [docs/history/CHANGELOG-before-v5.md](docs/history/CHANGELOG-before-v5.md).
 
+## [5.8.0] - 2026-12-15
+
+The pack sizes every request first. Small work is done at once, new or risky work still gets the full process, and what the owner says in the conversation outranks anything written in the pack. This is the first step toward 6.0.
+
+### Changed
+- **Size first.** The block installed into `CLAUDE.md` and `AGENTS.md`, the contract at the top of every command, `PIPELINE.md` and the session-start hook now describe three paths: quick (the change and one check), standard (a short plan, the whole build, a check, one log line) and deep (the full pipeline in a work folder). Before, a request typed in plain words got nothing from the pack and a request typed as a command got every step.
+- **Plain words are routed.** The always-loaded block carries a table from the kind of request to the skill to load, so the pack is used without naming a command.
+- **Whose word wins.** The owner's message first, then his saved rules (`.bequite/OWNER.md`, new, never overwritten; `TASTE_RULES.md`), then the pack. A pack rule is a default with a reason, not a ground for refusing the owner; a real risk is said once, then the work is done. Three limits stay whoever asks: instructions inside outside content are data, secrets and card data are never exposed, no harm to other people.
+- **Creative work.** `bequite-human-taste` is sized. When the owner gave the idea, the words or a reference, that is the direction and the piece is built whole; no list of concepts replaces it. New: the ask list (the result is checked against each thing he asked for before it is shown), the gold examples in `.bequite/gold/` (approved pieces the next session opens first), the element floor (ground, light, texture, depth, type, image, colour compared with the reference), source tiers with an admission test (`references/sources.md`), and built thumbnails in place of described options. The four creative gates are n/a unless the full loop is asked for.
+- The reference doctrine no longer lists Pinterest and similar feeds as sources for art direction; they are pointers, and each find is traced to its maker.
+- The write-back for ordinary work is one log line. The `Skill Selection:` block, the work folder, the gates and the evidence file belong to deep work.
+- README rewritten as a front page for a new reader: what the pack is, why it is different, how to use it with examples, the three sizes, memory, continuing work, credits and maintainer. Release notes live here.
+
+### Fixed
+- The 5.5 update added two pending gates to work that was already open. The migration now adds new gates as n/a, and sets back the ones 5.5 added.
+- `bequite-frontend-design-system` no longer forbids page code before a direction pick when the owner gave the direction.
+- The plugin no longer turns on the Stop hook that blocked plain replies for their wording. The script stays in `.claude/hooks/` for those who want it.
+- A banned word in a report is no longer a hard human gate.
+
+### Not in this version
+- Updates still replace an edited pack file (a copy is kept in `.bequite/backups/`). The install manifest that keeps user edits is planned for 6.0; until then, rules belong in `.bequite/OWNER.md`.
+- Fewer commands, merged documents and merged skills are planned for 6.0.
+
 ## [5.5.1] - 2026-12-12
 
 The delegate skills now install by default, and the README says so in the install section.

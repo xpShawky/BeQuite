@@ -60,3 +60,12 @@ A mix is allowed when the owner names what to take from each. The mixed directio
 ## 6. The quick loop
 
 For one post or one section: one line per idea in chat (as many as are good), each with its style and route, and the owner's pick. No file beyond a line in the work log.
+
+## Build then show
+
+Words are a poor way to pick a direction: the owner cannot see them. Where building is cheap, show real thumbnails and let him pick on pictures.
+
+- **Cheap to build** (a poster, a cover, a social graphic, a key visual, a page's first screen, a block of copy): 2 to 4 ideas made in parallel, one worker each. A still is one low-resolution plate from an image model on a plan that costs nothing more, or a rendered layout with the real words. A hero is the first screen rendered at desktop and phone width with the real headline. One contact sheet, one line under each (the idea, what it leans on, the route), and the recommendation. The losers are not finished.
+- **Expensive to build** (a film, 3D, paid generation, a screen with many states): the pick is made in words plus the cheapest true picture, one styleframe or a free sketch, before any paid or long step.
+
+None of this applies when the owner gave the direction: then there is one direction, his, and it is built whole. Unchanged: the stop before paid credit; plates come from image models and are not hand-built first; logos, exact text, Arabic lettering and faces are never generated; thumbnails are marked as sketches and never delivered.

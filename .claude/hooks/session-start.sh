@@ -32,7 +32,11 @@ field() { [ -f "$1" ] && sed -n "s/^\*\*$2:\*\* *//p" "$1" | head -n 1 | tr -d '
       [ -n "$note" ] && echo "$note Work continues on the new concept: follow the new gates and commands from here."
     fi
   fi
-  echo "Every BeQuite command runs inside the pipeline (\`.claude/bequite/docs/architecture/PIPELINE.md\`): up to date, orient, references (creative work), research, options board, plan, approval, build, guard, verify, write back. No \"done\" without command + exit code + output, or UNVERIFIED."
+  echo "Size every request first (the BeQuite block in CLAUDE.md): quick work is the change and one check; standard work is a short plan, the whole build and a check; deep work, on the owner's word or on risky ground, is the pipeline in \`.claude/bequite/docs/architecture/PIPELINE.md\`. The owner's words in the conversation outrank the pack."
+  for f in .bequite/OWNER.md "$HOME/.bequite/OWNER.md"; do
+    if [ -f "$f" ] && grep -q '^- ' "$f"; then echo; echo "### The owner's rules ($f)"; grep '^- ' "$f" | head -n 30 | cut -c1-300; fi
+  done
+  nxt="$(field .bequite/ACTIVE.md "Next step")"; [ -n "$nxt" ] && [ "$nxt" != "none" ] && { echo; echo "Next step (from ACTIVE.md): $(printf '%s' "$nxt" | cut -c1-300)"; }
   echo
   id="$(field .bequite/ACTIVE.md Id)"
   if [ -n "$id" ] && [ "$id" != "none" ]; then

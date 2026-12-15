@@ -9,6 +9,7 @@
 # The migration, for the version in .bequite/state/BEQUITE_VERSION.md (from = its "Previous version"):
 #   1. scaffold files new in the templates and missing here are added (with --source); nothing that
 #      exists is overwritten;
+#   (since v5.8 the new gates are added as n/a: an update never blocks work that was already open)
 #   2. every open work folder whose gates.md has a "Creative" section without DIRECTION_SELECTED and
 #      JUDGE_DONE gets them: pending when REFERENCES_STUDIED is anything but n/a (the output is
 #      visible), n/a otherwise; one line in that work's log.md says what and why;
@@ -154,7 +155,7 @@ EOF
       continue
     fi
     case "$refs" in n/a*|"") state="n/a"; why="its output is not visible (REFERENCES_STUDIED is n/a)" ;;
-      *) state="pending"; why="visible work now needs a direction the owner picks and an independent judge before it is finished" ;; esac
+      *) state="n/a"; why="new gates never block work that was already open; set them to pending by hand to run the full creative loop on this work" ;; esac
     new_rows=""
     [ $need_dir = 1 ] && new_rows="$(printf "$rows_dir" "$state")"
     [ $need_judge = 1 ] && new_rows="$new_rows${new_rows:+
@@ -182,6 +183,20 @@ EOF
     echo "- $id: added $names as $state; one line in its log.md"
   done
   [ $works = 0 ] && echo "- Work folders: none needed the new gates"
+
+  # 2b. v5.5 set these two gates to pending on work that was already open. An update never blocks open work: back to n/a.
+  for d in .bequite/work/*/; do
+    [ -d "$d" ] || continue
+    id="$(basename "$d")"; [ "$id" = "_template" ] && continue
+    g="${d}gates.md"; l="${d}log.md"
+    [ -f "$g" ] && [ -f "$l" ] || continue
+    grep -q 'bq-update migration - added .* as pending' "$l" || continue
+    grep -Eq '^\| `(DIRECTION_SELECTED|JUDGE_DONE)` \| pending \|' "$g" || continue
+    save "$g" || { undo "backing up $g"; return 1; }
+    sed -E 's/^(\| `(DIRECTION_SELECTED|JUDGE_DONE)` \| )pending( \|)/\1n\/a\3/' "$g" > "$g.bqmig" && mv "$g.bqmig" "$g" \
+      || { rm -f "$g.bqmig" 2>/dev/null; undo "relaxing the gates in $g"; return 1; }
+    echo "- $id: DIRECTION_SELECTED and JUDGE_DONE are back to n/a (an update never blocks work that was already open)"
+  done
 
   # 3. the BeQuite block in CLAUDE.md (only between both markers; text outside is never touched)
   tpl="$src/templates/CLAUDE.bequite.md"

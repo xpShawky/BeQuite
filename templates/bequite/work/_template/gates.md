@@ -54,11 +54,11 @@ Each gate: state (pending / done / n/a - reason) and evidence (file or command).
 | `DELIVERY_APPROVED` | n/a | deliverables approved; posting is user-run |
 
 ## Creative (any output a person reads, watches or looks at)
-These four are set to pending, not n/a, as soon as the work's output is visible to a person (`bequite-human-taste`, stage 0).
+They stay n/a for edits, single sections and work where the owner gave the direction. Set them to pending for a new creative piece run at deep size, or when the owner asks for the full loop (`bequite-human-taste`).
 
 | Gate | State | Evidence |
 |---|---|---|
 | `REFERENCES_STUDIED` | n/a | references.md: 3+ named human references, measured (numbers, not adjectives) |
-| `DIRECTION_SELECTED` | n/a | directions.md: the truly different directions (idea, style, mindset, references, route); the owner picked |
+| `DIRECTION_SELECTED` | n/a | directions.md: the truly different directions (idea, style, mindset, references, route); the owner picked, or gave the direction himself |
 | `JUDGE_DONE` | n/a | verdict.md: checks, line-up and ranking beside the references, proposed level, by a judge that did not build the piece |
 | `HUMAN_TEST_PASSED` | n/a | evidence.md: side by side, tell sweep, blind pick (writing) or phone check (visuals), the owner's verdict |

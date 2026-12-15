@@ -55,3 +55,19 @@ The judge rules on each deviation; the owner has the last word. Binding requirem
 The agent states the level and the evidence. It never calls its own work premium, professional, stunning or polished, and never writes "looks human". The report says: the checks passed and failed, where the piece ranked among the references, what the judge named as the gap, and what the owner said.
 
 Sources: the owner's verdicts in the 2026-12 study (correct but generic fails; only compared work earns a level); `judge-protocol.md` for how the comparison runs.
+
+## The element floor
+
+A good idea built with cheap means reads as machine-made. For the best kept reference (or the owner's own), write one seen fact per element, then the same for our piece.
+
+| Element | The reference does | Ours does | At, below, or by choice |
+|---|---|---|---|
+| ground | the material, not a colour code: paper, a photograph, cloth, a gradient with grain, a plain fill | | |
+| light | source, side, hardness; or "flat print, no light" | | |
+| texture | grain, ink spread, halftone, noise, and where | | |
+| depth | layers, overlap, shadow, scale steps, a crop off the edge | | |
+| type | drawn, modified or stock; share of the biggest size; fit to the idea | | |
+| image | photograph, plate or illustration; made for this piece or stock | | |
+| colour | where the palette comes from; roles; the accent's share | | |
+
+A row marked below is fixed before the piece is shown. A plain flat fill as the ground passes only when the reference uses one and the row says "by choice". At quick size the table is done by eye, in the head; at standard size it is written in `evidence.md`; in the deep loop the judge rules on the same seven rows and returns every row that is below in one round. Level 3 has no row below.

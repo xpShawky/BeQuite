@@ -41,9 +41,11 @@ The size sets how much process; this table sets which skill, at every size. Find
 | facts that change, or a kind of job new to this project | `bequite-researcher` |
 | agents, delegation, another model | `bequite-delegation`, `bequite-agent-team` |
 
+Decide before drawing: the one sentence this piece says, what carries it, where its ground, colour and picture come from in the subject, what any effect will sit on (never an invented gradient or wallpaper), what `.bequite/state/LOOKS.md` says was used last time, and what `~/.bequite/habits.md` says has become slop (`bequite-human-taste`, `references/decide-first.md`). When the owner names a style that has a maker (Apple's glass, another product's look), study the maker's own screens and take the whole system: what lies underneath in light and dark, what stays plain, how it looks pressed, switched and moving. Invent nothing around it.
+
 The floor for anything people see, even in a small edit: drawn icons (SVG), never emoji; a typeface chosen for the language, with clear steps between title, text and note; one accent colour, used where the eye should go; delete and other risky actions quiet until needed; long text, empty and error states handled; then look at it rendered at 390 px and on a desktop, and fix what a designer would send back.
 
-Creative work: look first at the one or two approved pieces that match the job (`.bequite/gold/INDEX.md`, and `~/.bequite/gold/` for all his projects; open the pictures), then build the whole piece in the strongest direction and show it. Offer other directions only when he asks for options or gave no direction, and then as built variants, not as descriptions.
+Creative work: look first at the one or two approved pieces that match the job (`.bequite/gold/INDEX.md`, and `~/.bequite/gold/` for all his projects; open the pictures; when he approves a piece, save it there in the same turn), then build the whole piece in the strongest direction and show it. Offer other directions only when he asks for options or gave no direction, and then as built variants, not as descriptions.
 
 ### Proof and memory
 

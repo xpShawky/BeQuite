@@ -2,6 +2,42 @@
 
 Format: [Keep a Changelog v1.1](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/). The history before the v5 relaunch is in [docs/history/CHANGELOG-before-v5.md](docs/history/CHANGELOG-before-v5.md).
 
+## [6.5.0] - 2026-12-22
+
+Decide before drawing. The pack knew what bad work looks like and checked for it at the end; now the decisions that prevent it come first, and each piece is kept from looking like the last one.
+
+### Added
+- **Seven decisions before any visual work** (`bequite-human-taste/references/decide-first.md`), at every size: the sentence the piece says, the asset that carries it, where ground, colour, type and picture come from, what an effect sits on, the one thing that shouts, where it peaks and how it ends, and what was used last time. With the mistakes most designers make, as questions asked before drawing.
+- **A named style has a maker.** Asked for Apple's glass, or any style somebody makes, the agent studies the maker's own screens and takes the whole system: what lies underneath in light and dark, what stays plain, how a button, a switch and a tab change look and move. It no longer does one part well and makes up the rest.
+- `apple-glass.md`: Apple's glass collected from its guidance and session frames, with the grounds, the parts that are never glass, the timings, and the user's own clearer-to-tinted control.
+- **An effect with no maker asks for a stage** taken from the subject, so glass, glow and 3D stop bringing gradients back.
+- **The world does not stop after the cover:** what carries the first screen also draws the labels, buttons, dividers and the last screen.
+- **Your own ideas first:** the agent writes three ideas before it opens a guide, because guides lift the finish and pull the idea toward the safe one (seen in a side-by-side of the same briefs with and without the pack).
+- **How loud:** the register comes from the company, so a flagship brand gets restraint and a juice shop gets warmth; and a concept for a famous brand keeps what never changes and adds one thing it lacks.
+- **A thin brief gets better questions:** look the business up first, then ask at most three things a person can answer from life, in place of "which tone?".
+- **The agent looks at what the machine has** (Blender, Cinema 4D, Photoshop, Illustrator, After Effects) before settling for a drawing in code, says what it used, and offers one step up in a line, with its price and size, when it would clearly lift the piece.
+- `references/ideas.md`: twenty ways to find an idea, and a five-question test that tells an idea from a layout.
+- `references/choosing-type.md`: choosing a typeface by voice, Latin and Arabic, with free faces compared side by side. When a paid face would lift the project, the agent builds with a free one and names the paid one with its foundry page and licence.
+- `references/model-defaults.md` and `/bq-pack taste probe`: slop lists age with the model that made them, so the pack now measures what the current model repeats when nobody decides, and dates it.
+- `.bequite/state/LOOKS.md`: one line per visual piece, so the next one changes its ground and picture technique while the brand's constants stay.
+- The rendered-page check (`tell-sweep.js`) finds soft colour blobs used as a background and reports a page's grounds and inks.
+
+### Changed
+- **Each piece better than the last:** an approved piece is saved to the gold folder in the same turn, with what he liked and what is still wrong, and the next piece opens it first; a correction is fixed in the guide that allowed it.
+- **It learns what is becoming slop.** Every visual piece is logged in `~/.bequite/looks.md` for all your projects; what repeats across unrelated subjects, or what you say looks like AI, goes to `~/.bequite/habits.md` and needs a reason to appear again. `/bq-pack taste habits` shows and recounts the list.
+- `/bq-ui variants` takes its directions from three sources when none are named: the pack's decisions, the model alone with no guides, and a style studied for the first time.
+- `/bequite doctor` also finds Cinema 4D, Unreal, the graphics card and free disk, and looks for a newer tool or repository when a planned step is done badly here.
+- `sources.md`: a teaching feed gives lessons and never a look; sort by caption, then read to the last slide.
+- `product-type-rules.md` no longer gives each trade a colour and a typeface mood. That table sent every clinic to teal and every law firm to navy and gold; it now says what colour and type have to do for each kind of product.
+- The judge also checks the source of each choice, invented stages, and repetition of the last looks.
+- The always-loaded block carries the decisions in one sentence.
+
+### Removed
+- Two old research notes in `bequite-frontend-design-system` whose advice had aged (`superpowers-notes.md`, `ui-ux-pro-max-notes.md`). An update moves them to `.bequite/backups/`.
+
+### Fixed
+- Four links to reference files that did not exist, in the design checklists.
+
 ## [6.1.0] - 2026-12-15
 
 An update never overwrites what you changed, and 56 commands became 14.

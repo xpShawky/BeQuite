@@ -4,7 +4,7 @@ Operating instructions for working **on the BeQuite repository** (the source of 
 
 ## What this repo is
 
-BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v6.1.0** (the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
+BeQuite is a lightweight workflow pack for Claude Code (and other agents): slash commands, skills, a `.bequite/` memory scaffold, gates and evidence rules, all markdown. Current version: **v6.5.0** (decide before drawing, looks that vary, the creative loop with a judge and a level ladder, the orchestra rules for more than one agent, and running in other agents; it follows the v5.0.0 relaunch after v4.0.0 "Titan"). Direction: lightweight only. No Studio, no heavy CLI/TUI, no hosted or heavy dashboard (an optional local status page is described and not built), no Docker, no database (ADR-001, ADR-004).
 
 ## Layout
 

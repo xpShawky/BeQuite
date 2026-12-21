@@ -2,7 +2,7 @@
 
 > Purpose: advanced visual experiences (motion, 3D, parallax, scroll storytelling) earn their place ONLY when the product needs them — never force cinematic or 3D on every project.
 
-Sibling references: `design-dna.md` (brand identity), `motion-timing.md` (full timing tables), `accessibility-gates.md` (WCAG numbers), `product-type-rules.md` (marketing vs dashboard), `ai-slop-anti-patterns.md` (purple/pink gradient bans).
+Sibling references: `design-dna-template.md` (brand identity), `web-motion.md` (full timing tables), `visual-qa-checklist.md` (WCAG numbers), `product-type-rules.md` (marketing vs dashboard), `ai-slop-anti-patterns.md` (purple/pink gradient bans).
 
 ---
 

@@ -21,7 +21,7 @@ When the first word he typed after the command is in this table, open that playb
 |---|---|---|
 | `update` | update BeQuite by hand, or merge the `.new` files an update left beside yours | `.claude/bequite/playbooks/update.md` |
 | `hooks` | turn the optional safety hooks on or off | `.claude/bequite/playbooks/hooks.md` |
-| `taste` | your corrections into rules | `.claude/bequite/playbooks/taste.md` |
+| `taste` | your corrections into rules; `taste probe` finds what the current model repeats; `taste habits` shows what has become slop here | `.claude/bequite/playbooks/taste.md` |
 | `skills` | check the skills; find and review an outside one | `.claude/bequite/playbooks/skills.md` |
 | `eval` | test the skills against scenarios | `.claude/bequite/playbooks/eval.md` |
 | `budget` | a spending ceiling for a work | `.claude/bequite/playbooks/budget.md` |

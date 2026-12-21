@@ -2,7 +2,7 @@
 
 Purpose: how to author `.bequite/design/DESIGN_DNA.md` before any UI code (gate `DESIGN_DNA_LOCKED`).
 
-This file mirrors the section order of `DESIGN_DNA.md` and gives 1-2 lines per field on HOW to choose a good value. Fill every section, then lock. Siblings: the blank `DESIGN_DNA.md` template, `product-type-rules.md` (per-type rules), `continuity-gate.md` (the gate that judges each section against this file), and `slop-checklist.md` (anti-patterns).
+This file mirrors the section order of `DESIGN_DNA.md` and gives 1-2 lines per field on HOW to choose a good value. Fill every section, then lock. Siblings: the blank `DESIGN_DNA.md` template, `product-type-rules.md` (per-type rules), `continuity-gate.md` (the gate that judges each section against this file), and `../../bequite-frontend-quality/references/ai-tells.md` (anti-patterns).
 
 Worked example throughout: **ClinicFlow** — a clinic booking platform with a public marketing landing page and an internal staff dashboard. Brand adjectives: trustworthy, calm, efficient.
 
@@ -87,7 +87,7 @@ Target WCAG 2.2 AA: body text 4.5:1, large text (18px+ or 14px-bold) 3:1, UI com
 - ClinicFlow: AA across the marketing site; lean AAA on the dashboard's critical actions (confirm/cancel appointment, delete record).
 
 ### 17 — Anti-patterns to avoid
-List the slop patterns this project will be checked against (see `slop-checklist.md`): generic 3-card row, all-caps misuse, wide letter-spacing on body, text overflow/clipping, ghost cards, purple/pink AI gradient, identical middle sections, code-looking output, dead buttons, emoji icons.
+List the slop patterns this project will be checked against (see `../../bequite-frontend-quality/references/ai-tells.md`): generic 3-card row, all-caps misuse, wide letter-spacing on body, text overflow/clipping, ghost cards, purple/pink AI gradient, identical middle sections, code-looking output, dead buttons, emoji icons.
 
 ### 18 — Allowed patterns
 List the patterns this project deliberately uses (e.g. tinted-neutral surfaces, single accent CTA, soft single-direction shadow, humanist display headings). This gives the gate a positive baseline, not just a blocklist.

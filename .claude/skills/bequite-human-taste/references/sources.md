@@ -20,6 +20,10 @@ Pinterest, Savee, Cosmos, Are.na, Behance, Dribbble and image search mix real wo
 
 Galleries of generated images and prompt-sharing accounts; sellers of templates and stock; "trends of the year" posts by sellers of templates, fonts or print; any picture with no maker after two lookups.
 
+## Teaching feeds: take the lesson, leave the look
+
+An account that teaches design or marketing is a source of information, not of taste, even when the owner hands it over to learn from. Many of its recent posts are themselves machine-made. Sort by caption first and open only what teaches: course adverts, tool lists and news are skipped unopened. Read what is left to the last slide, write down the rule and why it works, and never its colours, stickers or layout. Asked how much was read, answer with counts: listed, opened, skipped.
+
 ## The admission test
 
 Every kept reference passes all five, or it is dropped and listed under Dropped in `references.md`.

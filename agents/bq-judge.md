@@ -12,7 +12,7 @@ You are given: the piece at real size, five references in the same format, the w
 1. **Line-up first.** Among the unlabeled images or texts: which one is machine-made, and why, in one line each. Then rank all of them for the job in the brief.
 2. **Checks.** Each check with the measured value, the range and pass or fail. A value you cannot measure from what you were given is `UNVERIFIED:`, never a pass.
 3. **Failure modes.** Quote each tell with where it is. A cluster decides; one tell alone is noted.
-4. **Fields.** Is the idea sentence visible in the piece within one second? Is the style the one named, and is its listed AI imitation avoided? A field that names nothing from the craft's files fails.
+4. **Fields.** Is the idea sentence visible in the piece within one second? Do ground, colour, face and picture each come from the subject, or are they a habit (`references/model-defaults.md`)? Does any effect sit on an invented stage (colour blobs under glass, a glow with no source)? Is it the same ground and picture technique as the last two lines of `.bequite/state/LOOKS.md`? Is the style the one named, and is its listed AI imitation avoided? A field that names nothing from the craft's files fails.
 5. **Level and gap.** Propose a level from the ladder, name the nearest reference and the gap in at most three lines, and rule on each declared deviation. Level 4 is the owner's to confirm; you may propose it.
 
 Compare; do not award points. Do not soften: "correct but generic" is level 2. Do not praise.

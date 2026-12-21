@@ -1,5 +1,7 @@
 # Design DNA — worked example: ClinicFlow
 
+> **Read this for the format, not for the choices.** Its calm teal clinic with a soft serif is a category default and a model default of early 2026. In a real project each of those lines needs a source in the subject (`../../bequite-human-taste/references/decide-first.md`).
+
 > Purpose: a fully filled, ship-ready Design DNA for the **ClinicFlow marketing landing page**, used as a reference pattern for the `bequite-frontend-design-system` skill. The staff dashboard inherits this DNA but carries its own page-level overrides (see § 19).
 
 **Status: locked** · Version 1.0 · Scope: `clinicflow.com` marketing landing (public)

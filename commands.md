@@ -107,7 +107,7 @@ The word after `/bq-auto` may name the kind of job: `new` `existing` `feature` `
 |---|---|
 | `/bq-pack update` | update BeQuite by hand, or merge the `.new` files an update left beside yours |
 | `/bq-pack hooks` | turn the optional safety hooks on or off |
-| `/bq-pack taste` | your corrections into rules |
+| `/bq-pack taste` | your corrections into rules; `taste probe` measures what the current model repeats by itself; `taste habits` shows what has become slop in your own work |
 | `/bq-pack skills` | check the skills; find and review an outside one |
 | `/bq-pack eval` | test the skills against scenarios |
 | `/bq-pack budget` | a spending ceiling for a work |

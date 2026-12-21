@@ -12,6 +12,8 @@ How professionals choose and set Arabic, from the 2026-12 study: 24 captioned ta
 
 ## 1. Which Arabic style for which job
 
+Free faces by voice, seen side by side, and why Cairo to Alexandria is not a change: `../../bequite-human-taste/references/choosing-type.md`.
+
 Arabic has no serif and sans axis. The working split is **solid** (constructed, Kufi-based) against **fluid** (pen-based: Naskh, Thuluth, Ruqaa, Nastaliq). Contrast in a brand line comes from mixing those (PRACTITIONER, Morcos, Kristyan Sarkis, Lara Captan).
 
 | Job | Choose | Avoid | Why |

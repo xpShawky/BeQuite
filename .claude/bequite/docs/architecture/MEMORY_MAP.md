@@ -9,6 +9,7 @@ The `.bequite/` scaffold (`templates/bequite/` in the BeQuite repo) is one set. 
 | File | Written by, when | Read by, when |
 |---|---|---|
 | `ACTIVE.md` | `/bequite work new`, `switch`, `close`; every agent writes its Next step line before a long step and after each finished step | every action command at stage 1; the SessionStart hook; another agent continuing the work |
+| `gold/`, `~/.bequite/gold/` | the session in which the owner approves a piece, in the same turn | every visual job, before building |
 | `work/<id>/brief.md` | stage 0 of the loop (job card); `/bq-plan clarify` | every later stage of that work; the judge (the effect to rank for) |
 | `work/<id>/references.md` | creative stage 1 | directions (stage 2), system (stage 3), the judge (stage 6) |
 | `work/<id>/directions.md` | creative stage 2 | the owner's pick; the build; the judge (fields and declared deviations) |
@@ -55,6 +56,8 @@ The `.bequite/` scaffold (`templates/bequite/` in the BeQuite repo) is one set. 
 | File | Written by, when | Read by, when |
 |---|---|---|
 | `state/TASTE_RULES.md` | `/bq-pack taste review` (each approved rule, one line) | the SessionStart hook (prints the last rules) |
+| `state/LOOKS.md` | the builder, one line after each visual piece | the seven decisions before the next one; the judge (repetition) |
+| `~/.bequite/looks.md`, `~/.bequite/habits.md` | the builder after each visual piece; at once when the owner says something looks like AI; `/bq-pack taste probe` | every visual job in every project, before deciding |
 | `state/TASTE_INBOX.md` | the UserPromptSubmit hook (corrections); `/bq-pack taste add`; the owner's words at stage 7 | `/bq-pack taste review`; the SessionStart hook (count of open entries) |
 | `design/DESIGN_DNA.md` | stage 3 of the loop; `/bq-pack taste review` after the owner's yes | stages 2 and 3 of the next visible job; `/bq-ui edit`, `/bq-check review`, continuity checks |
 | `writing/WRITING_DNA.md` and its rule, sample and pattern files | `/bq-content voice`; stage 3 for copy; `/bq-pack taste review` | the next piece of copy; the team's writer and editor roles |

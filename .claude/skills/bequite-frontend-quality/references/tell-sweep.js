@@ -13,7 +13,18 @@
     let h = mx === r ? (g - b) / (mx - mn) : mx === g ? 2 + (b - r) / (mx - mn) : 4 + (r - g) / (mx - mn); return (h * 60 + 360) % 360; };
   const gradColors = vis.filter(isGrad).map((e) => (cs(e).backgroundImage.match(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi) || []));
   const purpleBlue = gradColors.filter((cols) => { const hs = cols.map(hueOf).filter((h) => h !== null); return hs.some((h) => h >= 255 && h <= 290) && hs.some((h) => h >= 200 && h < 255); }).length;
+  // Colour blobs: a large layer painted with two or more soft radial gradients in different hues (the stage that glass and glow invent).
+  const hue = (c) => { const m = c.match(/[\d.]+/g).map(Number); const [r, g, b, al = 1] = m; const x = Math.max(r, g, b), n = Math.min(r, g, b);
+    if (al < 0.05 || x - n < 24) return null; const d = x - n; return Math.round((x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60); };
+  const colourBlobs = [document.documentElement, document.body, ...vis].flatMap((e) => [null, '::before', '::after'].map((ps) => {
+    const s = getComputedStyle(e, ps); if (ps && (!s.content || s.content === 'none')) return null;
+    const layers = (s.backgroundImage.match(/radial-gradient\((?:[^()]|\([^()]*\))*\)/g) || []);
+    const w = parseFloat(s.width) || e.getBoundingClientRect().width, h = parseFloat(s.height) || e.getBoundingClientRect().height;
+    if (layers.length < 2 || w * h < innerWidth * innerHeight * 0.4) return null;
+    const hues = [...new Set(layers.map((l) => (l.match(/rgba?\([^)]*\)/g) || []).map(hue).find((v) => v !== null)).filter((v) => v != null).map((v) => Math.round(v / 40)))];
+    return hues.length >= 2 ? `${e.tagName.toLowerCase()}${ps || ''}: ${layers.length} soft blobs, ${hues.length} hues` : null; })).filter(Boolean);
   const tells = {
+    colourBlobBackground: colourBlobs.length ? colourBlobs : 0,
     gradientHeadlineText: heads.filter((e) => cs(e).webkitBackgroundClip === 'text' || cs(e).backgroundClip === 'text').length,
     purpleToBlueGradients: purpleBlue,
     numberedSectionLabels: textEls.filter((e) => /^0\d\b/.test(e.textContent.trim())).length,
@@ -55,6 +66,8 @@
     weights: tally(textEls.map((e) => cs(e).fontWeight)).slice(0, 5),
     sizes: tally(textEls.map((e) => Math.round(parseFloat(cs(e).fontSize)))).slice(0, 8),
     radii: tally(vis.map((e) => cs(e).borderTopLeftRadius).filter((x) => x !== '0px')).slice(0, 5),
+    look: { ground: tally([document.body, ...vis].map((e) => [cs(e).backgroundColor, e.getBoundingClientRect()]).filter(([c, b]) => !/, 0\)$/.test(c) && b.width * b.height > innerWidth * innerHeight * 0.4).map(([c]) => c)).slice(0, 3),
+      ink: tally(textEls.map((e) => cs(e).color)).slice(0, 3) },   // for .bequite/state/LOOKS.md
     tellsFound: Object.fromEntries(Object.entries(tells).filter(([, v]) => v)),
     productPageChecks,
   };

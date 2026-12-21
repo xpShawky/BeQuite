@@ -17,13 +17,14 @@ The builder is the worst judge of its own piece. Stage 6 hands the piece to a re
 | `directions.md` (the chosen direction's fields and its declared deviations) | earlier verdicts, in the first round |
 | the craft's `failure-modes.md`, `checks.md` and `ladder.md` | |
 
-## 3. Five steps, in this order
+## 3. Six steps, in this order
 
 1. **Line-up, before anything else.** The piece and the references are shown unlabeled, in a shuffled order. The judge answers: which one is machine-made, and why, in one line each. Then it ranks all six for the effect named in `brief.md`. Doing this first keeps the answer blind. The low anchor kept at stage 1 (a weaker piece of the common kind) joins the ranking only: a piece that does not rank above it is level 2 at most.
 2. **Checks.** The craft's checks as a table: check, measured value, range, pass or fail.
-3. **Failure modes.** Tells found, each quoted with where it is. A cluster counts; a single tell is noted and does not decide.
-4. **Field audit.** Is the idea sentence visible in the piece within one second? Is the style the one named in `directions.md`, and is its listed AI imitation avoided? Is the mindset card's first rule followed? A field that is only an adjective ("style: modern") fails here; a named style from outside the craft's files passes when the piece shows it. A principle that is cited and cannot be pointed to in the piece earns nothing: the proof is the piece, not the citation.
-5. **Level and gap.** The proposed level from `ladder.md`, the nearest reference, and the gap to it in at most three lines. A ruling on each declared deviation: accepted, or not, with the reason.
+3. **The card.** Does the picture show each line of the decide-first card (sentence, asset, sources, one thing that shouts, different from `LOOKS.md`)? A line that is only on paper is a defect. An effect with an invented stage (blobs under glass, a glow with no source) is a defect even when the owner asked for the effect. When the owner named a style with a maker, lay the piece beside the maker's real screens: each thing with no counterpart there is a defect, however good it looks.
+4. **Failure modes.** Tells found, each quoted with where it is. A cluster counts; a single tell is noted and does not decide.
+5. **Field audit.** Is the idea sentence visible in the piece within one second? Is the style the one named in `directions.md`, and is its listed AI imitation avoided? Is the mindset card's first rule followed? A field that is only an adjective ("style: modern") fails here; a named style from outside the craft's files passes when the piece shows it. A principle that is cited and cannot be pointed to in the piece earns nothing: the proof is the piece, not the citation.
+6. **Level and gap.** The proposed level from `ladder.md`, the nearest reference, and the gap to it in at most three lines. A ruling on each declared deviation: accepted, or not, with the reason.
 
 The judge compares. It does not award points. Measured basis: judges are dependable for ranking and weaker on single verdicts (arXiv 2612.14340, human study with the real edit hidden among unmarked renders).
 

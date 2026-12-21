@@ -2,11 +2,14 @@
 
 The starting list comes from the owner (BeQuite v5 reference-first doctrine, section 6). Each tell was checked on three human-made reference pages with `tell-sweep.js` on 2026-11-21. Result: real sites also trip some tells, so **a hit is a question, not a verdict**. Fix it, or justify it in one line (brand colour, a deliberate choice taken from a named reference). A tell becomes a defect when it is a default nobody chose, or when it dominates (the hero, every heading, every card).
 
+**This list is one generation's habits.** What the current model repeats is in `../../bequite-human-taste/references/model-defaults.md`, dated, with the method to measure it again. Preventing a tell happens before drawing (`../../bequite-human-taste/references/decide-first.md`), not here.
+
 ## Web pages
 
 | Tell (owner's words first) | Detector key | Linear | Stripe | Apple AirPods Pro | Typical AI test page |
 |---|---|---|---|---|---|
 | Purple-to-blue gradients, gradient backgrounds | `purpleToBlueGradients` | 1 | 6 (brand purple `rgb(83,58,253)`) | 0 | 1 (the hero) |
+| Soft colour blobs as a page background, often under glass (added 2026-12-21: the owner named it on an app restyled with glass) | `colourBlobBackground` | not run | not run | not run | 4 blobs in 4 hues on the rejected app; 0 on four pages made by one idea |
 | Gradient headline text | `gradientHeadlineText` | 0 | 0 | 0 | 1 |
 | "01 / 02 / 03" labels above every section | `numberedSectionLabels` | 0 | 1 | 0 | 3 |
 | Thin body font with every heading bold (two weights everywhere) | `thinBodyBoldHeadings` | no (400 body / 510 headings) | no (300 body / 300 h1) | no (400 / 600) | body 300 / headings 800 |

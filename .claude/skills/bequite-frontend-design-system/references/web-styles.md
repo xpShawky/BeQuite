@@ -20,7 +20,7 @@ Pick a style on purpose at stage 2, name its AI imitation in `directions.md`, th
 | 8 | New brutalism | fashion, music and art sites (Web Designer Depot, Nov 2025) | brands that want a filter | banks, health, anything needing broad trust | big fonts and clashing colours copied without the reason |
 | 9 | Maximal collage, free layout | Readymag free-layout sites (Codrops, Oct 2025) | portfolios, archives, culture | shops, forms, any task | random overlaps of stickers with no reading order |
 | 10 | Bento and product UI (the SaaS look) | feature grids on SaaS and hardware launches | SaaS and hardware with several features | equal tiles where nothing leads | glass bento grids, a common AI-coded sign |
-| 11 | Glass and liquid glass | Apple's 2025 Liquid Glass language; an Awwwards "Fluid Glass" case study (May 2026) | OS-like apps, hardware where depth is the message | text over busy backgrounds | blur-and-border cards over a purple gradient |
+| 11 | Glass and liquid glass | Apple's Liquid Glass (its guidance and session frames, 2026-12-21): the whole system is in `apple-glass.md` | OS-like apps, media apps, maps; bars, floating controls, sheets and touched knobs are glass, over the app's own plain ground, light and dark | glass on cards, lists and tables; any invented wallpaper, pattern or colour behind them; glass on glass | blur-and-border cards over a purple gradient, colour blobs or a decorative wallpaper made so that the glass has something to show |
 | 12 | Experiment as brand ("studio lab") | Lusion Labs; Obys FORMAT and Grids 03 (2026) | studios and tool makers selling craft | a plain product to sell | a shader or cursor trail added to a template (now drag-and-drop, so the effect is cheap) |
 
 ## 2. Motion styles

@@ -4,6 +4,15 @@ One section per version, newest first. The updater shows the section for the ver
 
 Each section has two parts, and the notice reads them by name: `Summary:` (one paragraph, ten seconds to read) and `What to do:` (three lines).
 
+## v6.5.0
+
+Summary: BeQuite now decides before it draws: what the piece says, where its colour, type and picture come from in the subject, what an effect will sit on, and what was used last time, so work comes out right sooner and does not repeat one look. Name a style that has a maker, such as Apple glass, and it takes the maker's whole system instead of inventing around it. It also helps find the idea, choose a typeface (Arabic too) and spot what the current model repeats by habit; say "this looks like AI" once and every project of yours remembers it.
+
+What to do:
+- Nothing is required. Ask for visual work as before; the decisions come as a few lines, then the build.
+- Look at .bequite/state/LOOKS.md after a few pieces; add a line for work made earlier if you want the next one to differ from it.
+- If it names a stronger program or typeface for a piece, that is an offer: nothing is installed or bought without your yes.
+
 ## v6.1.0
 
 Summary: Your changes to BeQuite's own files now survive every update: your version stays and the new one is placed beside it as <file>.new. And there are 14 commands in place of 56; the others are modes, with nothing removed (bq-verify is now /bq-check verify, bq-feature is /bq-auto feature). The full old-to-new table is at the end of commands.md, and plain words still work without any command.

@@ -10,10 +10,27 @@ Stage 2 names a route and stage 4 follows it. No tool is the first choice or the
 | Code (HTML, CSS, SVG, canvas) | exact type and layout, real text, responsive behaviour, repeatable systems | drawn lettering, organic texture, merging type with image; nothing is seen until it is rendered | pages, UI, type-led layouts, charts, the exact layer over a generated plate | illustration that needs a hand |
 | Design program by script (image editor, vector editor, compositor) | compositing real photos, colour matched to the scene, vector construction from numbers, print output | speed of first ideas | finishing a generated plate in layers; marks and lockups; film | exploring ten ideas |
 | Real photo or real screenshot | truth: the actual product, place or screen | may not exist, or not at the needed quality | the product itself, proof, UI in context | a concept the camera cannot give |
-| 3D render | a product that must turn or be lit exactly | time; the rendered-on-a-gradient look | product films, turnarounds | a food or lifestyle image where a render reads as fake |
+| 3D render | real objects with one light and one shadow direction across a whole page; a product that must turn | time; the rendered-on-a-gradient look | page objects cut out on their real ground, product films, turnarounds | people; food floating in nothing (it needs a place, something it hangs from or stands on, and a comparison with a photograph) |
 | Stock or library | speed | sameness; licence terms | backgrounds, secondary images, with the licence checked | the hero of a flagship piece |
 
 "Generated images are a last resort" is no longer the rule. For designed stills, generation comes first when the plate is the hard part, and the exact parts are set by hand on top.
+
+## 1a. Use what the machine has, then offer one step up
+
+Before choosing a route, look at what is installed (3D, photo, vector and film programs, their versions, the graphics card, free disk) and at the connected tools. Build with the strongest route that is already there. The owner may not know it exists, so say which one you used.
+
+| The piece needs | Works with free tools | The step up, when it is installed or he agrees |
+|---|---|---|
+| real objects, materials, light | Blender, run without its window | Cinema 4D with Redshift: product and motion-graphics finish |
+| a place to walk through, a long camera move, a live configurator | Blender | a real-time engine such as Unreal: films, walk-throughs, showrooms; heavy on disk, and not something an ordinary web page can carry |
+| merged photographs, retouching, grade | code and an image library | Photoshop by script, in layers he can edit |
+| a mark, drawn lettering, print shapes | SVG | Illustrator by script |
+| a film | code-rendered video | After Effects by script |
+| an object the visitor turns | frames rendered in advance | a live 3D scene in the page |
+
+**The offer.** When a step up would clearly lift this piece, say it once, in one line, with what it adds here, its price, its disk and its time: "I built this in Blender. For a walk through the showroom, Unreal would do it live; it is free to start and needs a large download." Then carry on with what is there; the work never waits for the answer, and nothing is installed or bought without a yes. The same line covers a typeface or a photo shoot. A stronger program improves the finish, never the idea: if the sentence is weak, fix that first.
+
+Many of these programs now ship their own connection for agents (checked December 2026: Unreal from 5.8, experimental; Cinema 4D from 2026.4, off until switched on). Check the maker's current page before promising it.
 
 ## 2. Generation: the order that works
 

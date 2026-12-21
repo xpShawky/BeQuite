@@ -34,13 +34,22 @@ Say the size in one line and go on; the owner changes it with one word.
 | standard (a new piece) | a new page, hero, poster, post series, a film under a minute | up to 5 admitted references in about 15 minutes (`references/sources.md`); the whole piece built in the strongest direction, or 2 to 4 built thumbnails when he asked for options (`references/directions.md`, "Build then show"); the element floor (`references/ladder.md`); look at real size; show | the directions file, the field audit, the low anchor, the gates; the judge unless he asks |
 | deep | only on the owner's word: deep, flagship, premium, a launch, a brand | the full loop below, in a work folder, with the four gates and `bq-judge` | nothing |
 
+**Decide first, at every size.** Write three ideas of your own in one line each, before any guide. Then open `references/decide-first.md` before the first line of visual code or the first prompt: the sentence, the asset that carries it, where ground, colour, type and picture come from, what an effect will sit on, what shouts, and what was used last time (`.bequite/state/LOOKS.md`). Need an idea: `references/ideas.md`. Need a typeface: `references/choosing-type.md`. What this model repeats when nobody decides: `references/model-defaults.md`.
+
 Three rules hold at every size.
 
 - **The owner's direction is the direction.** What he described, wrote, pointed at or showed is followed exactly. No list of concepts is offered in its place, and `DIRECTION_SELECTED` is met by his own words.
 - **The ask list.** Before showing anything, list each thing he asked for in this conversation (shape, colour, words, sections, what to keep, what to drop) and check the result against each line. A miss is fixed before he sees it, not explained after.
 - **The whole piece.** A page is every section in the scope, phone width included, at the level of the first screen. Never the hero alone with the rest described.
 
-**Gold.** `.bequite/gold/` holds the pieces the owner approved: the picture, the files that made it, three lines on why it works. `~/.bequite/gold/` holds the same for all his projects. `INDEX.md` in each lists the pieces, one line each (craft, job, why it works), thirty at most. Open the one or two that match the job before building, and match or beat them: a session that only reads rules drifts back to the average of everything, and one that looks at approved work does not. When he approves a piece, offer to save it there and add its line to the index. A brief to a sub-agent names the gold pieces to open, because a sub-agent starts with none of the conversation.
+**Each piece better than the last.** Four steps make the pack improve with use, at every size.
+
+1. **Open the gold first.** `.bequite/gold/` (this project) and `~/.bequite/gold/` (all his projects) hold the pieces he approved: the picture, the files, three lines on why it works, one line each in `INDEX.md`, thirty at most. Look at the one or two that match, take their level and never their look, and name one thing this piece will do better.
+2. **Save praise at once.** When he approves a piece, save it in `~/.bequite/gold/` in the same turn (picture, files, `why.md` with what he liked and any fault left), add the index line, and tell him in one line. Client work and anything private stays in the project's own folder.
+3. **Save the correction at once.** What he disliked, in his words with the example, goes to `.bequite/state/TASTE_INBOX.md`; the fix is made in the rule or the guide that allowed it, not only in the piece.
+4. **Notice what is becoming slop.** Log every visual piece in `~/.bequite/looks.md`; what repeats across unrelated subjects, or what he says looks like AI, goes to `~/.bequite/habits.md` and needs a reason to appear again (`references/model-defaults.md`).
+
+A brief to a sub-agent names the gold pieces to open, because a sub-agent starts with none of the conversation.
 
 Go up one size when he calls a result generic.
 

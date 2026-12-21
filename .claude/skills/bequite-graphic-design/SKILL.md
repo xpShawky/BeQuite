@@ -28,6 +28,8 @@ The craft skill for stills. `bequite-human-taste` runs the loop (stages 0 to 8, 
 
 Not for: pages and app screens (`bequite-frontend-design-system`, `bequite-ux-ui-designer`), film and moving type (`bequite-motion-director`), copy on its own (`bequite-hooks-and-copy`, `bequite-writing-dna`). Arabic lettering, Arabic layout and bilingual type follow `bequite-localization-rtl`; this skill only places them.
 
+**Before any size:** `.claude/skills/bequite-human-taste/references/decide-first.md` (the six decisions, the effect that asks for a stage, the mistakes caught before drawing). One read, then build.
+
 ## Procedure
 
 Each step names the engine stage and the file to open.

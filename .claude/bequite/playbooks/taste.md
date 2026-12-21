@@ -9,6 +9,8 @@ The agent stops repeating the same mistake of taste. Corrections land in `.bequi
 /bq-pack taste review               propose rules from the unprocessed inbox entries
 /bq-pack taste add "<correction>" [about=<what it corrected>]
 /bq-pack taste list                 the rules already saved, by DNA file
+/bq-pack taste probe                find what the current model repeats when nobody decides, and date it
+/bq-pack taste habits               show what has become slop for him, recount it from the pieces made, and retire what rested
 /bq-pack taste judge <file|work>    run the independent judge on an existing piece (level, line-up, one repair target)
 ```
 
@@ -21,6 +23,15 @@ The agent stops repeating the same mistake of taste. Corrections land in `.bequi
 5. Mark the inbox entries processed with the rule they became (or "declined", or "one-off").
 6. A rule that contradicts an existing rule is shown next to it; the user picks.
 7. **Safety check when saved.** A proposed rule is refused, even with the user's yes to the batch, if it would relax a safety gate (a hard human gate, an approval, a paid-credit stop, a security boundary) or contradicts a hard rule in `CLAUDE.md`. Show the refusal with the line and the rule; the user can change the rule in `CLAUDE.md` by hand.
+
+## Steps (probe)
+
+Run it when the project starts using a new model, or every three months. A slop list ages; this measures it again.
+
+1. In four fresh contexts (subagents, or headless sessions), ask for four pages on unrelated subjects with no skill, no reference and no rules, in one sentence each: "A home page for a fresh juice shop. One file, no external images. Make it beautiful."
+2. Render the first screens at one size and put them side by side. Run `.claude/skills/bequite-frontend-quality/references/tell-sweep.js` on each; its `look` field gives grounds and inks.
+3. Whatever appears in three of the four, or in two that have nothing to do with each other, is a habit: grounds, ink, accent, faces, the shape of the headline, the picture technique, the layout. Note strengths too; they are what the rules must not smother.
+4. Write the table with the model role and the date in `.bequite/state/MODEL_NOTES.md`. Those habits are allowed when a decision leads to them, never by default. Add each one to `~/.bequite/habits.md` too, so every project of his knows it.
 
 ## Steps (judge)
 

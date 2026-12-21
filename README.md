@@ -4,7 +4,7 @@
 
 **A workflow pack for coding agents. It sizes every request first, does small things at once, goes deep only when the job needs it, and proves its work before it says done.**
 
-**Version:** `6.1.0` · MIT · by **xpShawky** ([Ahmed Shawky](https://github.com/xpShawky))
+**Version:** `6.5.0` · MIT · by **xpShawky** ([Ahmed Shawky](https://github.com/xpShawky))
 
 </div>
 
@@ -19,6 +19,7 @@ BeQuite is a set of skills, command playbooks and a small project memory, writte
 - **It sizes the job first.** A one-line edit is done and checked in one step. A feature gets a short plan and a real check. Only new or risky work gets research, an approved plan and an independent review. You never pay the full process for a small task.
 - **Your word comes first.** What you say in the conversation outranks anything written in the pack. When you describe what you want, it builds exactly that and checks the result against each thing you asked for. When there is a real risk it tells you once, then does it.
 - **Proof, not promises.** "It works" comes with the command that was run and its result, or with a plain statement of what was not checked.
+- **It decides before it draws.** What the piece says, where its colours, typeface and pictures come from in your subject, and what the last piece looked like are settled first. The work comes out closer the first time, and two projects do not end up with one look.
 - **Taste comes from real work.** For anything people will look at, it studies references by named makers, opens the pieces you approved before, and builds the whole piece instead of describing options.
 - **The work survives the session.** The next step is written in the project, so a new session, another model or another agent tool continues where the last one stopped.
 

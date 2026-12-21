@@ -49,6 +49,8 @@ Not for: a one-line tweak in one section (`bequite-live-edit` directly), backend
 
 `bequite-human-taste` sets the size. **Quick** (an edit, one section, or the owner gave the idea or a reference): follow what he gave, the project's `DESIGN_DNA.md` and the gold pieces, build, look at desktop and phone width, run the ask list, show. **Standard** (a new page): up to 5 admitted references in about 15 minutes, then build the whole page in the strongest direction, every section in the scope and the phone layout at the level of the first screen, and show it rendered. The procedure below is the **deep** loop, run on the owner's word.
 
+**Before any size:** `.claude/skills/bequite-human-taste/references/decide-first.md` (the six decisions, the effect that asks for a stage, the mistakes caught before drawing). One read, then build.
+
 ## Procedure (the deep loop, mapped to the engine's stages)
 
 1. **Stage 0, route.** Name the job in four words in `brief.md` (product type, category familiarity, the one action, market and language) and pick the target: product and marketing page, or award and studio site. `references/web-method.md` sections 1 and 3.
@@ -70,6 +72,7 @@ Keep `.bequite/state/FRONTEND_CONTEXT_SUMMARY.md` current after each section (fo
 | product-page numbers or award-site numbers | `references/web-method.md` section 3; `references/web-motion.md` section 6 |
 | how long the home should be | `references/web-method.md` section 5 |
 | which style, and what its AI imitation looks like | `references/web-styles.md` |
+| Apple's glass (iOS 26 and 27, macOS): what is glass, what lies underneath, how it moves | `references/apple-glass.md` |
 | whose way of deciding fits this job | `references/web-mindsets.md`, picker |
 | what goes in the hero; header on scroll; phone hero | `references/hero-and-header.md` sections 1, 3, 5 |
 | real photo, generated plate or code for the hero picture | `references/hero-and-header.md` section 4 |
@@ -117,4 +120,4 @@ The checks fixed the layout; the image needed its own direction and route. The a
 - `references/design-continuity-checklist.md` · `references/visual-qa-checklist.md` · `references/product-type-rules.md` · `references/design-dna-template.md`
 - `references/web-motion.md` (targets, budget, device tiers, floors) · `references/web-motion-choices.md` (which animation, durations, curves, tool-default tells) · `references/cinematic-ui-checklist.md` · `references/mobile-app-ui-checklist.md`
 - Tell list and sweep script: `../bequite-frontend-quality/references/ai-tells.md`, `../bequite-frontend-quality/references/tell-sweep.js`
-- Older research notes: `references/impeccable-notes.md`, `references/ui-ux-pro-max-notes.md`, `references/superpowers-notes.md`; worked files in `examples/`.
+- Older research note: `references/impeccable-notes.md`; worked files in `examples/` (format only: their colours and faces are not to be copied).

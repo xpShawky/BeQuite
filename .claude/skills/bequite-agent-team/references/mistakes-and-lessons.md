@@ -94,6 +94,18 @@ What went wrong in three weeks of running a real team (2026-11-22 to 2026-12-12)
 **What happened.** Five alerts were switched on where the owner wanted only the important ones; three were turned off again. Tag: `overdone`.
 **Fix.** Ask what "important" means before switching on any standing alert, rule or schedule.
 
+### 21. Resumed sessions that stopped answering
+**What happened.** Builder sessions full of screenshots were resumed for each round. On a slow upload line every step sent the whole history again; rounds took an hour, and one ended after 30 minutes with nothing done.
+**Fix.** A new session for each round, with the state in files (brief, rules, notes for this round), pictures as half-size JPEG sheets, and five or six sessions at most. Most rounds of the same kind then took 11 to 23 minutes.
+
+### 22. A test that found nothing, everywhere
+**What happened.** A new page check reported no fault on eleven sites. It was right, but nobody could know that. The same sites, tested as plain files under a sub-address, then showed missing pictures in five.
+**Fix.** Before trusting a clean result, break a copy on purpose and see the check catch it. Test at the kind of address the work will live at, not only at the root of a local server.
+
+### 23. The owner's computer was taken over
+**What happened.** Simulations and headless browsers together held the processor near 100% while the owner was working.
+**Fix.** Heavy work gets half the threads at low priority, renders go one at a time, and every browser and server a session starts is closed before its last message.
+
 ## The short list (read this if nothing else)
 
 1. Write the estimate, in points, before the first launch.

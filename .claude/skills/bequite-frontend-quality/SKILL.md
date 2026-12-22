@@ -33,6 +33,7 @@ Not for: designing from scratch (`bequite-ux-ui-designer`) or the section loop (
 ## Procedure
 
 1. **Render it and know the target.** Open the page in a browser tool (tiers in `bequite-live-edit`). Measure at desktop width and at 375 x 812 with real emulation; a hidden or 0x0 viewport gives wrong numbers. Read the target from `brief.md`: product and marketing page, or award and studio site.
+   Then open it once in **Safari's engine at the height a person sees (390 x 664)**, still for five seconds: `references/real-phone-check.md`. A page seen only in Chrome is reported as "not seen in Safari".
 2. **Console and network**: zero errors on load; no 4xx or 5xx except expected auth probes.
 3. **Tell sweep.** Run `references/tell-sweep.js` in the page (read-only). Then the manual rows of `references/ai-tells.md` from a full-page screenshot. Count patterns per page: the target is 0 to 1; two or more is the machine-made level. For each hit: fix it, or write one line of justification naming the reference or brand rule. Human sites hit some tells too (Stripe's brand purple trips the gradient check six times), so a single hit is a question; defaults and clusters are the verdict.
 4. **Type and rhythm.** Read `productPageChecks` from the sweep: largest headline line height above 1.15, tracking 0 at 48 px and up, every heading Bold, body outside 14 to 18 px, no section step of 64 px, `transition: all`. On a product page each `true` is a failure; on an award site it is a question against that target (`../bequite-frontend-design-system/references/visual-qa-checklist.md`, "Measured checks").
@@ -56,6 +57,7 @@ Not for: designing from scratch (`bequite-ux-ui-designer`) or the section loop (
 | does the motion read as defaults | `references/ai-tells.md` "Motion"; `../bequite-frontend-design-system/references/web-motion-choices.md` section 5 |
 | which level is the page | `../bequite-frontend-design-system/references/ladder.md` |
 | states and component sourcing | `references/states-and-sourcing.md` |
+| is it safe to show on a phone | `references/real-phone-check.md` |
 
 ## Worked example (real runs, 2026-11-21 and 2026-12-12)
 

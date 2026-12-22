@@ -64,7 +64,7 @@ Choose the family from the job before writing (measured by the study's graphic-p
 | **Image-led** | Nike, IKEA, Starbucks | text on at most 2 of 5 posts; one small casual line; the photo carries the idea | the line about 3% of the tile height |
 | **Offer-led** | Vodafone Egypt, Almarai | one big key line, one small line, then the number, the date and a fixed logo slot | key line 8 to 16% of the height, second line 4 to 6% |
 
-- **The key line is the concept in the fewest spoken words; the small line carries the fact.** Example from the study (an order-ahead poster for a juice shop): key line "Order on your way.", small line "Your cup waits at the counter", then the phone number and the logo.
+- **The key line is the concept in the fewest spoken words; the small line carries the fact.** Example from the study (an order-ahead poster for a small food shop): key line "Order on your way.", small line "Your cup waits at the counter", then the phone number and the logo.
 - **Arabic display lines end without a full stop** on native brands' pages; never set Arabic inside a generated image; layout and register follow `bequite-localization-rtl` and `bequite-graphic-design`.
 - **Open:** word counts on images were not measured. The numbers above are sizes and counts of posts, not word limits.
 

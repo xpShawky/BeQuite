@@ -50,7 +50,7 @@ Found on 35 English-Arabic pairs from four bilingual brands and on the exam page
 | # | Tell | Example | Instead |
 |---|---|---|---|
 | T1 | English sentence shapes poured into Arabic: noun fragments with full stops, "X. Y." pairs | "أربع فروع. ورقم واحد." | one spoken sentence or a comma; this is tell 1 above at page scale |
-| T2 | Calqued English formulas | "العصير مجرد البداية."، "ليس مجرد ... بل ..."، "من ... إلى ..." | say the thing in the market's words; one "ليست مجرد" on a page full of numbers is a choice, the density is the tell |
+| T2 | Calqued English formulas | "القهوة مجرد البداية."، "ليس مجرد ... بل ..."، "من ... إلى ..." | say the thing in the market's words; one "ليست مجرد" on a page full of numbers is a choice, the density is the tell |
 | T3 | Half-way dialect: formal grammar with one dialect word, or dialect missing its marker | "تتقطّع لما تطلب" (Egyptian says "بتتقطّع") | the whole sentence in one register: "بنقطّعها قدامك" or "تُقطَّع عند الطلب" |
 | T4 | The stock translated verbs | "اكتشف"، "احصل على"، "استمتع بـ"، "عيش تجربة" | the real action: "اطلب"، "شوف"، "اقبض" |
 | T5 | English images translated word for word | "جيلاتو غرقان في الإسبريسو" (from "drowned in espresso") | the dish and what happens to it: "سكوب جيلاتو وعليه شوت إسبريسو سخن" |

@@ -8,7 +8,7 @@ Collected in December 2026 from 58 campaign case posts read slide by slide. Bran
 
 | # | Move | It looks like | A small business could |
 |---|---|---|---|
-| 1 | **The product's own shape is the picture** | buns and fries that spell a number | a juice shop whose mark is only a cut orange |
+| 1 | **The product's own shape is the picture** | buns and fries that spell a number | a small food shop whose mark is only a cut orange |
 | 2 | **Put the product where the problem's object sits** | a chocolate bar held like a phone | an appointment card in the sweets bowl |
 | 3 | **Make it behave like the problem** | an app that starts forgetting | a cluttered page that tidies itself, for storage furniture |
 | 4 | **The flaw is the headline** | a burger shown going mouldy: no preservatives | "It separates in ten minutes. That is the fruit." |

@@ -38,6 +38,19 @@ Not every project is a cinematic SaaS landing page. **Detect the product type fi
 | **Internal business tool** | Function-first shell + forms/tables | High | neutral; colour only for state | compact functional | Med | None-minimal | Direct verbs | over-design, animation, decoration | AA; keyboard |
 | **Automation dashboard** | Real-time monitoring + controls | High | running, waiting and failed told apart without hue alone | tabular, legible at a distance | High | Status pulse only | Run/Stop/Configure; confirm destructive | ornate, no filtering, slow render | High-contrast; AA |
 
+## Shops and ordering pages: what a list shows
+
+Learned from full builds reviewed on real phones (December 2026):
+
+- **One product, one picture, one price, one +** in every list, slider and first screen. Two sizes side by side read as two products, and no strong shop does it. Size is asked on the product's own page, where the same picture grows in about 0.2 s, and can be switched on the order line.
+- **The show plays once for each load of the page,** in the hero: again on a refresh, not on the way back from another page of the site. A tap jumps past it, and buying works from its first frame. After that everything is instant. How it ends: `web-motion.md`, "Films on a page".
+- **Order several things quickly:** test five different products in one order, on a short phone, and count the taps.
+- **One quiet ground, one action colour;** the rest of the colour comes from the product. A different ground for each product looks rich on one screen and noisy in a list. A colour that is nowhere in the brand needs a reason.
+- **Contrast between ground and product is checked first,** on the palest and the darkest product, before the layout.
+- **The true order of making.** Steps, films and layers follow how the thing is really made; people in the trade notice.
+- **The product page and the order page** get the same care as the first screen; that is where the money is.
+- **A loader** shows nothing when the page is ready within about 0.3 s; otherwise it stays long enough to be read. It never flashes.
+
 ## Style "Do Not Use For" guardrails (from styles research)
 
 - **Claymorphism / Neumorphism (soft)** — ✗ finance, medical, legal, formal corporate.

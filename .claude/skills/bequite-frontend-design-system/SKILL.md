@@ -82,7 +82,7 @@ Keep `.bequite/state/FRONTEND_CONTEXT_SUMMARY.md` current after each section (fo
 | is this page level 2 or 3 | `references/ladder.md` |
 | drift between sections | `references/design-continuity-checklist.md` |
 
-## Worked example (2026-12-11, an ordering page for a juice shop)
+## Worked example (2026-12-11, an ordering page for a small food shop)
 
 Measured with computed styles against 21 professional pages; full case in `references/ladder.md` section 3.
 

@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog v1.1](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/). The history before the v5 relaunch is in [docs/history/CHANGELOG-before-v5.md](docs/history/CHANGELOG-before-v5.md).
 
+## [Unreleased]
+
+## [6.5.1] - 2026-12-22
+
+What full builds of real sites taught after 6.5.0: phones, real products, films on a page, and a computer that stays usable.
+
+### Added
+- **Films on a page** (`web-motion.md`): they start by themselves when reached, one after another; a film of something being made ends on the real, approved picture with nothing swapped at the end; footage is never shown larger than its own pixels.
+- **A phone check that Chrome cannot give** (`bequite-frontend-quality/references/real-phone-check.md`): each page is opened once in Safari's engine, at the height a person really sees, after it has stood still. Four of ten finished pages that passed in Chrome were broken there; the causes and fixes are listed.
+- **A client's real products as a set** (`bequite-image-direction/references/real-products.md`): their own straight photo is cut out before anything is generated, the truth table is written first, the vessel is measured, each product is made from its own newest photo on one common frame, and colours are compared with numbers.
+- **Poured liquid and falling pieces in Blender, fast and quiet** (`adapter-blender.md`): simulate on the graphics card, model only what the lens sees, render the contents with alpha behind the client's own photographed container.
+- **What a list in a shop shows** (`product-type-rules.md`): one product, one picture, one price, one button; size on the product's page; the show once for each load, then everything instant.
+- **The client's own lettering comes before any typeface list** (`choosing-type.md`), and the weight-range mistake that silently drops one script.
+- Three lessons for runs with several sessions (`mistakes-and-lessons.md`): a new session for each round, a clean test is proven on a broken copy, and the owner's computer stays usable.
+- `/bq-ui variants` puts all first screens on one sheet before showing them, and changes one when two share a product, a headline, a room or a light.
+
+### Changed
+- Worked examples use neutral trades.
+
 ## [6.5.0] - 2026-12-22
 
 Decide before drawing. The pack knew what bad work looks like and checked for it at the end; now the decisions that prevent it come first, and each piece is kept from looking like the last one.
@@ -13,7 +32,7 @@ Decide before drawing. The pack knew what bad work looks like and checked for it
 - **An effect with no maker asks for a stage** taken from the subject, so glass, glow and 3D stop bringing gradients back.
 - **The world does not stop after the cover:** what carries the first screen also draws the labels, buttons, dividers and the last screen.
 - **Your own ideas first:** the agent writes three ideas before it opens a guide, because guides lift the finish and pull the idea toward the safe one (seen in a side-by-side of the same briefs with and without the pack).
-- **How loud:** the register comes from the company, so a flagship brand gets restraint and a juice shop gets warmth; and a concept for a famous brand keeps what never changes and adds one thing it lacks.
+- **How loud:** the register comes from the company, so a flagship brand gets restraint and a small food shop gets warmth; and a concept for a famous brand keeps what never changes and adds one thing it lacks.
 - **A thin brief gets better questions:** look the business up first, then ask at most three things a person can answer from life, in place of "which tone?".
 - **The agent looks at what the machine has** (Blender, Cinema 4D, Photoshop, Illustrator, After Effects) before settling for a drawing in code, says what it used, and offers one step up in a line, with its price and size, when it would clearly lift the piece.
 - `references/ideas.md`: twenty ways to find an idea, and a five-question test that tells an idea from a layout.

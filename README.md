@@ -4,7 +4,7 @@
 
 **A workflow pack for coding agents. It sizes every request first, does small things at once, goes deep only when the job needs it, and proves its work before it says done.**
 
-**Version:** `6.5.0` · MIT · by **xpShawky** ([Ahmed Shawky](https://github.com/xpShawky))
+**Version:** `6.5.1` · MIT · by **xpShawky** ([Ahmed Shawky](https://github.com/xpShawky))
 
 </div>
 
@@ -56,7 +56,7 @@ You do not need a command. Say what you want and BeQuite picks the path.
 |---|---|---|
 | "In `app.py`, change the greeting from Hello to Welcome." | quick | It makes the change, runs the one check that proves it, and tells you what changed. |
 | "The discount test fails, find out why and fix it." | standard | It finds the cause, says its plan in a few lines, fixes it, runs the tests and shows the result. |
-| "Build the landing page for my juice shop. Here is the logo and a site I like." | standard | It follows your reference, builds every section for desktop and phone, looks at the rendered page and shows it to you. |
+| "Build the landing page for my bakery. Here is the logo and a site I like." | standard | It follows your reference, builds every section for desktop and phone, looks at the rendered page and shows it to you. |
 | "Deep: add login with roles to this app." | deep | It researches, shows you options, waits for your yes on the plan, builds in a work folder, and has an independent check before it reports. |
 
 ### 2. The three sizes

@@ -25,7 +25,7 @@ The agent brings the idea and the taste. The model makes the plate. The agent ju
 
 ## Procedure
 
-1. **Check the inputs.** `references.md` holds five kept references. `directions.md` holds the picked direction with its idea sentence and named style. For a brand's product, the brand's own photo is at hand as reference 1. In the deep loop, if any is missing, go back to the engine; at quick and standard size the owner's direction, his reference or the gold pieces stand in for them.
+1. **Check the inputs.** `references.md` holds five kept references. `directions.md` holds the picked direction with its idea sentence and named style. For a brand's product, the brand's own photo is at hand as reference 1; if it is a straight view, cut it out and generate nothing (`references/real-products.md`). In the deep loop, if any is missing, go back to the engine; at quick and standard size the owner's direction, his reference or the gold pieces stand in for them.
 2. **Read the model notes.** Open `.bequite/state/MODEL_NOTES.md` for the model about to be used. A model with no dated notes is untested: say so to the owner and keep the first round small.
 3. **Write the design-framed prompt.** Follow `references/prompt-structure.md`: the artefact and its medium first, then use and intent, subject, set and props, light, camera, texture, composition and ratio, numbered references with roles, exclusions phrased as what to do, and a reserved empty area where the text goes later. Read the prompt back once against the idea sentence: is the idea in it?
 4. **State the cost.** Before any paid round: the tool, the number of images, the credit or money cost, and whose account. Wait for a yes. A free tier is stated as free.
@@ -46,6 +46,7 @@ The agent brings the idea and the taste. The model makes the plate. The agent ju
 | the model ignored the ratio, the crop or the text | `references/rounds-and-judging.md` section 5 |
 | the plate looks like a photo, a render or stock | `references/failure-modes.md` sections 1 to 3 |
 | the product looks pasted | `references/failure-modes.md` section 4, `references/finish-in-layers.md` section 3 |
+| a shop's or a brand's real products, one or a whole set | `references/real-products.md` |
 | where the logo, the facts and any Arabic go | `references/finish-in-layers.md` section 4 |
 
 ## Never generated

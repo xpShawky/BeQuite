@@ -32,7 +32,7 @@ The engine is `bequite-human-taste` (the loop, the ladder, the judge). The craft
 /bq-design judge <file>       the independent judge on an existing piece (same as /bq-pack taste judge)
 ```
 
-Examples: `/bq-design "Poster for a typography talk, A3, Arabic and English"` · `/bq-design "Logo for a juice shop" loop=flagship` · `/bq-design finish outputs/plate-03.png` · `/bq-design judge outputs/post-v2.png`.
+Examples: `/bq-design "Poster for a typography talk, A3, Arabic and English"` · `/bq-design "Logo for a bakery" loop=flagship` · `/bq-design finish outputs/plate-03.png` · `/bq-design judge outputs/post-v2.png`.
 
 ## Steps (the full loop)
 

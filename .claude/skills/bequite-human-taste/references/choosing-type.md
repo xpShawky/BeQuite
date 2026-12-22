@@ -6,7 +6,7 @@ Evidence: published lists of "AI fonts" are blog posts, not measurements. One st
 
 ## 1. Five steps
 
-1. **Say the voice as a person.** "The man at the juice stand, loud and quick" picks a face. "Modern, clean" picks the default.
+1. **Say the voice as a person.** "The man at the fruit stand, loud and quick" picks a face. "Modern, clean" picks the default.
 2. **Give each face one job.** One face that speaks (headline, big numbers) and one that works (body, buttons, tables). Often one good family does both. A third needs a reason.
 3. **Take three candidates for the speaking face from outside your memory:** the brand's own sign or packaging, a foundry, a specimen, lettering from the place or trade. A name that came to mind first is a habit; it may stay in the list, not win by default.
 4. **Set the real words**, at the real size and weight, in every script used, with the real numbers. Look at them side by side as pictures.
@@ -33,6 +33,8 @@ So decide which of the two you need:
 | experimental, one word only | - | Blaka (blackletter Arabic; not for reading) |
 
 Heavy and written faces are for a few words; the text beside them stays plain. Check the weights before the layout: Lalezar, Rakkas, Young Serif and Gloock have one weight. The brand's own lettering goes further than any list.
+
+**Collect the client's own lettering first.** Put the wordmark, the packaging, the slogans and the names on the products on one sheet, and note stroke, corners, width and slant. Titles take the nearest face, a written face is for one word at a time, and text stays calm. Look at which script the brand really writes in: a bilingual client may put nearly all its lettering in one of the two. When both scripts share one family name in the CSS, give their `@font-face` rules the same weight range, or the browser drops one script without a word.
 
 **When a paid face would lift the project, say so.** Build now with the best free face, so nothing waits. Then add one short offer, Arabic or Latin: the exact name and cut, the foundry's own page (opened in this session, never from memory), what it would change in this piece compared with the free one, and which licence the job needs (web, app, print, video). One face, two at most, and only when it really changes the voice. The owner buys it and hands over the file; the type is set through one variable, so the swap is one line. Never fetch a paid font from a free-download site, and never ship one whose licence does not cover the use.
 

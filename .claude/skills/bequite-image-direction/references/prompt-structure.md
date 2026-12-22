@@ -48,17 +48,17 @@ The difference: the artefact and the medium come first; the structure (grid, mar
 
 ## 4. Pair 2: a product hero image
 
-Job: the first screen of an ordering page for a juice shop. Idea: whole fruit, cut to order. The brand's real cup photo is available.
+Job: the first screen of an ordering page for a small food shop. Idea: whole fruit, cut to order. The brand's real cup photo is available.
 
 **Before:**
 
-> A delicious mango juice cup with fresh mango pieces flying around it, splash, vibrant orange gradient background, studio lighting, 3D render, high detail, 8k.
+> A delicious fruit cup with fresh fruit pieces flying around it, splash, vibrant orange gradient background, studio lighting, 3D render, high detail, 8k.
 
 What comes back: a glossy render, fruit floating in the air, a gradient void, even light from everywhere. Every part of it is on the failure list.
 
 **After:**
 
-> A website hero photograph for a premium juice shop, photographed for a campaign, landscape 16:9, subject in the right half, the left 45 % calm for the page headline, which is added later. Image 1 is the exact cup to reproduce: its shape, its clear rim and its printed pattern stay exactly as in the photo. On a matte plaster set painted in the mango's own orange: a whole ripe mango, one half cut into cubes, and the cup filled with those same cubes, all resting on the surface with a little juice on the board. One low, hard late-afternoon sun from the left; long, crisp shadows falling to the right on the set. 85 mm, three-quarter view from slightly above. Fibrous fruit flesh, condensation beads on the cup, a few small imperfections, fine film grain. No text, no logo, no watermark, nothing in the air.
+> A website hero photograph for a premium small food shop, photographed for a campaign, landscape 16:9, subject in the right half, the left 45 % calm for the page headline, which is added later. Image 1 is the exact cup to reproduce: its shape, its clear rim and its printed pattern stay exactly as in the photo. On a matte plaster set painted in the mango's own orange: a whole ripe mango, one half cut into cubes, and the cup filled with those same cubes, all resting on the surface with a little moisture on the board. One low, hard late-afternoon sun from the left; long, crisp shadows falling to the right on the set. 85 mm, three-quarter view from slightly above. Fibrous fruit flesh, condensation beads on the cup, a few small imperfections, fine film grain. No text, no logo, no watermark, nothing in the air.
 
 A prompt of this shape was run with the brand's photo as reference 1 and finished in an image editor in the study (2026-12-12). The owner's verdict on it was not received, so the result is not claimed as proved.
 

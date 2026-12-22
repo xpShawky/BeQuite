@@ -58,4 +58,18 @@ json.dump(out, open(bpy.path.abspath("//screen_corners.json"), "w"))
 - **Turntable:** product on a slow eased rotation or camera on an empty; shadow catcher floor for compositing.
 - **AI-to-3D props:** acceptable for background props after a licence check; never for the hero product (topology, accuracy).
 
+## Poured liquid and falling pieces, fast and quiet
+
+Measured on one home machine (20 threads, a 12 GB card), 2026-12-22: 400,000 liquid particles took 961 ms a step on one processor core and 1.3 ms on the graphics card. A whole four-second close shot, from nothing to the finished film, took 26 minutes in one test.
+
+1. **Simulate on the card** (a small particle solver in NVIDIA Warp or a compute shader), keep about 70 states, and retime them; the renderer never waits for the simulation.
+2. **Model only what the lens sees:** about 200 pieces in a close shot, not the whole bowl. Study the real piece first: natural pieces have flat sides, a clear skin and something paler inside; a smooth, even blob reads as plastic.
+3. **Render with Cycles on the card (OptiX)**, few samples with denoising. Order: one frame at a quarter of the size, then five frames across the move, then all of it.
+4. **Frame interpolation** saves half the time on slow material and leaves double edges on a fast stream and its highlights: look at the frames before keeping it.
+5. **For a page, render the contents only, with alpha,** and set them behind the client's own photographed vessel. The print and the plastic stay real. Check the edge where contents meet the wall, and print over dark contents: it has to be opaque.
+6. **Delivery:** a short pack of frames or WebM with alpha, and for Safari an MP4 with the colour above and the matte below.
+7. **Leave the owner a usable computer:** one render at a time, below normal priority, about three quarters of the machine at most.
+
+Flat graphics (diagrams, type, counters) do not need Blender: a raster lane on the card with a hardware encoder drew 3,000 frames in 4K in about two minutes.
+
 Evidence: render command, frames, elapsed time, and a contact sheet of the passes in `evidence.md`.

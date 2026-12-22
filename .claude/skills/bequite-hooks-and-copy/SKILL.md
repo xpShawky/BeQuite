@@ -89,7 +89,7 @@ Each step names the engine stage and the file to open.
 | which level is this | `references/ladder.md` |
 | the hook for a short video | `references/hook-patterns.md` |
 
-## Worked example (2026-12-12, an ordering page for a juice shop)
+## Worked example (2026-12-12, an ordering page for a small food shop)
 
 The page's earlier words came from a web rule that copied one brand's headline form ("short headlines with a turn, ending in a full stop"). The owner called them AI slop. A fresh writer with only a brief (the baseline) kept most of them. The study then ran the concept stage (fact sheet, same-category pages measured, cards C6 and C11, concept lines). Same counter on all three:
 

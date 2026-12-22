@@ -68,7 +68,7 @@ The Arabic cards live with the Arabic register in `bequite-localization-rtl`: ch
 | New phone, earbuds, laptop (known category, short name) | C1 + C9 | the play on the name plus the fact; position against the old model |
 | A new kind of device, or a device for a new audience | C2 + C3 | say what it is, then answer the objection |
 | Software, app, AI tool | C2 + C3, C4 to cut | a descriptive header from the bad alternative; pain first |
-| Juice shop or smoothie bar | C6 + C11 (ingredient list) | real specifics per line; items described by what is in them |
+| Drinks shop or smoothie bar | C6 + C11 (ingredient list) | real specifics per line; items described by what is in them |
 | Specialty coffee | C11 (origin first), C12 if there is a true story | origin and process are the expensive signals |
 | Restaurant | C12 + C11 | one true story; plain dish lines |
 | Ordering, delivery, payment, status lines on any site | C10 | plain and kind |

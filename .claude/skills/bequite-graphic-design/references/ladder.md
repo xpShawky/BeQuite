@@ -40,7 +40,7 @@ No mark exam reached the owner in the study. The levels above come from the meas
 | 3 Professional | one idea that is not a cliche from `failure-modes.md`; the brand's own material (its real product photo, its colours, its type) carries it; the style is named; it holds on the page and on a phone beside the kept references. |
 | 4 Premium | level 3, plus craft a second look rewards: light that tells something, real objects arranged into a meaning, type made for the piece. Owner only. |
 
-**Cases from the study (a hero for an ordering page of a juice shop, 2026-12-11 and 12):**
+**Cases from the study (a hero for an ordering page of a small food shop, 2026-12-11 and 12):**
 
 - *First hero.* A generated 3D cup on a soft gradient. The owner: it still reads as AI. Level 1.
 - *Three directions by hand* (a photo composite, line illustration, a type poster). All rejected: purple on purple; a plain font made huge is not design; a product in front of a big word is the cliche; the hero should be finished in an image editor after visual feeding. Each reason became a tell or a rule.

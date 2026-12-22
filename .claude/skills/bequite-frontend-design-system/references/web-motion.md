@@ -71,6 +71,13 @@ Smooth-scroll libraries (Lenis and similar) are optional; never make content unr
 13. Content is readable without JS and before any intro finishes. Intros ≤ 1.2 s, skippable, never hide the headline or CTA.
 14. `prefers-reduced-motion: reduce` handled in CSS **and** JS: scrubs jump to the end state, loops stop, video shows its poster.
 
+**Films on a page**
+- **They start by themselves when reached, one after another,** and the page scrolls as usual. No play button, nothing to press; with several in view the next starts when the one before it ends. Reduced motion and Save-Data show the last picture. *Check:* scroll the whole page once without touching anything; every film has played.
+- **A film of something being made ends on the real, approved picture.** The last frame is that picture, in the same place and at the same size, so nothing is swapped at the end. Everything that moves is in one layer with its container; a film laid over a separate picture shows its edges. The first frame is the empty or unmade thing, with no flash of the finished one before it. *Check:* record a load and look at the first five and the last five frames.
+- **It may run 3 to 4 seconds** when the name, the price and the button work from its first frame. Start drawing while the rest still downloads.
+- **Footage is never shown larger than its own pixels.** A 720p clip stays a small film beside the text; a full-width film needs a better source or is made in 3D. *Check:* rendered width times the screen's pixel ratio against `videoWidth`.
+- **After a refresh it plays again;** coming back from another page of the same site does not replay it. Test both.
+
 **Device tiers** (choose at runtime with cheap signals, no fingerprinting)
 15. **full** (desktop / high-end) · **lite** (phones: fewer pieces, smaller frame sets, no backdrop blur, pre-rendered depth instead of WebGL) · **static** (reduced motion, Save-Data, `deviceMemory ≤ 2` or `hardwareConcurrency ≤ 4`: posters and simple fades). Lite is the default on phones.
 16. A "3D look" defaults to pre-rendered depth (Blender / After Effects / AI video → frame sequence or cut-outs). Runtime 3D needs a reason, a poster, lazy init, a paused render loop off-screen, and a static fallback.

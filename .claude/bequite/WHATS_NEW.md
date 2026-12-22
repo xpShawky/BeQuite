@@ -4,6 +4,15 @@ One section per version, newest first. The updater shows the section for the ver
 
 Each section has two parts, and the notice reads them by name: `Summary:` (one paragraph, ten seconds to read) and `What to do:` (three lines).
 
+## v6.5.1
+
+Summary: Pages are now checked in Safari's engine at the height a phone really shows, because pages that pass in Chrome can still be broken on an iPhone. For a shop or a catalogue, BeQuite starts from the client's own photos and lettering before it generates anything, shows one picture and one price for each product, and keeps the page quiet. Films on a page start by themselves, one after another, and end on the real product picture. Liquids and falling pieces in Blender run on the graphics card.
+
+What to do:
+- Nothing is required. Ask for pages, pictures and films as before.
+- For a real shop, give it the client's own photos first; it cuts them out and generates only what is missing.
+- If a report says a page was "not seen in Safari", open it once on an iPhone before you share it.
+
 ## v6.5.0
 
 Summary: BeQuite now decides before it draws: what the piece says, where its colour, type and picture come from in the subject, what an effect will sit on, and what was used last time, so work comes out right sooner and does not repeat one look. Name a style that has a maker, such as Apple glass, and it takes the maker's whole system instead of inventing around it. It also helps find the idea, choose a typeface (Arabic too) and spot what the current model repeats by habit; say "this looks like AI" once and every project of yours remembers it.

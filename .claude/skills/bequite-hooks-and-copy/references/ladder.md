@@ -7,7 +7,7 @@ The engine's ladder (`bequite-human-taste/references/ladder.md`) has two marks: 
 Two or more tells from `failure-modes.md` in a cluster, or the model's default shape, or no fact anywhere.
 
 What it looks like on a page:
-- every heading a short line with a full stop ("Juice is just the start.", "And now, coffee.");
+- every heading a short line with a full stop ("[Product] is just the start.", "And now, coffee.");
 - a hero that praises the product with no number, name or process ("Whole fruit, cut to order.");
 - a subhead that restates the hero;
 - item lines that repeat the brand claim instead of saying what is in the item;
@@ -15,7 +15,7 @@ What it looks like on a page:
 
 What it looks like in a hook: a bare superlative, a greeting, a "label:" opener, a promise the video does not keep.
 
-Measured case (2026-12-12): the juice-shop exam's before page. 80% of headings were short full-stop lines (professional pages: 18%), 6 kinds of tell flag on 12 of 20 headings, no heading passed the swap test.
+Measured case (2026-12-12): the food-shop exam's before page. 80% of headings were short full-stop lines (professional pages: 18%), 6 kinds of tell flag on 12 of 20 headings, no heading passed the swap test.
 
 ## Level 2: correct
 

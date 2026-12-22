@@ -30,7 +30,7 @@ Decide before drawing. The pack knew what bad work looks like and checked for it
 - `sources.md`: a teaching feed gives lessons and never a look; sort by caption, then read to the last slide.
 - `product-type-rules.md` no longer gives each trade a colour and a typeface mood. That table sent every clinic to teal and every law firm to navy and gold; it now says what colour and type have to do for each kind of product.
 - The judge also checks the source of each choice, invented stages, and repetition of the last looks.
-- The always-loaded block carries the decisions in one sentence.
+- The always-loaded block carries the decisions in one sentence, and opens with the first action: for anything people see, the skills are opened before the project's own notes, for a plan or an opinion too. In a project with long notes a "finish this site" request used to open its skill at step 14; now it is step 1.
 
 ### Removed
 - Two old research notes in `bequite-frontend-design-system` whose advice had aged (`superpowers-notes.md`, `ui-ux-pro-max-notes.md`). An update moves them to `.bequite/backups/`.

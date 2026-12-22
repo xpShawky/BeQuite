@@ -4,6 +4,8 @@
 
 This project uses **BeQuite**: skills that hold craft knowledge, command playbooks, and a small memory in `.bequite/`. It applies to every request, typed as a command or in plain words. `/bequite` shows the menu; `commands.md` lists the 14 commands. Every other procedure is a playbook in `.claude/bequite/playbooks/`; an old command name (bq-verify, bq-feature) means the playbook that `commands.md` maps it to.
 
+**First action, before reading the project's own files:** when the request touches anything a person will see, hear or read (a page, a site, a screen, a picture, a film, words), open `bequite-human-taste` and the first skill of its row in the Route table with the Skill tool. A plan, an opinion, a review or "finish this project" counts as much as building, and it holds in a project that already has long notes of its own: its notes say what was decided, these skills say how good it has to be.
+
 ### Whose word wins
 
 1. What the owner says in this conversation.
@@ -28,7 +30,7 @@ Parts that do not depend on each other run in parallel.
 
 ### Route
 
-The size sets how much process; this table sets which skill, at every size. Find every part of the request that matches a row and, before the first edit, call the Skill tool with the first skill of its row. One message often holds two kinds of work: "add a field, and make it look better" is also design work, and design is the part that gets skipped.
+The size sets how much process; this table sets which skill, at every size. Find every part of the request that matches a row and, before the first edit or the first opinion, call the Skill tool with the first skill of its row. Planning, choosing, judging and advising count as much as building. One message often holds two kinds of work: "add a field, and make it look better" is also design work, and design is the part that gets skipped.
 
 | The request | Open first, with the Skill tool |
 |---|---|

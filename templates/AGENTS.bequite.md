@@ -8,6 +8,8 @@ This project uses **BeQuite**: skills that hold craft knowledge, command playboo
 - To call one: `$bq-auto` (Codex), `/bq-auto` (Cursor, Antigravity), `@bq-auto` (OpenCode, ChatGPT app), or say "follow `.claude/commands/bq-auto.md`; my task is ...".
 - Starting a session where another agent stopped: read `.bequite/ACTIVE.md` (its **Next step** line) and continue from there.
 
+**First action, before reading the project's own files:** when the request touches anything a person will see, hear or read (a page, a site, a screen, a picture, a film, words), open `bequite-human-taste` and the first skill of its row in the Route table (read their `SKILL.md`). A plan, an opinion, a review or "finish this project" counts as much as building, and it holds in a project that already has long notes of its own: its notes say what was decided, these skills say how good it has to be.
+
 ### Whose word wins
 
 1. What the owner says in this conversation.
@@ -32,7 +34,7 @@ Parts that do not depend on each other run in parallel where the tool allows it.
 
 ### Route
 
-The size sets how much process; this table sets which skill, at every size. Find every part of the request that matches a row and, before the first edit, open the `SKILL.md` of the first skill of its row. One message often holds two kinds of work: "add a field, and make it look better" is also design work, and design is the part that gets skipped.
+The size sets how much process; this table sets which skill, at every size. Find every part of the request that matches a row and, before the first edit or the first opinion, open the `SKILL.md` of the first skill of its row. One message often holds two kinds of work: "add a field, and make it look better" is also design work, and design is the part that gets skipped.
 
 | The request | Open first |
 |---|---|
